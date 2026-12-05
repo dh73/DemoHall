@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="DemoHall hardware exhibits. Open Afterglow, an 80 MHz AVR ray-tracing cockpit.">
+<title>DemoHall — Exhibits</title>
+<style>
+@font-face{font-family:DM Sans;src:url("atmega328p/assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
+:root{color-scheme:light;--ink:#101d20;--dim:#526265;--edge:#dae3e3;--ice:#84d8ce;--mint:#12756c;--font:'DM Sans',Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-width:280px;background:#fff;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #097b71;outline-offset:5px}.skip{position:absolute;left:1rem;top:-4rem;background:#fff;padding:.6rem;z-index:3}.skip:focus{top:1rem}
+.wrap{width:min(1270px,calc(100% - clamp(36px,9vw,150px)));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}.top{height:74px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:inline-flex;align-items:center;gap:11px;font-size:24px;font-weight:700;letter-spacing:-1.35px;line-height:1}
+
+.nav{display:flex;align-items:center;gap:clamp(15px,3vw,44px);font-size:14px;font-weight:570}.nav a{display:inline-flex;align-items:center;gap:7px;min-height:42px}.nav a:hover,.photo-link:hover{color:var(--mint)}.current{color:var(--mint)}.current::before{content:'';width:6px;height:6px;background:#138e82;border-radius:50%;box-shadow:0 0 7px #54d7bf7a}
+main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:22px}.heading h1{margin:0;font-size:clamp(34px,4vw,57px);font-weight:500;letter-spacing:-.066em;line-height:1.04}
+.feature{position:relative;isolation:isolate;display:grid;grid-template-columns:.84fr 1.16fr;align-items:center;overflow:hidden;border:1px solid #d6dfe0;border-radius:24px;background:#fff;min-height:clamp(370px,33vw,490px);box-shadow:0 4px 10px #172a2905}
+.copy{grid-area:1/1;z-index:1;padding:36px clamp(24px,4vw,64px)}.architecture{display:flex;align-items:center;gap:10px;color:#345c59;font:600 12px var(--mono);letter-spacing:.06em}.signal{display:inline-flex;width:18px;height:9px;gap:2px;align-items:center}.signal i{display:block;width:3px;height:5px;background:#448782}.signal i:nth-child(2){height:8px}.signal i:nth-child(3){height:5px}.signal i:nth-child(4){height:3px}
+.copy h2{margin:14px 0 3px;font-size:clamp(52px,5.8vw,87px);font-weight:550;letter-spacing:-.076em;line-height:1.06}.copy p{margin:0;color:var(--dim);font-size:clamp(16px,1.5vw,22px);letter-spacing:-.035em}.open{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;margin-top:32px;padding:12px 17px;border-radius:100px;background:#122023;color:white;font-size:14px;font-weight:600;transition:background .18s,transform .18s}.open:hover{background:#1d4747;transform:translateY(-1px)}.open b{font-size:20px;line-height:18px;font-weight:400}
+.gallery{position:relative;display:grid;place-items:center;align-self:stretch;isolation:isolate;grid-area:1/2;margin:0;overflow:hidden;padding:40px 11%;background:radial-gradient(ellipse at 55% 75%,#cdd9d9 0%,#e6eeed 32%,#f2f6f5 59%,#f7f9f9 97%)}.gallery::before{position:absolute;z-index:-1;content:'';pointer-events:none;left:5%;right:5%;bottom:11%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#60757542,transparent 69%);filter:blur(7px)}
+.frame{width:100%;max-width:500px;padding:clamp(8px,.9vw,15px);border-radius:clamp(16px,1.9vw,28px);background:linear-gradient(140deg,#fff 22%,#eef5f5 74%,#e1e9e8);border:1px solid #faffff;box-shadow:inset 0 -2px 3px #7189874a,0 2px 1px #8fa19e9c,0 13px 19px -8px #4b62634d,0 22px 34px -22px #27323380;transform:translateY(-7px)}
+.photo-link{display:block;border-radius:clamp(9px,1.2vw,17px);outline-offset:3px;box-shadow:0 0 0 1px #253333;background:#252036;overflow:hidden}.photo-link picture,.photo-link img{display:block;width:100%}.photo-link img{height:auto;aspect-ratio:14 / 9;image-rendering:pixelated}.rail{display:flex;align-items:center;height:4px;width:45%;background:#dce7e6;margin:7px auto -5px;border-radius:5px;overflow:hidden;box-shadow:0 1px 0 #fff}.rail i{display:block;width:100%;height:2px;background:linear-gradient(90deg,#abc5c4,#5fb9ae 22%,#c1fff7 48%,#4eb2a6 78%,#94adab);box-shadow:0 0 6px #70e5d9}
+.caption{left:0;right:0;position:absolute;bottom:14px;display:flex;justify-content:center;align-items:center;gap:9px;color:#495f5e;font:11px var(--mono);letter-spacing:.04em}.motion{border:1px solid #c0d0ce;border-radius:5px;display:inline-grid;place-items:center;width:28px;height:24px;color:#294a46;background:#fff;cursor:pointer}.motion:hover{border-color:#517a76}.pause{width:8px;height:9px;background:linear-gradient(90deg,currentColor 0 32%,transparent 32% 68%,currentColor 68%)}.start{width:0;height:0;border-block:5px solid transparent;border-left:7px solid currentColor;margin-left:2px}
+.metrics{grid-column:1/-1;display:flex;align-items:center;gap:clamp(20px,5vw,76px);padding:17px clamp(24px,4vw,64px);margin:0;border-top:1px solid var(--edge);background:#fff}.metrics div{display:flex;align-items:baseline;gap:9px}.metrics dt{font:11px var(--mono);letter-spacing:.015em;color:var(--dim)}.metrics dd{margin:0;font-size:14px;font-weight:625;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.feature{grid-template-columns:.9fr 1.1fr}.copy{padding:27px}.gallery{padding:40px 8%}.metrics{padding-inline:27px}.metrics div{flex-direction:column;gap:3px}.rail{margin-top:5px;margin-bottom:-3px}}
+@media(max-width:610px){.top{height:62px}.brand{font-size:22px}.nav{font-size:12px}.feature{display:flex;flex-direction:column;align-items:stretch;border-radius:17px}.gallery{order:0;padding:clamp(28px,8vw,45px) 13% 45px}.frame{max-width:350px;transform:none}.copy{order:1;padding:22px}.copy h2{font-size:clamp(47px,10vw,61px);margin-top:8px}.copy p{font-size:17px}.open{margin-top:20px}.metrics{order:2;padding:12px 22px;justify-content:space-between;gap:8px}.metrics dd{font-size:13px}.metrics dt{font-size:10px}.heading{padding-bottom:15px}main{padding-block:30px}.caption{bottom:10px}.nav .current{display:none}}
+@media(min-width:611px){main{padding-bottom:60px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#exhibits">Skip to exhibits</a>
+<header><div class="top wrap"><a class="brand" href="./" aria-label="DemoHall home"><svg viewBox="0 0 36 24" width="32" height="22" aria-hidden="true"><path fill="currentColor" d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a><nav class="nav" aria-label="Main navigation"><a class="current" href="#exhibits" aria-current="page">Exhibits</a></nav></div></header>
+<main class="wrap" id="exhibits">
+<div class="heading"><h1>Exhibits</h1></div>
+<article class="feature" aria-labelledby="afterglow">
+<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ATmega328P</div><h2 id="afterglow">Afterglow</h2><p>8-bit ray tracing</p><a class="open" href="atmega328p/">Open cockpit <b aria-hidden="true">→</b></a></div>
+<figure class="gallery">
+<div class="frame"><a class="photo-link" href="atmega328p/" aria-label="Open the Afterglow cockpit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="atmega328p/assets/afterglow.png"><img id="scene" src="atmega328p/assets/afterglow.gif" alt="Reflective spheres above a checkerboard at sunset, captured from the AVR display" width="336" height="216"></picture></a><span class="rail" aria-hidden="true"><i></i></span></div>
+<figcaption class="caption">LCD capture <button class="motion" id="motion" type="button" aria-label="Show still frame" hidden><span aria-hidden="true" id="motion-icon" class="pause"></span></button></figcaption></figure>
+<dl class="metrics"><div><dt>Core clock</dt><dd>80 MHz</dd></div><div><dt>Display</dt><dd>112 × 72</dd></div><div><dt>Color</dt><dd>RGB565</dd></div></dl>
+</article></main>
+<script>
+const oldAnchor = { '#trace': '#instruments', '#architecture': '#architecture' }[location.hash];
+if (oldAnchor) location.replace(new URL('atmega328p/' + oldAnchor, location.href));
+const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+const image=document.getElementById('scene');
+const button=document.getElementById('motion');
+let moving;
+function show(play){
+ moving=play;
+ image.parentNode.querySelector('source')?.remove();
+ image.src='atmega328p/assets/afterglow.'+(play?'gif':'png');
+ document.getElementById('motion-icon').className=play?'pause':'start';
+ button.setAttribute('aria-label',play?'Show still frame':'Play LCD capture');
+ button.title=button.getAttribute('aria-label');
+}
+show(!preference.matches);
+button.hidden=false;
+button.addEventListener('click',()=>show(!moving));
+preference.addEventListener('change',event=>show(!event.matches));
+</script>
+</body></html>
