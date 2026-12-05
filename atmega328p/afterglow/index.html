@@ -1,68 +1,139 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Afterglow. A live ATmega328P ray tracer and cycle debugger.">
-  <title>Afterglow / DemoHall</title>
-  <link rel="stylesheet" href="cockpit.css">
-  <script type="module" src="cockpit.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Afterglow. A fixed-point ray tracer on an unmodified ATmega328P core in the FPGA of a DE10-Nano, captured from the board in real time.">
+<title>Afterglow / DemoHall</title>
+<link rel="stylesheet" href="../../assets/cockpit.css">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="exhibit.js"></script>
 </head>
 <body>
 <a class="skip" href="#instruments">Skip to instruments</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
-  <nav aria-label="Exhibit"><a href="#instruments">Instruments</a><a href="#architecture">Architecture</a></nav>
+  <nav aria-label="Exhibit"><a href="#instruments">Run</a><a href="#trace">Trace</a><a href="#system">System</a><a href="#measurements">Measurements</a><a href="#fpga">FPGA</a><a href="#firmware">Firmware</a></nav>
 </div></header>
 <main class="wrap">
-<section class="hero"><div><p class="eyebrow"><i aria-hidden="true"></i> AVR5 <span>/</span> ATmega328P</p><h1>Afterglow<span>.</span></h1><p class="subtitle">Ray tracing <span> / </span> execution console</p></div>
-  <div class="source-box"><div class="source-select" role="group" aria-label="Execution source"><button id="mode-live" aria-pressed="true"><i></i>Live</button><button id="mode-rtl" aria-pressed="false"><i></i>Clock replay</button></div><div class="source-meta"><span id="source-name">Live execution</span><b>·</b> 80 MHz <b>·</b> 12.5 ns / clock</div></div>
+<section class="hero"><div><p class="eyebrow"><i aria-hidden="true"></i> AVR5 <span>/</span> ATmega328P <span>/</span> DE10-Nano</p><h1>Afterglow<span>.</span></h1><p class="subtitle">Ray tracing <span> / </span> C, 16-bit fixed point <span> / </span> 112 × 72 RGB565</p></div></section>
+
+<section class="intro" aria-label="About this exhibit">
+  <div><span>What</span><p>A ray tracer in C: three reflective spheres, their shadows, a checkered floor and a sunset sky, in 16-bit fixed point. It drives an LCD bus: 8 data lines, a write strobe and data/command.</p></div>
+  <div><span>Where</span><p>An unmodified ATmega328P core in a DE10-Nano's FPGA at 80 MHz, programmed through its bootloader like any sketch. The FPGA records the LCD bus and the core's own trace; the host reads them over JTAG. Nothing drives the core.</p></div>
+  <div><span>Performance</span><p id="intro-perf">—</p></div>
 </section>
-<section id="instruments" class="dash" aria-label="Live instruments">
-  <section class="tile display-tile" aria-labelledby="display-h"><header class="tile-head"><h2 id="display-h"><span class="section-glyph screen-glyph" aria-hidden="true"></span>Display</h2><span class="readout-label">112 × 72 <b> / </b> RGB565</span></header>
-    <div class="glass"><canvas id="lcd" width="112" height="72" aria-label="AVR external display framebuffer"></canvas><div id="loading" role="status">Booting AVR…</div></div>
-    <div class="display-info"><span class="status"><i id="status-dot"></i><span id="state" role="status">Connecting</span></span><span id="frame">FRAME 0000</span><a href="assets/afterglow.gif" target="_blank" rel="noopener">GIF ↗</a></div>
-    <div class="transport" id="transport" aria-label="Execution controls"><button id="play" class="transport-primary" disabled>Run</button><button id="clock" title="Advance one clock" disabled>+ Clock</button><button id="instruction" title="Advance to instruction retirement" disabled>+ Instr</button><button id="edge" title="Advance to the next display write" disabled>+ Write</button><button id="frame-step" title="Advance to the next complete frame" disabled>+ Frame</button><button id="reset" disabled title="Reset processor and panel">Reset</button></div>
-    <div id="capture-transport" class="capture-transport" hidden><label><span class="sr">Clock window</span><select id="window"></select></label><button id="rtl-prev" aria-label="Previous captured clock">− Clock</button><button id="rtl-next" aria-label="Next captured clock">+ Clock</button></div>
-    <div class="steer" id="steer"><div class="steer-arrows" aria-label="Move sphere"><span class="field-label">Scene</span><button data-pin="0" aria-label="Move left">←</button><button data-pin="2" aria-label="Move up">↑</button><button data-pin="3" aria-label="Move down">↓</button><button data-pin="1" aria-label="Move right">→</button></div><button id="freeze" aria-pressed="false">Hold orbit</button><button id="palette" aria-pressed="false">Twilight</button></div>
-    <div class="capture-nav" id="capture-nav" hidden><input id="sample" type="range" min="0" value="0" aria-label="Captured clock or checkpoint"><output id="sample-count" for="sample"></output></div>
+
+<section id="instruments" class="dash" aria-label="The recorded run">
+  <section class="tile display-tile" aria-labelledby="display-h"><header class="tile-head"><h2 id="display-h"><span class="section-glyph screen-glyph" aria-hidden="true"></span>Display</h2><span class="readout-label">112 × 72 <b>/</b> RGB565 <b>/</b> LCD BUS</span></header>
+    <div class="glass"><img id="fb" alt="The frame the AVR last completed at the current time" width="112" height="72"></div>
+    <div class="display-info"><span class="status"><i id="dot"></i><span id="state">Paused</span></span><span>FRAME <b id="frame">—</b></span><span id="keys">—</span><span class="right" id="clock">00:00 / 00:00</span></div>
   </section>
-  <section class="tile core-tile"><header class="tile-head"><h2><span class="section-glyph chip-glyph" aria-hidden="true"></span>Core state</h2><span class="readout-label" id="engine-name">ATMEGA328P</span></header>
-    <div class="op-bar"><div><span class="field-label" id="op-label">Current instruction</span><strong id="asm">—</strong></div><div class="phase" id="phase" aria-label="Instruction phase"><span></span><span></span><span></span><span></span></div></div>
-    <div class="core-stats"><div><span>Byte PC</span><b id="pc">—</b></div><div><span>Word PC</span><b id="wpc">—</b></div><div><span>Opcode</span><b id="opcode">—</b></div><div><span>Stack pointer</span><b id="sp">—</b></div></div>
-    <div class="subhead"><h3>Register file</h3><span>R0–R31 / HEX</span></div>
-    <div class="register-grid" id="regs" aria-label="General purpose registers"></div>
-    <div class="pointer-grid"><div><span>X</span><b id="x">—</b></div><div><span>Y</span><b id="y">—</b></div><div><span>Z</span><b id="z">—</b></div></div>
-    <div class="flag-row"><span class="field-label">SREG <b id="sreg">—</b></span><div id="flags" class="flags"></div></div>
-    <div class="stage-line"><span id="stage-label">Retired PC</span><b id="stage-value">—</b><span id="stage2-label">Retired opcode</span><b id="stage2-value">—</b></div>
+  <section class="tile core-tile" aria-labelledby="core-h"><header class="tile-head"><h2 id="core-h"><span class="section-glyph chip-glyph" aria-hidden="true"></span>Core state</h2><span class="readout-label" id="core-where">CAPTURED ON THE BOARD</span></header>
+    <div class="op-now"><span>Instruction</span><strong id="op">—</strong><em id="op-fn"></em></div>
+    <div class="core-stats"><div><span>PC (byte)</span><b id="pc">—</b></div><div><span>Opcode</span><b id="iw">—</b></div><div><span>Stack pointer</span><b id="sp">—</b></div><div><span>Cycle</span><b id="cyc">—</b></div></div>
+    <div class="regs" id="regs" aria-label="Registers r0 to r31"></div>
+    <div class="flag-row"><span>SREG</span><div class="flags" id="flags"></div><span class="ptrs" id="ptrs"></span></div>
+    <h3 class="sub">Display bus <span>· last writes before this instruction</span></h3>
+    <div class="bus" id="bus" aria-label="The last writes on the LCD bus before this instruction"></div>
+    <div class="stepper"><button id="i-prev" type="button" aria-label="Previous instruction">◀</button><input id="i-pos" type="range" min="0" max="2047" value="0" aria-label="Instruction in the captured window"><button id="i-next" type="button" aria-label="Next instruction">▶</button><output id="i-n">0 / 2048</output></div>
   </section>
 </section>
-<div class="metrics"><div><span>Core clocks</span><b id="cycles">—</b></div><div><span>Retirements</span><b id="retired">—</b></div><div><span>Guest time</span><b id="time">—</b></div><div><span>LCD strobes</span><b id="writes">—</b></div></div>
-<div class="middle">
-  <section class="tile trace-tile"><header class="tile-head"><h2><span class="section-glyph list-glyph" aria-hidden="true"></span>Retire trace</h2><span class="readout-label" id="trace-kind">LATEST FIRST</span></header>
-    <div class="trace-wrap"><table><thead><tr><th>Clock</th><th>PC / byte</th><th>Opcode</th><th>Instruction</th></tr></thead><tbody id="history"></tbody></table></div>
+
+<div class="player-bar">
+  <div class="transport" role="group" aria-label="Replay controls"><button id="play" class="transport-primary" type="button">Play</button><button id="back" type="button">− 5 s</button><button id="fwd" type="button">+ 5 s</button><button id="prev" type="button">◀ Event</button><button id="next" type="button">Event ▶</button><button id="restart" type="button">Restart</button></div>
+  <div class="speed"><span class="speed-label" id="speed-h">Playback speed</span><div class="source-select" role="group" aria-labelledby="speed-h"><button type="button" data-speed="1" aria-pressed="true" title="As fast as it ran on the board"><i></i>Real time 1×</button><button type="button" data-speed="4" aria-pressed="false" title="Four times faster than on the board"><i></i>4×</button><button type="button" data-speed="16" aria-pressed="false" title="Sixteen times faster than on the board"><i></i>16×</button></div><span class="speed-note" id="speed-note"></span></div>
+</div>
+
+<div class="timeline">
+  <div class="rail" aria-hidden="true"><i id="fill"></i></div>
+  <div id="ticks" class="ticks" aria-hidden="true"></div>
+  <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the run">
+</div>
+
+<div class="metrics m6">
+  <div><span>Frames</span><b id="m-frames">0</b></div>
+  <div><span>Frame time</span><b id="m-ms">—</b></div>
+  <div><span>Frame rate</span><b id="m-fps">—</b></div>
+  <div><span>Instructions</span><b id="m-ins">0</b></div>
+  <div><span>Instr. / frame</span><b id="m-ipf">—</b></div>
+  <div><span>Instr. / clock</span><b id="m-ipc">—</b></div>
+</div>
+
+<div class="middle logs" id="trace">
+  <section class="tile trace-tile" aria-labelledby="trace-h"><header class="tile-head"><h2 id="trace-h"><span class="section-glyph list-glyph" aria-hidden="true"></span>Retire trace</h2><span class="readout-label" id="trace-where">2,048 CONSECUTIVE INSTRUCTIONS</span></header>
+    <div class="trace-wrap"><table><thead><tr><th>Cycle</th><th>PC</th><th>Opcode</th><th>Instruction</th><th>Function</th></tr></thead><tbody id="trace-rows"></tbody></table></div>
   </section>
-  <section class="tile io-tile"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Display bus</h2><span class="readout-label" id="last-type">GPIO</span></header>
-    <div class="bus-leds" id="lanes"><div class="field-label">PD7…0</div></div>
-    <div class="edge-data"><div><span>/WR · PB0</span><b id="wr">—</b></div><div><span>D/C · PB1</span><b id="dc">—</b></div><div><span>PD7…0</span><b id="port-data">—</b></div><div><span>Last byte</span><b id="last-byte">—</b></div></div>
-    <figure class="scope"><div class="scope-head"><h3>Pin history</h3><span id="scope-source">Retirement samples</span></div><svg id="scope" viewBox="0 0 420 61" role="img" aria-label="Observed write and data/command levels by clock"><path class="scope-grid" d="M45 13H416M45 24H416M45 36H416M45 47H416"/><text x="0" y="21">/WR</text><text x="0" y="44">D/C</text><g id="scope-traces"></g></svg><div class="scope-extent" id="scope-range">—</div></figure>
-    <div class="gpio-block"><table><thead><tr><th>Port</th><th>PIN</th><th>DDR</th><th>PORT</th></tr></thead><tbody id="gpio"></tbody></table></div>
+  <section class="tile bus-tile" aria-labelledby="session-h"><header class="tile-head"><h2 id="session-h"><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Session</h2><span class="readout-label">RUN TIME</span></header>
+    <div class="trace-wrap"><table><tbody id="events"></tbody></table></div>
   </section>
 </div>
-<section class="analysis-tile tile" id="architecture"><header class="tile-head"><h2><span class="section-glyph network-glyph" aria-hidden="true"></span>Core architecture</h2><a href="architecture.html" class="panel-link">Expand diagram <span>↗</span></a></header>
-  <a href="architecture.html" aria-label="Open full ATmega328P core architecture diagram" class="arch-view"><img src="assets/avr5-architecture.svg" alt="Block diagram of the AVR5 execution core, memory interfaces, GPIO and display." loading="lazy"></a>
+
+<section class="tile system-tile" id="system" aria-labelledby="system-h"><header class="tile-head"><h2 id="system-h"><span class="section-glyph network-glyph" aria-hidden="true"></span>System</h2><span class="readout-label">SELECT A BLOCK</span></header>
+  <div class="system">
+    <div class="map">
+      <svg id="map" viewBox="0 0 1200 470" role="group" aria-label="System map: host PC, the FPGA with the core and the capture, the LCD bus">
+        <defs><filter id="led" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <rect class="f-board" x="230" y="20" width="950" height="430" rx="22"/><text class="f-t" x="252" y="46">DE10-NANO</text>
+        <rect class="f-host" x="20" y="110" width="180" height="250" rx="16"/><text class="f-t" x="38" y="136">HOST PC</text>
+        <rect class="f-fpga" x="252" y="60" width="908" height="370" rx="18"/><text class="f-t" x="272" y="86">CYCLONE V FPGA · 80 MHz</text>
+        <rect class="f-group" x="272" y="110" width="150" height="180" rx="12"/><text class="f-t" x="286" y="132">JTAG</text>
+        <rect class="f-core" x="448" y="110" width="300" height="200" rx="14"/><path class="f-led" d="M470 110.5H726"/><text class="f-t light" x="464" y="133">AVR5 CORE · UNCHANGED</text>
+        <rect class="f-group" x="774" y="110" width="366" height="300" rx="12"/><text class="f-t" x="790" y="132">CAPTURE · READ ONLY</text>
+        <g class="wires" filter="url(#led)">
+          <path d="M184 185H238V172H284"/><path d="M184 255H246V244H284"/><path d="M184 325H246V244"/>
+          <path d="M410 172H430V185H462"/>
+          <path d="M410 244H430V380H800"/>
+          <path d="M596 310V360H800"/>
+          <path d="M748 175H790"/><path d="M748 245H790"/>
+          <path d="M958 300V318"/>
+        </g>
+        <g class="parts">
+          <g class="part" data-part="uploader" tabindex="0"><rect x="36" y="156" width="148" height="58" rx="10"/><text class="p-n" x="50" y="181">Uploader</text><text class="p-s" x="50" y="201">avrdude · bootloader</text></g>
+          <g class="part" data-part="recorder" tabindex="0"><rect x="36" y="226" width="148" height="58" rx="10"/><text class="p-n" x="50" y="251">Recorder</text><text class="p-s" x="50" y="271">frames · traces</text></g>
+          <g class="part" data-part="keys" tabindex="0"><rect x="36" y="296" width="148" height="58" rx="10"/><text class="p-n" x="50" y="321">Keys</text><text class="p-s" x="50" y="341">scene controls</text></g>
+          <g class="part" data-part="bridge" tabindex="0"><rect x="284" y="142" width="126" height="60" rx="10"/><text class="p-n" x="296" y="167">Serial bridge</text><text class="p-s" x="296" y="187">115200 baud</text></g>
+          <g class="part" data-part="link" tabindex="0"><rect x="284" y="214" width="126" height="60" rx="10"/><text class="p-n" x="296" y="239">Host link</text><text class="p-s" x="296" y="259">capture · keys</text></g>
+          <g class="part dark" data-part="cpu" tabindex="0"><rect x="462" y="146" width="272" height="56" rx="9"/><text class="p-n" x="476" y="170">CPU</text><text class="p-s" x="476" y="188">8-bit · 32 registers</text></g>
+          <g class="part dark" data-part="flash" tabindex="0"><rect x="462" y="210" width="132" height="42" rx="9"/><text class="p-n" x="476" y="230">Flash</text><text class="p-s" x="476" y="245">32 KB</text></g>
+          <g class="part dark" data-part="sram" tabindex="0"><rect x="602" y="210" width="132" height="42" rx="9"/><text class="p-n" x="616" y="230">SRAM</text><text class="p-s" x="616" y="245">2 KB</text></g>
+          <g class="part dark" data-part="gpio" tabindex="0"><rect x="462" y="260" width="272" height="42" rx="9"/><text class="p-n" x="476" y="280">Ports B, C, D</text><text class="p-s" x="476" y="295">LCD bus out · keys in</text></g>
+          <g class="part" data-part="lcd" tabindex="0"><rect x="790" y="148" width="334" height="56" rx="10"/><text class="p-n" x="804" y="172">LCD capture</text><text class="p-s" x="804" y="190">2 frame buffers · clock stamps</text></g>
+          <g class="part" data-part="trace" tabindex="0"><rect x="790" y="216" width="334" height="56" rx="10"/><text class="p-n" x="804" y="240">Trace window</text><text class="p-s" x="804" y="258">2,048 instructions with registers</text></g>
+          <g class="part" data-part="counters" tabindex="0"><rect x="790" y="284" width="160" height="56" rx="10"/><text class="p-n" x="804" y="308">Counters</text><text class="p-s" x="804" y="326">clock · retired</text></g>
+          <g class="part" data-part="vkeys" tabindex="0"><rect x="964" y="284" width="160" height="56" rx="10"/><text class="p-n" x="978" y="308">Virtual keys</text><text class="p-s" x="978" y="326">PINC 5…0</text></g>
+          <g class="part" data-part="bus" tabindex="0"><rect x="790" y="352" width="334" height="48" rx="10"/><text class="p-n" x="804" y="374">LCD bus</text><text class="p-s" x="804" y="391">PB0 WR · PB1 D/C · PORTD data</text></g>
+        </g>
+      </svg>
+    </div>
+    <aside class="inspector" aria-live="polite">
+      <div><p class="i-group" id="i-group"></p>
+      <h3 id="i-name"></h3></div>
+      <p class="i-text" id="i-text"></p>
+      <dl id="i-spec"></dl>
+      <p class="i-run" id="i-run"></p>
+    </aside>
+  </div>
 </section>
-<div class="bottom">
-  <section class="tile wire-tile"><header class="tile-head"><h2><span class="section-glyph packet-glyph" aria-hidden="true"></span>Pixel transfer</h2><span class="readout-label">PIXEL 0,0</span></header>
-    <div class="packet-strip" aria-label="Measured transactions"><div><span>6,128 CLK</span><b>2C</b><small>Command</small></div><i>→</i><div><span>7,303 CLK</span><b>18</b><small>High byte</small></div><i>→</i><div><span>7,306 CLK</span><b>A7</b><small>Low byte</small></div></div>
-    <div class="pack-result"><div class="rgb" aria-label="RGB565 channel widths"><b>R5</b><b>G6</b><b>B5</b></div><span class="pixel-square"></span><strong>0x18A7</strong></div>
-  </section>
-  <section class="tile mem-tile"><header class="tile-head"><h2><span class="section-glyph ram-glyph" aria-hidden="true"></span>Memory</h2><span class="readout-label" id="memory-state">LIVE</span></header>
-    <div class="memory-controls"><label><span class="sr">Memory space</span><select id="space"><option value="sram">SRAM</option><option value="flash">Flash</option></select></label><label class="address"><span>0x</span><input id="address" autocomplete="off" spellcheck="false" maxlength="4" value="0100" aria-label="Memory byte address in hexadecimal"></label></div>
-    <pre id="dump" aria-label="Memory contents">—</pre>
-  </section>
+
+<div class="charts" id="measurements">
+  <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Frame time</h2><span class="readout-label">MS <b>/</b> EVERY FRAME READ</span></header><svg id="c-ms" role="img" aria-label="Time of each frame, measured on the board's clock"></svg></section>
+  <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Instructions / s</h2><span class="readout-label">MILLIONS <b>/</b> BOARD TIME</span></header><svg id="c-ips" role="img" aria-label="Instructions retired per second"></svg></section>
 </div>
+
+<section class="tile fpga-tile" id="fpga" aria-labelledby="fpga-h" hidden><header class="tile-head"><h2 id="fpga-h"><span class="section-glyph chip-glyph" aria-hidden="true"></span>FPGA</h2><span class="readout-label" id="fpga-device">CYCLONE V</span></header>
+  <div class="meters" id="fpga-meters"></div>
+  <div class="fpga-split"><div class="fpga-bar" id="fpga-bar" aria-hidden="true"></div>
+  <table><thead><tr><th>Function</th><th>Logic (ALMs)</th><th>Registers</th><th>Memory</th><th>DSP</th></tr></thead><tbody id="fpga-rows"></tbody></table></div>
+</section>
+
+
+<section class="tile fw-tile" id="firmware" aria-labelledby="fw-h"><header class="tile-head"><h2 id="fw-h"><span class="section-glyph list-glyph" aria-hidden="true"></span>Firmware</h2><span class="readout-label">THE IMAGE THE BOARD RAN</span></header>
+  <div class="fw"><p><code>avr-gcc -mmcu=atmega328p -O2 -Wall -Wextra -Werror scene.c</code> (avr-gcc 7.3.0, as in the Arduino IDE)</p>
+  <div class="dl-row"><a class="dl primary" href="firmware/scene.c" download>scene.c</a><a class="dl" href="firmware/tables.inc" download>tables.inc</a><a class="dl" id="fw-hex" href="firmware/scene.hex" download>scene.hex</a></div></div>
+</section>
+
 <footer><a href="../../">← DemoHall</a><a href="#instruments">Back to instruments ↑</a></footer>
 </main>
 </body>

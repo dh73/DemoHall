@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Ignition. Linux 6.12 and X11 on an ATmega328P core in the FPGA of a DE10-Nano, captured live from the board.">
 <title>Ignition / DemoHall</title>
-<link rel="stylesheet" href="../afterglow/cockpit.css">
+<link rel="stylesheet" href="../../assets/cockpit.css">
 <link rel="stylesheet" href="exhibit.css">
 <script defer src="exhibit.js"></script>
 </head>
@@ -14,11 +14,16 @@
 <a class="skip" href="#instruments">Skip to instruments</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
-  <nav aria-label="Exhibit"><a href="#instruments">Run</a><a href="#log">Boot log</a><a href="#stages">Stages</a><a href="#system">System</a><a href="#measurements">Measurements</a></nav>
+  <nav aria-label="Exhibit"><a href="#instruments">Run</a><a href="#log">Boot log</a><a href="#inside">How it runs</a><a href="#stages">Stages</a><a href="#run-it">Run it</a><a href="#system">System</a><a href="#fpga">FPGA</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero"><div><p class="eyebrow"><i aria-hidden="true"></i> AVR5 <span>/</span> ATmega328P <span>/</span> DE10-Nano</p><h1>Ignition<span>.</span></h1><p class="subtitle">Linux 6.12 <span> / </span> X11 <span> / </span> 8-bit AVR core</p></div>
-  <div class="source-box"><div class="source-select" role="group" aria-label="Replay speed"><button type="button" data-speed="1" aria-pressed="false"><i></i>1×</button><button type="button" data-speed="10" aria-pressed="false"><i></i>10×</button><button type="button" data-speed="60" aria-pressed="true"><i></i>60×</button><button type="button" data-speed="300" aria-pressed="false"><i></i>300×</button></div><div class="source-meta">Live capture from the board <b>·</b> JTAG <b>·</b> 80 MHz <b>·</b> 12.5 ns / clock</div></div>
+</section>
+
+<section class="intro" aria-label="About this exhibit">
+  <div><span>What</span><p>Linux 6.12 and an X11 window, compiled to native AVR code and executed by an unmodified ATmega328P core. Nothing is emulated: coprocessors add what the core lacks (32-bit memory, code beyond 32 KB, a display).</p></div>
+  <div><span>Where</span><p>A DE10-Nano board: the core in its Cyclone V FPGA at 80 MHz, Linux in its DDR3. The console and the display were captured from the board over JTAG and are replayed here.</p></div>
+  <div><span>Performance</span><p id="intro-perf">—</p></div>
 </section>
 
 <section id="instruments" class="dash" aria-label="The recorded run">
@@ -29,9 +34,13 @@
   <section class="tile display-tile" aria-labelledby="display-h"><header class="tile-head"><h2 id="display-h"><span class="section-glyph screen-glyph" aria-hidden="true"></span>Display</h2><span class="readout-label">/DEV/FB0 <b>/</b> 320 × 240 <b>/</b> RGB565</span></header>
     <div class="glass"><img id="fb" alt="The AVR's framebuffer at the current time" width="320" height="240"></div>
     <div class="display-info"><span>FRAME <b id="frame">0 / 0</b></span><span>FRAMEBUFFER IN DDR</span><span class="right">READ OVER JTAG</span></div>
-    <div class="transport" aria-label="Replay controls"><button id="play" class="transport-primary" type="button">Play</button><button id="back" type="button">− 30 s</button><button id="fwd" type="button">+ 30 s</button><button id="prev" type="button">◀ Event</button><button id="next" type="button">Event ▶</button><button id="restart" type="button">Restart</button></div>
   </section>
 </section>
+
+<div class="player-bar">
+  <div class="transport" role="group" aria-label="Replay controls"><button id="play" class="transport-primary" type="button">Play</button><button id="back" type="button">− 30 s</button><button id="fwd" type="button">+ 30 s</button><button id="prev" type="button">◀ Event</button><button id="next" type="button">Event ▶</button><button id="restart" type="button">Restart</button></div>
+  <div class="speed"><span class="speed-label" id="speed-h">Playback speed</span><div class="source-select" role="group" aria-labelledby="speed-h"><button type="button" data-speed="1" aria-pressed="false" title="As fast as it ran on the board"><i></i>Real time 1×</button><button type="button" data-speed="10" aria-pressed="false" title="Ten times faster than on the board"><i></i>10×</button><button type="button" data-speed="60" aria-pressed="true" title="Sixty times faster than on the board"><i></i>60×</button><button type="button" data-speed="300" aria-pressed="false" title="Three hundred times faster than on the board"><i></i>300×</button></div><span class="speed-note" id="speed-note"></span></div>
+</div>
 
 <div class="timeline">
   <div class="rail" aria-hidden="true"><i id="fill"></i></div>
@@ -57,9 +66,50 @@
   </section>
 </div>
 
+<section class="story" id="inside" aria-labelledby="story-h">
+  <div class="story-head"><p class="kicker">How it runs</p><h2 id="story-h">The core stays as it is.<br><span>Everything else was built around it.</span></h2></div>
+  <div class="story-grid">
+    <div class="stack" role="list" aria-label="What runs, from the memory up">
+      <div class="layer" role="listitem"><b>xdemo</b><span>an X11 client (XCB)</span></div>
+      <div class="layer" role="listitem"><b>Xvfb 21.1.25 · BusyBox 1.37.0</b><span>the X server on /dev/fb0 · the shell and its tools</span></div>
+      <div class="layer" role="listitem"><b>uClibc-ng 1.0.57</b><span>the C library</span></div>
+      <div class="layer" role="listitem"><b>Linux 6.12.120</b><span>architecture avr8, no MMU</span></div>
+      <div class="layer hw" role="listitem"><b>ATmega328P core + coprocessors</b><span>Cyclone V FPGA · 80 MHz</span></div>
+      <div class="layer hw" role="listitem"><b>DDR3 · 1 GiB</b><span>the HPS memory controller; its ARM cores held in reset</span></div>
+    </div>
+    <div class="cards">
+      <article class="card"><p class="card-k">Compiler · LLVM 20.1.8</p><h3>32-bit C on an 8-bit core.</h3><p>A new AVR target for Linux: int, long and pointers are 32 bits, every memory access goes through the data portal, and code is cut into 4 KB pages that call each other through gates.</p><p class="card-n" data-port="llvm"></p></article>
+      <article class="card"><p class="card-k">Kernel · Linux 6.12.120</p><h3>A new architecture: avr8.</h3><p>No MMU. Resident entry code for interrupts and system calls, Timer1 as the 100 Hz tick, USART0 as ttyS0, the framebuffer as /dev/fb0, and a loader that relocates each program where it lands.</p><p class="card-n" data-port="linux"></p></article>
+      <article class="card"><p class="card-k">User space · uClibc-ng 1.0.57 · BusyBox 1.37.0</p><h3>A C library and a shell.</h3><p>The C library ported to the new ABI; BusyBox for the shell, ps, free and the rest. Every program is static and relocated when it loads.</p><p class="card-n" data-port="uclibc"></p></article>
+      <article class="card"><p class="card-k">Graphics · Xvfb 21.1.25</p><h3>X11 on a virtual display.</h3><p>The X server draws into /dev/fb0 in DDR. The host reads the pages that changed over JTAG and shows them: the display on this page.</p><p class="card-n" data-port="x"></p></article>
+    </div>
+  </div>
+  <div class="copro">
+    <article class="card"><p class="card-k">Coprocessor</p><h3>Data portal</h3><p>Gives the 8-bit core a 32-bit address space. The core writes an address and a command; the portal moves 1, 2 or 4 bytes between DDR and the core while the core waits.</p><p class="card-n" id="n-portal"></p></article>
+    <article class="card"><p class="card-k">Coprocessor</p><h3>Code pager</h3><p>Runs 40.8 MiB of kernel code on a CPU that addresses 32 KB of program memory. A 4 KB window shows one of 32 on-chip slots; a missing page is copied in from DDR.</p><p class="card-n" id="n-pager"></p></article>
+    <article class="card"><p class="card-k">FPGA</p><h3>Memory port</h3><p>Shares the bridge into the HPS between the data portal, the code pager and the host link, so all three reach the same DDR.</p><p class="card-n" id="n-port"></p></article>
+    <article class="card"><p class="card-k">Build</p><h3>Not Buildroot.</h3><p>Built from pinned upstream sources, each checked by SHA-256, with one fixed build time: every build of the source bundle gives the same image, byte for byte.</p><p class="card-n" id="n-build"></p></article>
+  </div>
+</section>
+
 <section class="tile stages-tile" id="stages" aria-labelledby="stages-h"><header class="tile-head"><h2 id="stages-h"><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Stages</h2><span class="readout-label">PER STAGE OF THE RUN</span></header>
   <div class="stagebar" id="stagebar" aria-hidden="true"></div>
   <div class="stage-wrap"><table><thead><tr><th>Stage</th><th>Start</th><th>Duration</th><th>Instructions</th><th>MIPS</th><th>DDR transfers</th><th>Code pages loaded</th><th>Core held</th></tr></thead><tbody id="stages-body"></tbody></table></div>
+</section>
+
+<section class="tile run-tile" id="run-it" aria-labelledby="run-h" hidden><header class="tile-head"><h2 id="run-h"><span class="section-glyph list-glyph" aria-hidden="true"></span>Run it on a DE10-Nano</h2><span class="readout-label">FPGA IMAGE <b>/</b> LINUX IMAGE <b>/</b> SCRIPTS</span></header>
+  <div class="run-grid">
+    <ol class="steps">
+      <li><b>Board</b><span>A DE10-Nano, booted from its stock SD card</span></li>
+      <li><b>Tools</b><span>Quartus Prime Programmer (free) and Python 3, on Linux</span></li>
+      <li><b>Run</b><span><code>python3 run.py</code> in the unpacked kit</span></li>
+      <li><b>Watch</b><span>The console in the terminal, the display at <code>127.0.0.1:8086</code></span></li>
+    </ol>
+    <div class="files">
+      <table><thead><tr><th>File</th><th>Contents</th><th>Size</th><th>SHA-256</th></tr></thead><tbody id="kit-files"></tbody></table>
+      <div class="dl-row"><a class="dl primary" id="kit-zip" href="kit/ignition-de10nano.zip" download>Download the kit</a><a class="dl" id="kit-src" href="kit/ignition-source.tar.xz" download>Source of the Linux image</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="tile system-tile" id="system" aria-labelledby="system-h"><header class="tile-head"><h2 id="system-h"><span class="section-glyph network-glyph" aria-hidden="true"></span>System</h2><span class="readout-label">SELECT A BLOCK</span></header>
@@ -123,6 +173,13 @@
   <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Instructions / s</h2><span class="readout-label">MILLIONS <b>/</b> AVR TIME</span></header><svg id="c-ips" role="img" aria-label="Instructions retired per second"></svg></section>
   <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Core held</h2><span class="readout-label">SHARE OF CLOCKS <b>/</b> AVR TIME</span></header><svg id="c-held" role="img" aria-label="Share of clocks the core waits for the coprocessors"></svg></section>
 </div>
+
+<section class="tile fpga-tile" id="fpga" aria-labelledby="fpga-h" hidden><header class="tile-head"><h2 id="fpga-h"><span class="section-glyph chip-glyph" aria-hidden="true"></span>FPGA</h2><span class="readout-label" id="fpga-device">CYCLONE V</span></header>
+  <div class="meters" id="fpga-meters"></div>
+  <div class="fpga-split"><div class="fpga-bar" id="fpga-bar" aria-hidden="true"></div>
+  <table><thead><tr><th>Function</th><th>Logic (ALMs)</th><th>Registers</th><th>Memory</th><th>DSP</th></tr></thead><tbody id="fpga-rows"></tbody></table></div>
+</section>
+
 
 <footer><a href="../../">← DemoHall</a><a href="#instruments">Back to instruments ↑</a></footer>
 </main>

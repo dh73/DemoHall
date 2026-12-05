@@ -103,3 +103,81 @@ html{background:#fff}
 .stage-wrap td:first-child{font-weight:600}
 .stage-wrap tr.host td{color:#6b827e}
 @media(max-width:750px){.stagebar{height:34px}.stagebar span{display:none}}
+
+/* introduction */
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:2px 0 18px}
+.intro>div{padding:13px 20px 15px;border-left:1px solid var(--line)}
+.intro>div:first-child{border-left:0;padding-left:2px}
+.intro span{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#00a58f}
+.intro p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+
+/* player bar: transport and playback speed under the two tiles */
+.player-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
+.player-bar .transport{margin-top:0;flex:1 1 430px}
+.speed{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.speed-label{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.speed .source-select button{padding:8px 13px}
+.speed-note{font:11px var(--mono);color:var(--muted);min-width:15ch}
+
+/* run it */
+.run-tile{margin:0 0 16px}
+.run-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 64px minmax(0,1fr);align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.steps li:before{content:counter(s);font:700 11px var(--mono);color:#00a58f}
+.steps b{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.steps code,.files code{font:12px var(--mono);background:#eef5f3;padding:1px 5px;border-radius:4px}
+.files table{width:100%}
+.files td:nth-child(3),.files td:nth-child(4),.files th:nth-child(3),.files th:nth-child(4){font-family:var(--mono);text-align:right;white-space:nowrap}
+.files td:first-child a{font:600 12px var(--mono);color:var(--teal)}
+.files td:nth-child(2){color:var(--muted);font-size:12.5px}
+.dl-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:24px;border:1px solid #c9ddd8;font-weight:650;font-size:13px;color:var(--ink);background:#fff;text-decoration:none}
+.dl.primary{background:#173831;color:#f2fff9;border-color:#173831}
+.dl:hover{border-color:#04beaa}
+@media(max-width:1030px){.intro{grid-template-columns:minmax(0,1fr)}.intro>div{border-left:0;border-top:1px solid var(--line);padding-left:2px}.intro>div:first-child{border-top:0}.run-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){.files td:nth-child(2),.files th:nth-child(2){display:none}.speed-note{display:none}}
+
+/* how it runs */
+.story{margin:6px 0 22px;padding:26px 0 8px;border-top:1px solid var(--line)}
+.story-head{margin-bottom:22px}
+.kicker{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#00a58f;margin:0 0 8px}
+.story h2{font-size:clamp(28px,3.4vw,46px);font-weight:560;letter-spacing:-.05em;line-height:1.08;margin:0}
+.story h2 span{color:#7d918d}
+.story-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:18px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:6px}
+.layer{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 16px;border-radius:12px;background:linear-gradient(100deg,#f4faf8,#fff);border:1px solid #dfe9e6;position:relative}
+.layer:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#04beaa;box-shadow:0 0 7px #4ef5d4}
+.layer b{font-weight:620;font-size:15px;letter-spacing:-.02em}
+.layer span{font:11px var(--mono);color:var(--muted);margin-top:2px}
+.layer.hw{background:linear-gradient(100deg,#13292a,#1c3634);border-color:#294442}
+.layer.hw b{color:#ecfffa}.layer.hw span{color:#8fd9cb}
+.cards,.copro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.copro{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.card{border:1px solid #e1e9e7;border-radius:16px;padding:18px 18px 16px;background:#fff;display:flex;flex-direction:column}
+.card-k{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#00a58f;margin:0}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.035em;margin:8px 0 6px}
+.card p{margin:0;color:#4f6662;font-size:13.5px;line-height:1.5}
+.card .card-n{margin-top:auto;padding-top:12px;font:600 12px var(--mono);color:var(--ink)}
+.card .card-n:empty{display:none}
+@media(max-width:1030px){.story-grid{grid-template-columns:minmax(0,1fr)}.copro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.cards,.copro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav a:nth-child(n+4){display:none}}
+
+/* FPGA usage */
+.fpga-tile{margin:0 0 16px}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.meter span{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meter b{display:block;font:600 clamp(22px,2.4vw,32px)/1.15 "DM Sans",Arial,sans-serif;letter-spacing:-.04em;margin:4px 0 2px}
+.meter small{font:11px var(--mono);color:var(--muted)}
+.meter i{display:block;height:5px;margin-top:8px;border-radius:5px;background:#e3ecea;overflow:hidden}
+.meter i:before{content:"";display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#5fb9ae,#04beaa);box-shadow:0 0 7px #4ef5d4}
+.fpga-split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.fpga-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:#eef3f2}
+.fpga-bar div{height:100%;min-width:2px}
+.fpga-tile table{width:100%}
+.fpga-tile td:not(:first-child),.fpga-tile th:not(:first-child){text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fpga-tile td:first-child{font-weight:600}
+.fpga-tile td:first-child i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:8px;vertical-align:0}
+.fpga-tile tr.mine td:first-child{color:var(--teal)}
+@media(max-width:750px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.fpga-tile th:nth-child(5),.fpga-tile td:nth-child(5){display:none}}

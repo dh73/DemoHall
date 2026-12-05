@@ -7,7 +7,7 @@
 <meta name="description" content="DemoHall hardware exhibits: Afterglow, an 80 MHz AVR ray-tracing cockpit, and Ignition, Linux and X11 on an 8-bit AVR.">
 <title>DemoHall — Exhibits</title>
 <style>
-@font-face{font-family:DM Sans;src:url("atmega328p/afterglow/assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
+@font-face{font-family:DM Sans;src:url("assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
 :root{color-scheme:light;--ink:#101d20;--dim:#526265;--edge:#dae3e3;--ice:#84d8ce;--mint:#12756c;--font:'DM Sans',Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-width:280px;background:#fff;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none} button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid #097b71;outline-offset:5px}.skip{position:absolute;left:1rem;top:-4rem;background:#fff;padding:.6rem;z-index:3}.skip:focus{top:1rem}
@@ -37,10 +37,10 @@ main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end
 <main class="wrap" id="exhibits">
 <div class="heading"><h1>Exhibits</h1></div>
 <article class="feature" aria-labelledby="afterglow">
-<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ATmega328P</div><h2 id="afterglow">Afterglow</h2><p>8-bit ray tracing</p><a class="open" href="atmega328p/afterglow/">Open cockpit <b aria-hidden="true">→</b></a></div>
+<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ATmega328P</div><h2 id="afterglow">Afterglow</h2><p>8-bit ray tracing</p><a class="open" href="atmega328p/afterglow/">Open exhibit <b aria-hidden="true">→</b></a></div>
 <figure class="gallery">
-<div class="frame"><a class="photo-link" href="atmega328p/afterglow/" aria-label="Open the Afterglow cockpit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="atmega328p/afterglow/assets/afterglow.png"><img id="scene" src="atmega328p/afterglow/assets/afterglow.gif" alt="Reflective spheres above a checkerboard at sunset, captured from the AVR display" width="336" height="216"></picture></a><span class="rail" aria-hidden="true"><i></i></span></div>
-<figcaption class="caption">LCD capture <button class="motion" id="motion" type="button" aria-label="Show still frame" hidden><span aria-hidden="true" id="motion-icon" class="pause"></span></button></figcaption></figure>
+<div class="frame"><a class="photo-link" href="atmega328p/afterglow/" aria-label="Open the Afterglow exhibit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="atmega328p/afterglow/assets/card.png"><img id="scene" src="atmega328p/afterglow/assets/card.gif" alt="Reflective spheres above a checkerboard at sunset, captured from the LCD bus of the board" width="336" height="216"></picture></a><span class="rail" aria-hidden="true"><i></i></span></div>
+<figcaption class="caption">LCD bus capture, from the board <button class="motion" id="motion" type="button" aria-label="Show still frame" hidden><span aria-hidden="true" id="motion-icon" class="pause"></span></button></figcaption></figure>
 <dl class="metrics"><div><dt>Core clock</dt><dd>80 MHz</dd></div><div><dt>Display</dt><dd>112 × 72</dd></div><div><dt>Color</dt><dd>RGB565</dd></div></dl>
 </article>
 <article class="feature" aria-labelledby="ignition">
@@ -60,7 +60,7 @@ let moving;
 function show(play){
  moving=play;
  image.parentNode.querySelector('source')?.remove();
- image.src='atmega328p/afterglow/assets/afterglow.'+(play?'gif':'png');
+ image.src='atmega328p/afterglow/assets/card.'+(play?'gif':'png');
  document.getElementById('motion-icon').className=play?'pause':'start';
  button.setAttribute('aria-label',play?'Show still frame':'Play LCD capture');
  button.title=button.getAttribute('aria-label');

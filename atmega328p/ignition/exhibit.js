@@ -214,6 +214,105 @@
     area('c-held', run, run.status.held.map(v => 100 * v), 100, v => v.toFixed(0) + '%');
   }
 
+  // ------------------------------------------------------------------ introduction and kit
+  function intro(run) {
+    const T = run.totals, ev = run.ev, rel = run.released;
+    const after = l => ev[l] ? mmss(ev[l].t - rel) : '—';
+    $('intro-perf').textContent = (T.retired / (T.avrMs / 1000) / 1e6).toFixed(1) +
+      ' M instructions/s. Shell ' + after('Shell') + ' and X11 window ' + after('X11 window') +
+      ' after the AVR starts. BogoMIPS ' + (run.facts.bogomips || '—') + '.';
+  }
+  const KIT_FILES = {
+    'fpga.sof': 'FPGA image', 'image/ddr.hex.xz': 'Linux image for DDR',
+    'image/perm.mem': 'Resident AVR code', 'run.py': 'Programs, loads, console, display',
+    'jtag_endpoint.tcl': 'JTAG endpoint for quartus_stp', 'README.txt': 'Requirements and steps',
+    'SHA256SUMS': 'Checksums',
+  };
+  function size(n) {
+    return n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1e3 ? (n / 1e3).toFixed(1) + ' KB' : n + ' B';
+  }
+  function kit(run) {
+    if (!run.kit) return;
+    const files = run.kit.files, body = $('kit-files');
+    for (const name of Object.keys(KIT_FILES)) {
+      const f = files[name];
+      if (!f) continue;
+      const tr = document.createElement('tr');
+      const a = document.createElement('a');
+      a.href = 'kit/' + name; a.textContent = name; a.setAttribute('download', '');
+      const cells = [a, KIT_FILES[name], size(f.bytes), f.sha256.slice(0, 12) + '…'];
+      cells.forEach((c, i) => {
+        const td = document.createElement('td');
+        if (c instanceof Node) td.appendChild(c); else td.textContent = c;
+        if (i === 3) td.title = f.sha256;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    }
+    $('kit-zip').textContent = 'Download the kit · ZIP ' + size(files['ignition-de10nano.zip'].bytes);
+    $('kit-src').textContent = 'Source of the Linux image · ' + size(files['ignition-source.tar.xz'].bytes);
+    $('run-it').hidden = false;
+  }
+
+  // ------------------------------------------------------------------ how it runs
+  function story(run) {
+    const T = run.totals, P = run.facts.port || {};
+    const pct = v => Math.round(100 * v) + ' %';
+    document.querySelectorAll('[data-port]').forEach(e => {
+      const p = P[e.dataset.port];
+      if (p) e.textContent = '+' + p.lines.toLocaleString('en-US') + ' lines · ' + p.files + ' files' +
+        (p.patches ? ' · ' + p.patches + (p.patches === 1 ? ' patch' : ' patches') : '');
+    });
+    $('n-portal').textContent = big(T.dcmds) + ' transfers in this run · core waiting ' + pct(T.held);
+    $('n-pager').textContent = big(T.hits + T.fills) + ' page switches · ' + pct(T.hits / (T.hits + T.fills)) + ' already on chip';
+    $('n-port').textContent = (run.facts.image_mb || '—') + ' MB image loaded through it at ' + (run.facts.load_kbs || '—') + ' KB/s';
+    if (P.sources) $('n-build').textContent = P.sources + ' pinned sources · built on two different hosts: the same image';
+  }
+  // ------------------------------------------------------------------ FPGA usage (fit report)
+  function fpgaUsage(run) {
+    const F = run.fpga;
+    if (!F) return;
+    const S = F.summary, pct = (a, b) => Math.round(100 * a / b);
+    const kbit = b => b >= 1e6 ? (b / 1e6).toFixed(2) + ' Mbit' : b >= 1e3 ? Math.round(b / 1e3) + ' kbit' : b ? b + ' bit' : '—';
+    $('fpga-device').textContent = 'CYCLONE V ' + S.device + ' · ONE FIT AT 80 MHz';
+    const meters = [
+      ['Logic', S.alms[0].toLocaleString('en-US'), 'of ' + S.alms[1].toLocaleString('en-US') + ' ALMs', pct(S.alms[0], S.alms[1])],
+      ['Registers', S.registers.toLocaleString('en-US'), 'of ' + (4 * S.alms[1]).toLocaleString('en-US'), pct(S.registers, 4 * S.alms[1])],
+      ['Block memory', (S.bits[0] / 1e6).toFixed(2) + ' Mbit', S.m10k[0] + ' of ' + S.m10k[1] + ' M10K blocks', pct(S.bits[0], S.bits[1])],
+      ['DSP', String(S.dsp[0]), 'of ' + S.dsp[1] + ' blocks', pct(S.dsp[0], S.dsp[1])],
+    ];
+    for (const [label, big, sub, p] of meters) {
+      const d = document.createElement('div');
+      d.className = 'meter';
+      const s = document.createElement('span'); s.textContent = label + ' · ' + p + ' %';
+      const b = document.createElement('b'); b.textContent = big;
+      const m = document.createElement('small'); m.textContent = sub;
+      const i = document.createElement('i'); i.style.setProperty('--p', Math.max(1, p) + '%');
+      d.append(s, b, m, i);
+      $('fpga-meters').appendChild(d);
+    }
+    const colors = ['#0f6f60', '#04beaa', '#5fd6c3', '#9fe6da', '#2f8f83', '#7cc9be', '#b9ece3', '#3fa597', '#d4f3ee', '#cfdad8'];
+    const groups = F.groups.filter(g => g.alms > 0.5 || g.bits > 0);
+    groups.forEach((g, i) => {
+      const seg = document.createElement('div');
+      seg.style.flexGrow = g.alms;
+      seg.style.background = colors[i % colors.length];
+      seg.title = g.name + ' · ' + Math.round(g.alms) + ' ALMs';
+      $('fpga-bar').appendChild(seg);
+      const tr = document.createElement('tr');
+      if (F.highlight && F.highlight.includes(g.name)) tr.className = 'mine';
+      const first = document.createElement('td');
+      const sw = document.createElement('i'); sw.style.background = colors[i % colors.length];
+      first.append(sw, g.name);
+      tr.appendChild(first);
+      for (const v of [Math.round(g.alms).toLocaleString('en-US') + ' · ' + (100 * g.alms / S.alms[1]).toFixed(1) + ' %',
+                       Math.round(g.registers).toLocaleString('en-US'), kbit(g.bits), g.dsp ? String(g.dsp) : '—']) {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+      }
+      $('fpga-rows').appendChild(tr);
+    });
+    $('fpga').hidden = false;
+  }
   // ------------------------------------------------------------------ player
   function player(run) {
     let t = 0, playing = false, speed = 60, last = 0, frameAt = -2, lineAt = -2, userScroll = 0;
@@ -345,10 +444,16 @@
       seek(e ? e.t : run.end);
     });
     scrub.addEventListener('input', () => seek(run.end * scrub.value / 1000));
+    function speedNote() {
+      $('speed-note').textContent = speed === 1 ? 'as on the board: ' + mmss(run.end)
+        : mmss(run.end) + ' on the board, ' + mmss(run.end / speed) + ' here';
+    }
     document.querySelectorAll('.source-select button').forEach(b => b.addEventListener('click', () => {
       speed = +b.dataset.speed;
       document.querySelectorAll('.source-select button').forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+      speedNote();
     }));
+    speedNote();
     render();
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!calm && 'IntersectionObserver' in window) {
@@ -364,6 +469,10 @@
     return r.json();
   }).then(run => {
     prepare(run);
+    intro(run);
+    story(run);
+    fpgaUsage(run);
+    kit(run);
     stages(run);
     system(run);
     charts(run);

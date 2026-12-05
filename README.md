@@ -6,9 +6,9 @@
 
 ATmega328P · 80 MHz · RGB565
 
-[![An orbit of reflective spheres above a checkerboard at sunset](atmega328p/afterglow/assets/afterglow.gif)](https://dh73.github.io/DemoHall/atmega328p/afterglow/)
+[![An orbit of reflective spheres above a checkerboard at sunset, captured from the board](atmega328p/afterglow/assets/card.gif)](https://dh73.github.io/DemoHall/atmega328p/afterglow/)
 
-[Open cockpit](https://dh73.github.io/DemoHall/atmega328p/afterglow/) · [Exhibit files](atmega328p/afterglow/)
+[Open exhibit](https://dh73.github.io/DemoHall/atmega328p/afterglow/) · [Exhibit files](atmega328p/afterglow/)
 
 ### Ignition
 
