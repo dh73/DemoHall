@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="DemoHall hardware exhibits. Open Afterglow, an 80 MHz AVR ray-tracing cockpit.">
+<meta name="description" content="DemoHall hardware exhibits: Afterglow, an 80 MHz AVR ray-tracing cockpit, and Ignition, Linux and X11 on an 8-bit AVR.">
 <title>DemoHall — Exhibits</title>
 <style>
 @font-face{font-family:DM Sans;src:url("atmega328p/assets/DMSans.ttf") format("truetype");font-weight:100 1000;font-display:swap}
@@ -28,6 +28,7 @@ main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end
 @media(max-width:610px){.top{height:62px}.brand{font-size:22px}.nav{font-size:12px}.feature{display:flex;flex-direction:column;align-items:stretch;border-radius:17px}.gallery{order:0;padding:clamp(28px,8vw,45px) 13% 45px}.frame{max-width:350px;transform:none}.copy{order:1;padding:22px}.copy h2{font-size:clamp(47px,10vw,61px);margin-top:8px}.copy p{font-size:17px}.open{margin-top:20px}.metrics{order:2;padding:12px 22px;justify-content:space-between;gap:8px}.metrics dd{font-size:13px}.metrics dt{font-size:10px}.heading{padding-bottom:15px}main{padding-block:30px}.caption{bottom:10px}.nav .current{display:none}}
 @media(min-width:611px){main{padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.feature+.feature{margin-top:28px}.photo-link img.fb{aspect-ratio:4 / 3}
 </style>
 </head>
 <body>
@@ -41,6 +42,13 @@ main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end
 <div class="frame"><a class="photo-link" href="atmega328p/" aria-label="Open the Afterglow cockpit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="atmega328p/assets/afterglow.png"><img id="scene" src="atmega328p/assets/afterglow.gif" alt="Reflective spheres above a checkerboard at sunset, captured from the AVR display" width="336" height="216"></picture></a><span class="rail" aria-hidden="true"><i></i></span></div>
 <figcaption class="caption">LCD capture <button class="motion" id="motion" type="button" aria-label="Show still frame" hidden><span aria-hidden="true" id="motion-icon" class="pause"></span></button></figcaption></figure>
 <dl class="metrics"><div><dt>Core clock</dt><dd>80 MHz</dd></div><div><dt>Display</dt><dd>112 × 72</dd></div><div><dt>Color</dt><dd>RGB565</dd></div></dl>
+</article>
+<article class="feature" aria-labelledby="ignition">
+<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ATmega328P · Linux</div><h2 id="ignition">Ignition</h2><p>Linux and X11 on an 8-bit AVR</p><a class="open" href="linux/">Open exhibit <b aria-hidden="true">→</b></a></div>
+<figure class="gallery">
+<div class="frame"><a class="photo-link" href="linux/" aria-label="Open the Ignition exhibit"><img class="fb" src="linux/assets/card.png" alt="The X11 window the AVR drew: the kernel's version and two rectangles" width="320" height="240"></a><span class="rail" aria-hidden="true"><i></i></span></div>
+<figcaption class="caption">Framebuffer capture</figcaption></figure>
+<dl class="metrics"><div><dt>Core clock</dt><dd>80 MHz</dd></div><div><dt>Kernel</dt><dd>Linux 6.12</dd></div><div><dt>Display</dt><dd>X11 · 320 × 240</dd></div></dl>
 </article></main>
 <script>
 const oldAnchor = { '#trace': '#instruments', '#architecture': '#architecture' }[location.hash];

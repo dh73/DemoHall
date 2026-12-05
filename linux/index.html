@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ignition. Linux 6.12 and X11 on an ATmega328P core in the FPGA of a DE10-Nano, captured live from the board.">
+<title>Ignition / DemoHall</title>
+<link rel="stylesheet" href="../atmega328p/cockpit.css">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="exhibit.js"></script>
+</head>
+<body>
+<a class="skip" href="#instruments">Skip to instruments</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
+  <nav aria-label="Exhibit"><a href="#instruments">Run</a><a href="#log">Boot log</a><a href="#stages">Stages</a><a href="#system">System</a><a href="#measurements">Measurements</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow"><i aria-hidden="true"></i> AVR5 <span>/</span> ATmega328P <span>/</span> DE10-Nano</p><h1>Ignition<span>.</span></h1><p class="subtitle">Linux 6.12 <span> / </span> X11 <span> / </span> 8-bit AVR core</p></div>
+  <div class="source-box"><div class="source-select" role="group" aria-label="Replay speed"><button type="button" data-speed="1" aria-pressed="false"><i></i>1×</button><button type="button" data-speed="10" aria-pressed="false"><i></i>10×</button><button type="button" data-speed="60" aria-pressed="true"><i></i>60×</button><button type="button" data-speed="300" aria-pressed="false"><i></i>300×</button></div><div class="source-meta">Live capture from the board <b>·</b> JTAG <b>·</b> 80 MHz <b>·</b> 12.5 ns / clock</div></div>
+</section>
+
+<section id="instruments" class="dash" aria-label="The recorded run">
+  <section class="tile term-tile" aria-labelledby="console-h"><header class="tile-head"><h2 id="console-h"><span class="section-glyph list-glyph" aria-hidden="true"></span>Console</h2><span class="readout-label">HOST <b>/</b> TTYS0 <b>/</b> 1 MBAUD</span></header>
+    <div class="glass term-glass"><pre id="term" class="term" tabindex="0" aria-label="Host steps and the AVR console at the current time"></pre></div>
+    <div class="display-info"><span class="status"><i id="dot"></i><span id="state">Paused</span></span><span id="phase">—</span><span class="right" id="clock">00:00 / 00:00</span></div>
+  </section>
+  <section class="tile display-tile" aria-labelledby="display-h"><header class="tile-head"><h2 id="display-h"><span class="section-glyph screen-glyph" aria-hidden="true"></span>Display</h2><span class="readout-label">/DEV/FB0 <b>/</b> 320 × 240 <b>/</b> RGB565</span></header>
+    <div class="glass"><img id="fb" alt="The AVR's framebuffer at the current time" width="320" height="240"></div>
+    <div class="display-info"><span>FRAME <b id="frame">0 / 0</b></span><span>FRAMEBUFFER IN DDR</span><span class="right">READ OVER JTAG</span></div>
+    <div class="transport" aria-label="Replay controls"><button id="play" class="transport-primary" type="button">Play</button><button id="back" type="button">− 30 s</button><button id="fwd" type="button">+ 30 s</button><button id="prev" type="button">◀ Event</button><button id="next" type="button">Event ▶</button><button id="restart" type="button">Restart</button></div>
+  </section>
+</section>
+
+<div class="timeline">
+  <div class="rail" aria-hidden="true"><i id="fill"></i></div>
+  <div id="ticks" class="ticks" aria-hidden="true"></div>
+  <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the run">
+</div>
+
+<div class="metrics m6">
+  <div><span>Run time</span><b id="m-run">00:00</b></div>
+  <div><span>AVR time</span><b id="m-time">—</b></div>
+  <div><span>Instructions</span><b id="m-ins">0</b></div>
+  <div><span>DDR transfers</span><b id="m-ddr">0</b></div>
+  <div><span>Code pages loaded</span><b id="m-fill">0</b></div>
+  <div><span>Core held</span><b id="m-held">—</b></div>
+</div>
+
+<div class="middle logs" id="log">
+  <section class="tile log-tile" aria-labelledby="log-h"><header class="tile-head"><h2 id="log-h"><span class="section-glyph list-glyph" aria-hidden="true"></span>Boot log</h2><span class="readout-label" id="log-count">FULL CONSOLE</span></header>
+    <div class="log" id="bootlog" tabindex="0" aria-label="The complete console of the run, one line per row with its time"></div>
+  </section>
+  <section class="tile trace-tile" aria-labelledby="events-h"><header class="tile-head"><h2 id="events-h"><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Events</h2><span class="readout-label">RUN TIME</span></header>
+    <div class="trace-wrap"><table><tbody id="events"></tbody></table></div>
+  </section>
+</div>
+
+<section class="tile stages-tile" id="stages" aria-labelledby="stages-h"><header class="tile-head"><h2 id="stages-h"><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Stages</h2><span class="readout-label">PER STAGE OF THE RUN</span></header>
+  <div class="stagebar" id="stagebar" aria-hidden="true"></div>
+  <div class="stage-wrap"><table><thead><tr><th>Stage</th><th>Start</th><th>Duration</th><th>Instructions</th><th>MIPS</th><th>DDR transfers</th><th>Code pages loaded</th><th>Core held</th></tr></thead><tbody id="stages-body"></tbody></table></div>
+</section>
+
+<section class="tile system-tile" id="system" aria-labelledby="system-h"><header class="tile-head"><h2 id="system-h"><span class="section-glyph network-glyph" aria-hidden="true"></span>System</h2><span class="readout-label">SELECT A BLOCK</span></header>
+  <div class="system">
+    <div class="map">
+      <svg id="map" viewBox="0 0 1200 560" role="group" aria-label="System map: host PC, FPGA, HPS and DDR">
+        <defs><filter id="led" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <rect class="f-board" x="230" y="20" width="950" height="520" rx="22"/><text class="f-t" x="252" y="46">DE10-NANO</text>
+        <rect class="f-host" x="20" y="150" width="180" height="300" rx="16"/><text class="f-t" x="38" y="176">HOST PC</text>
+        <rect class="f-fpga" x="252" y="60" width="660" height="460" rx="18"/><text class="f-t" x="272" y="86">CYCLONE V FPGA · 80 MHz</text>
+        <rect class="f-group" x="272" y="110" width="150" height="180" rx="12"/><text class="f-t" x="286" y="132">JTAG</text>
+        <rect class="f-core" x="448" y="110" width="236" height="190" rx="14"/><path class="f-led" d="M470 110.5H662"/><text class="f-t light" x="464" y="133">AVR5 CORE</text>
+        <rect class="f-group" x="708" y="110" width="186" height="190" rx="12"/><text class="f-t" x="722" y="132">COPROCESSORS</text>
+        <rect class="f-group" x="448" y="326" width="236" height="170" rx="12"/><text class="f-t" x="464" y="348">PROGRAM MEMORY</text>
+        <rect class="f-mem" x="934" y="60" width="226" height="130" rx="14"/><text class="f-t" x="950" y="86">HPS</text>
+        <rect class="f-mem" x="934" y="214" width="226" height="306" rx="14"/><text class="f-t" x="950" y="240">DDR3 · 1 GiB</text>
+        <g class="wires" filter="url(#led)">
+          <path d="M184 225H238V172H284"/><path d="M184 295H246V244H284"/><path d="M184 365H246V244"/>
+          <path d="M410 172H430V205H448"/>
+          <path d="M684 180H708"/><path d="M684 255H708"/>
+          <path d="M801 288V312H696V456H670"/>
+          <path d="M860 300V380"/>
+          <path d="M410 250H428V508H800V446"/>
+          <path d="M894 412H918V137H948"/>
+          <path d="M1047 174V254"/>
+        </g>
+        <g class="parts">
+          <g class="part" data-part="console" tabindex="0"><rect x="36" y="196" width="148" height="58" rx="10"/><text class="p-n" x="50" y="221">Console</text><text class="p-s" x="50" y="241">ttyS0</text></g>
+          <g class="part" data-part="viewer" tabindex="0"><rect x="36" y="266" width="148" height="58" rx="10"/><text class="p-n" x="50" y="291">Display</text><text class="p-s" x="50" y="311">framebuffer pages</text></g>
+          <g class="part" data-part="loader" tabindex="0"><rect x="36" y="336" width="148" height="58" rx="10"/><text class="p-n" x="50" y="361">Loader</text><text class="p-s" x="50" y="381">FPGA · DDR image</text></g>
+          <g class="part" data-part="bridge" tabindex="0"><rect x="284" y="142" width="126" height="60" rx="10"/><text class="p-n" x="296" y="167">Console bridge</text><text class="p-s" x="296" y="187">1 Mbaud</text></g>
+          <g class="part" data-part="link" tabindex="0"><rect x="284" y="214" width="126" height="60" rx="10"/><text class="p-n" x="296" y="239">Host link</text><text class="p-s" x="296" y="259">image · counters</text></g>
+          <g class="part dark" data-part="cpu" tabindex="0"><rect x="462" y="146" width="208" height="42" rx="9"/><text class="p-n" x="476" y="166">CPU</text><text class="p-s" x="476" y="181">8-bit · 32 registers</text></g>
+          <g class="part dark" data-part="sram" tabindex="0"><rect x="462" y="196" width="100" height="42" rx="9"/><text class="p-n" x="476" y="216">SRAM</text><text class="p-s" x="476" y="231">2 KB</text></g>
+          <g class="part dark" data-part="usart" tabindex="0"><rect x="570" y="196" width="100" height="42" rx="9"/><text class="p-n" x="584" y="216">USART0</text><text class="p-s" x="584" y="231">console</text></g>
+          <g class="part dark" data-part="timer" tabindex="0"><rect x="462" y="246" width="208" height="42" rx="9"/><text class="p-n" x="476" y="266">Timer1</text><text class="p-s" x="476" y="281">100 Hz tick</text></g>
+          <g class="part" data-part="portal" tabindex="0"><rect x="720" y="146" width="162" height="66" rx="10"/><text class="p-n" x="734" y="172">Data portal</text><text class="p-s" x="734" y="192">32-bit · 1, 2, 4 B</text></g>
+          <g class="part" data-part="pager" tabindex="0"><rect x="720" y="222" width="162" height="66" rx="10"/><text class="p-n" x="734" y="248">Code pager</text><text class="p-s" x="734" y="268">4 KB pages</text></g>
+          <g class="part" data-part="resident" tabindex="0"><rect x="462" y="362" width="100" height="56" rx="10"/><text class="p-n" x="474" y="386">Resident</text><text class="p-s" x="474" y="404">4.5 KB</text></g>
+          <g class="part" data-part="window" tabindex="0"><rect x="570" y="362" width="100" height="56" rx="10"/><text class="p-n" x="582" y="386">Window</text><text class="p-s" x="582" y="404">4 KB</text></g>
+          <g class="part" data-part="slots" tabindex="0"><rect x="462" y="428" width="208" height="56" rx="10"/><text class="p-n" x="474" y="452">Slots</text><text class="p-s" x="474" y="470">32 × 4 KB, on chip</text></g>
+          <g class="part" data-part="axi" tabindex="0"><rect x="708" y="380" width="186" height="66" rx="10"/><text class="p-n" x="722" y="406">Memory port</text><text class="p-s" x="722" y="426">shared memory port</text></g>
+          <g class="part mem" data-part="sdram" tabindex="0"><rect x="948" y="100" width="198" height="74" rx="10"/><text class="p-n" x="962" y="128">SDRAM controller</text><text class="p-s" x="962" y="148">ARM cores in reset</text></g>
+          <g class="part mem" data-part="kcode" tabindex="0"><rect x="948" y="254" width="198" height="74" rx="10"/><text class="p-n" x="962" y="282">Kernel code</text><text class="p-s" x="962" y="302">40.8 MiB · 4 KB pages</text></g>
+          <g class="part mem" data-part="ram" tabindex="0"><rect x="948" y="338" width="198" height="74" rx="10"/><text class="p-n" x="962" y="366">Linux RAM</text><text class="p-s" x="962" y="386">384 MiB</text></g>
+          <g class="part mem" data-part="fb" tabindex="0"><rect x="948" y="422" width="198" height="74" rx="10"/><text class="p-n" x="962" y="450">Framebuffer</text><text class="p-s" x="962" y="470">320 × 240 RGB565</text></g>
+        </g>
+      </svg>
+    </div>
+    <aside class="inspector" aria-live="polite">
+      <div><p class="i-group" id="i-group"></p>
+      <h3 id="i-name"></h3></div>
+      <p class="i-text" id="i-text"></p>
+      <dl id="i-spec"></dl>
+      <p class="i-run" id="i-run"></p>
+    </aside>
+  </div>
+</section>
+
+<div class="charts" id="measurements">
+  <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Instructions / s</h2><span class="readout-label">MILLIONS <b>/</b> AVR TIME</span></header><svg id="c-ips" role="img" aria-label="Instructions retired per second"></svg></section>
+  <section class="tile chart"><header class="tile-head"><h2><span class="section-glyph pulse-glyph" aria-hidden="true"></span>Core held</h2><span class="readout-label">SHARE OF CLOCKS <b>/</b> AVR TIME</span></header><svg id="c-held" role="img" aria-label="Share of clocks the core waits for the coprocessors"></svg></section>
+</div>
+
+<footer><a href="../">← DemoHall</a><a href="#instruments">Back to instruments ↑</a></footer>
+</main>
+</body>
+</html>
