@@ -154,23 +154,27 @@
       ['Idea', 'A general RVV core with a circuit for every instruction, including vector divide, square root and mask operations: 4,096-bit registers, a 256-bit datapath, eight lanes.'],
       ['17 November', 'A Premier synthesis stopped in a timing pass before placement. At that point it held 1,070,574 LUTs and 188,454 flip-flops, 51 and 4.5 times the chip, with −1,182 ns of slack at 50 MHz. The mapper then failed.'],
       ['6 and 7 December', 'Vivado at VLEN 512, the smallest size the RTL accepts: 296,030 LUTs, 14.2 times the chip, −66 ns at 50 MHz. With two lanes instead of eight: 225,493 LUTs. About 200,000 LUTs sit in blocks that do not shrink with the lane count.'],
+      ['Experiments', '162 ledger entries, S812 to S977. 21 kept; 25 not kept, 12 of them wrong results or failed checks (<a class="in" href="#experiments">all experiments</a>).'],
       ['Why', 'One operand buffer alone held 43,886 register bits (<a class="in" href="#fig-frame">figure 12</a>). Every rare instruction paid for its own circuit.'],
       ['Next step', 'Register rows in block RAM. Rare instructions in one shared microcode engine: 11 block RAMs and about 2,000 LUTs instead of a circuit each.']]],
     worker: ['Fast workers, slow CPU', null, [
       ['Idea', 'A 50 MHz scalar CPU hands vector work to FP32 and integer workers at 150 MHz. Queues, return buffers and per-request tracking keep many requests in flight.'],
       ['25 October', 'Seven whole-chip builds between 03:51 and 22:12, S130 to S443: 21,416 LUTs at first, 23,160 at the peak (111%), 20,558 at the end (98.8%). S443 was routed: it fits, and misses 150 MHz by 4.49 ns, with 17,037 failing endpoints on that clock.'],
+      ['Experiments', '546 ledger entries, S2 to S670, more than any other design. 163 kept; 155 not kept, 29 of them too large and 22 too slow (<a class="in" href="#experiments">all experiments</a>).'],
       ['Why', 'Control. The worst routed path ran through request tracking into the commit logic, 12 logic levels.'],
       ['Next step', 'Fewer things in flight: two issue slots, and each row checked only against the rows still in the pipeline (<a class="in" href="#fig-issue">figure 4</a>).'],
       ['Scope', 'These builds have no DDR or Ethernet.']]],
     bank: ['Eight register banks', null, [
       ['Idea', 'Split the vector registers into eight banks that share a pool of FP32 multiply-add units at 150 MHz, so several banks compute at once.'],
       ['28 and 29 October', 'Five builds of the arithmetic tile alone, before any CPU or I/O: 25,188 to 28,910 LUTs, 121% to 139% of the chip. Worst slack −9.9 to −19.7 ns at 150 MHz, before placement.'],
+      ['Experiments', '152 ledger entries, S458 to S811. 34 kept; 53 not kept, 17 of them too large and 12 too slow (<a class="in" href="#experiments">all experiments</a>).'],
       ['Why', 'Area and timing together. The largest tile, S720, rechecked at S741, had a 32-level path through classification and arbitration into a DSP input. In S750 the worst path, 18 levels, ran from program memory through hazard checks into the register write enable.'],
       ['Next step', 'One 256-bit row per clock for every unit, with the multipliers folded to 200 MHz to make room (<a class="in" href="#fig-fold">figure 3</a>).']]],
     fit: ['Fit first', null, [
       ['Idea', 'Start from what fits: one 256-bit row per clock, eight lanes on 16 DSPs at 200 MHz, rare instructions in microcode. Keep a feature only if the whole chip still routes.'],
       ['7 December', 'At least fourteen whole-chip builds in one day. Route 1: 15,245 LUTs, −1.44 ns. Route 4 met timing. Route 8 added four FP32 units and fell to −0.83 ns; route 11 met timing again at 18,595 LUTs. S983 added the microcode engine for all of RVV 1.0 and scalar F/D: 101% of the chip in synthesis.'],
       ['8 to 14 December', 'Area work brought it back under the line: S991 routed at 19,216 LUTs, S993 at −0.026 ns. Board build S1019 on 14 December: 19,587 LUTs (94%), +0.019 ns, with the DDR3 logic.'],
+      ['Experiments', '41 ledger entries, S979 to S1023. 33 kept, 21 of them board runs; 3 not kept (<a class="in" href="#experiments">all experiments</a>).'],
       ['Why it worked', 'Folding the integer lanes to 200 MHz cut the chip’s DSPs from 36 to 20 (<a class="in" href="#fig-fold">figure 3</a>). A register in front of the DSP inputs closed the last timing gap, and a formal proof showed it changes no result (<a class="in" href="#routes">figure 7</a>).'],
       ['Today', 'Runs on the board; the film was rendered on it. Earlier results name their own builds.']]]
   };

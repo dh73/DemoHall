@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Arty RVV, a RISC-V core with 2048-bit vector registers in the XC7A35T of an Arty A7: measured against other vector cores, with its architecture, the formal equality proofs behind it, kernel rates, FPGA use and a recorded ray tracing run.">
+<meta name="description" content="Arty RVV, a new RISC-V vector core with 2048-bit registers, designed for the XC7A35T of an Arty A7: measured against other vector cores, with its architecture, the formal equality proofs behind it, kernel rates, FPGA use and a recorded ray tracing run.">
 <title>Arty RVV / DemoHall</title>
 <link rel="stylesheet" href="../../assets/cockpit.css">
 <link rel="stylesheet" href="exhibit.css">
@@ -19,19 +19,20 @@
 <script defer src="scenes.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="paths.js"></script>
+<script defer src="core.js"></script>
 </head>
 <body>
 <a class="skip" href="#results">Skip to the results</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="../../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
-  <nav aria-label="Exhibit"><a href="#paths">Alternatives</a><a href="#results">Results</a><a href="#busy">Busy lanes</a><a href="#isa">Instructions</a><a href="#scenes">Scenes</a><a href="#design">Design</a><a href="#verification">Verification</a><a href="#proofs">Formal</a><a href="#rates">Rates</a><a href="#fpga">FPGA</a><a href="#film">Film</a><a href="#evidence">Evidence</a></nav>
+  <nav aria-label="Exhibit"><a href="#paths">Experiments</a><a href="#results">Results</a><a href="#busy">Busy lanes</a><a href="#isa">Instructions</a><a href="#scenes">Scenes</a><a href="#design">Design</a><a href="#proofs">Formal</a><a href="#verification">Verification</a><a href="#rates">Rates</a><a href="#fpga">FPGA</a><a href="#film">Film</a><a href="#evidence">Evidence</a></nav>
 </div></header>
 <main class="wrap">
 
 <section class="lead" aria-labelledby="title">
   <div class="lead-copy">
     <div class="lead-top">
-      <div><p class="eyebrow"><i aria-hidden="true"></i> RISC-V <span>/</span> 2048-BIT VECTORS <span>/</span> XC7A35T</p>
+      <div><p class="eyebrow"><i aria-hidden="true"></i> NEW RISC-V VECTOR CORE <span>/</span> XC7A35T</p>
       <h1 id="title">Arty RVV<span>.</span></h1></div>
       <figure class="lead-film"><canvas id="mini" width="128" height="112" role="img" aria-label="Ray traced film of four mirrored spheres, recorded from the board"></canvas>
         <button id="mini-play" type="button" aria-label="Play the film" disabled><i class="start" aria-hidden="true"></i></button>
@@ -40,13 +41,13 @@
     <p class="ask">The question</p>
     <p class="claim">What kind of RISC-V vector processor fits in an Arty A7-35T, one of the smallest FPGA boards?</p>
     <p class="ask">The answer</p>
-    <p class="answer">All of RVV 1.0, with <b>2,048-bit registers</b> and <b>eight FP32 lanes</b>. Frequent instructions run in pipelined hardware, up to 256 bits per clock; a few run in serial hardware, the rare ones in microcode. It fills 94% of the LUTs, meets its 100 and 200 MHz constraints, and on its best kernel issues FP32 multiply-adds in <b>98.9%</b> of clocks.</p>
+    <p class="answer"><b class="new">A new one, designed for it: Arty RVV.</b> It runs all of RVV 1.0, with <b>2,048-bit registers</b> and <b>eight FP32 lanes</b>. Frequent instructions run in pipelined hardware, up to 256 bits per clock; a few run in serial hardware, the rare ones in microcode. Its pipeline, vector unit, register file, lanes, data memory and microcode engine were written for this chip; the decoder, divider and FP32 arithmetic came from the project’s earlier cores, cut to fit. Formal proofs chose which smaller parts could replace larger ones. It fills 94% of the LUTs, meets its 100 and 200 MHz constraints, and on its best kernel issues FP32 multiply-adds in <b>98.9%</b> of clocks. Every result on this page was measured on it. Numbers such as S1019 name its builds, board runs and other experiments in the project’s ledger. See its <a class="in" href="#core-map">block diagram</a> and <a class="in" href="#source">source</a>.</p>
     <h2 class="mini-h">How it fits: new in this core</h2>
     <ol class="news">
       <li><a href="#fig-pair"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="2" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="2" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="1" y="12" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="12" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="1" y="22" width="27" height="7" rx="1" fill="#007768"/><rect x="31" y="22" width="27" height="7" rx="1" fill="#59cdb9"/><rect x="1" y="32" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="32" width="27" height="7" rx="1" fill="#dbe6e3"/></svg><b>Two register rows per INT32 multiply</b><span><em>9,663 → 5,567</em> cycles, matrix update</span><i>+24 DSP</i></a></li>
       <li><a href="#fig-fold"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M1 12V3h14.5v9H30V3h14.5v9H58" fill="none" stroke="#142323" stroke-width="1.4"/><rect x="1.0" y="21" width="13" height="16" rx="1" fill="#007768"/><rect x="15.5" y="21" width="13" height="16" rx="1" fill="#59cdb9"/><rect x="30.0" y="21" width="13" height="16" rx="1" fill="#007768"/><rect x="44.5" y="21" width="13" height="16" rx="1" fill="#59cdb9"/></svg><b>Eight lanes on 16 DSPs at 200 MHz</b><span><em>36 → 20</em> DSP, results at the same clock</span><i>a second clock</i></a></li>
       <li><a href="#fig-issue"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="4" width="28" height="14" rx="1" fill="#59cdb9"/><rect x="42" y="4" width="17" height="14" rx="1" fill="#4d6763"/><rect x="18" y="22" width="32" height="14" rx="1" fill="#007768"/></svg><b>Overlapped memory and arithmetic</b><span><em>607 → 463</em> cycles, SAXPY</span><i>+800 LUT</i></a></li>
-      <li><a href="#proofs"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="31" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="8" y="27" width="11.5" height="9" rx="1" fill="#007768"/><rect x="21" y="27" width="11.5" height="9" rx="1" fill="#59cdb9"/><rect x="34" y="27" width="11.5" height="9" rx="1" fill="#007768"/><path d="M58 2V38" stroke="#142323" stroke-width="1.4"/><path d="M47 18h8M47 22h8" stroke="#142323" stroke-width="2"/></svg><b>Smaller parts, formally proved equal</b><span><em>same outputs</em> as the old part, for all inputs after reset</span><i>4 units</i></a></li>
+      <li><a href="#proofs"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="31" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="8" y="27" width="11.5" height="9" rx="1" fill="#007768"/><rect x="21" y="27" width="11.5" height="9" rx="1" fill="#59cdb9"/><rect x="34" y="27" width="11.5" height="9" rx="1" fill="#007768"/><path d="M58 2V38" stroke="#142323" stroke-width="1.4"/><path d="M47 18h8M47 22h8" stroke="#142323" stroke-width="2"/></svg><b>Formal proofs to choose smaller parts</b><span><em>same values</em> at the same clocks, for all inputs after reset</span><i>4 cuts</i></a></li>
     </ol>
   </div>
 
@@ -68,12 +69,35 @@
       <li>Data lives in 32 KiB of on-chip memory. The DDR3 logic is built in, but no measurement here uses it.</li>
       <li>Machine mode only, no atomic instructions.</li>
     </ul>
-    <p class="note">Three other designs built for this chip, and why they failed: <a class="in" href="#paths">Alternatives</a>. How it compares with other small vector cores: <a class="in" href="#results">Results</a>. How well it uses its lanes: <a class="in" href="#busy">Busy lanes</a>.</p>
+    <p class="note">The 998 experiments and three earlier designs that led to it: <a class="in" href="#paths">Experiments</a>. How it compares with other small vector cores: <a class="in" href="#results">Results</a>. How well it uses its lanes: <a class="in" href="#busy">Busy lanes</a>.</p>
   </section>
 </section>
 
 <section id="paths" class="part" aria-labelledby="paths-h">
-  <header class="part-head"><h2 id="paths-h">Four designs for one small chip</h2><p>Between 8 October and 15 December 2026, four designs were built for this XC7A35T, most synthesized or routed as a whole chip. The teal corner of the map holds builds within 20,800 LUTs and with no negative setup slack; a design that fits must also pass the other resource and timing checks. Three designs never reached it. The fourth is the core on this page.</p></header>
+  <header class="part-head"><h2 id="paths-h">998 experiments, one core</h2><p>This core came out of a long series of experiments. From 24 October to 14 December 2026, the project’s ledger numbered 998 of them, across four designs for this XC7A35T. The first three designs took 860 experiments, and each ran into the chip’s limits: more LUTs than it has, or clocks it could not meet. 97 more built the kernels, tools and records that all four designs shared. The fourth design started from those limits instead of from a list of features. Its 41 experiments, in the last eight days, produced the core on this page.</p></header>
+  <ol class="designs" aria-label="The four designs">
+    <li><b>Fast workers, slow CPU</b><p>A 50 MHz scalar CPU hands vector work to FP32 and integer workers at 150 MHz.</p></li>
+    <li><b>Eight register banks</b><p>The vector registers split into eight banks that share a pool of FP32 units.</p></li>
+    <li><b>Everything in hardware</b><p>A circuit for every RVV instruction, with 4,096&#8209;bit registers.</p></li>
+    <li class="us"><b>Fit first</b><p>Start from what fits: one 256-bit row per clock, eight lanes on 16 DSPs at 200 MHz, rare instructions in microcode. The core on this page.</p></li>
+  </ol>
+  <h3 class="sub-h exp-h" id="experiments">How the 998 experiments ended</h3>
+  <div class="split exp">
+    <div class="prose">
+      <p><b>An experiment</b> is one numbered entry in the project’s ledger: an RTL change, a build, a test, a measurement or a program, and what came of it. Only <b>41</b> are on this core. The other 957 tried the three earlier designs, or built the kernels, tools and records the designs share.</p>
+      <p><b>How the entries were counted.</b> Each of the 998 entries was read and filed under one design and its main result. Kept: the change stayed. Not kept: it failed, or did not pay. Steps: work prepared for a later entry, such as a model, a test bench, or a change waiting for its run. Findings: analyses that guided a choice, with no pass or fail of their own.</p>
+      <p><b>Where it converged.</b> The fourth design began from what the first three had shown: what did not fit, what missed its clock, and why. Its 41 entries, 7 to 14 December, produced the core: 33 kept, 21 of them board runs.</p>
+    </div>
+    <div>
+      <div class="legend" aria-hidden="true"><span><i class="x-kept"></i>kept</span><span><i class="x-notkept"></i>not kept</span><span><i class="x-step"></i>steps toward a later entry</span><span><i class="x-find"></i>findings</span></div>
+      <div id="exp-bars" class="xbars"></div>
+      <p class="note">Bar length counts entries. Hover over a segment for its count. Number ranges overlap where designs were worked on in parallel.</p>
+    </div>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="How the experiments that were not kept ended"><table class="data fails"><thead><tr><th scope="col">Not kept, because</th><th scope="col">Workers</th><th scope="col">Banks</th><th scope="col">Everything</th><th scope="col">Fit first</th><th scope="col">Project</th><th scope="col">All</th><th scope="col">Examples, with their entries</th></tr></thead><tbody><tr><th scope="row">Too large for the chip</th><td>29</td><td>17</td><td>1</td><td>1</td><td>0</td><td>48</td><td>A worker build with replicated metadata: 36,202 LUTs (S19). The eight-bank arithmetic alone, 7,279 LUTs more than the chip has (S683). The everything-in-hardware core, near 80,000 LUTs (S972). This core with all of RVV 1.0 in microcode: over 100% (S983), brought back by area work.</td></tr><tr><th scope="row">Missed its clock</th><td>22</td><td>12</td><td>0</td><td>1</td><td>0</td><td>35</td><td>A worker build with queued loads, 10.5 ns short of its clock (S103). The bank arithmetic alone, 13.5 ns short of 150 MHz (S673). This core, routed 0.307 ns short (S991); S994 met timing.</td></tr><tr><th scope="row">Wrong result, or a failed check</th><td>9</td><td>8</td><td>12</td><td>0</td><td>3</td><td>32</td><td>A proof attempt that could not close: its rule held at reset, but the step from one clock to the next failed (S212). Three corrupted literal operands (S298). Whole programs that stopped at instructions not yet built, vsext and vslideup among them (S815 to S820). Some were broken test fixtures, not hardware (S665, S726).</td></tr><tr><th scope="row">Worked, but no gain</th><td>70</td><td>13</td><td>7</td><td>0</td><td>2</td><td>92</td><td>One cycle saved (S9). A bitmask that took 8,200 LUTs where the raw form took 1,132 (S36). Eight banks, 2.84% slower (S463). A pipeline 63 cycles slower at the same clock (S684).</td></tr><tr><th scope="row">Did not finish</th><td>25</td><td>3</td><td>5</td><td>1</td><td>6</td><td>40</td><td>Jobs stopped at a memory limit (S153, S680) or expired in the queue (S139, S332). A run reached its limit of 100 million cycles (S821). The Pmod radio returned no bytes (S1016).</td></tr><tr class="tot"><th scope="row">All not kept</th><td>155</td><td>53</td><td>25</td><td>3</td><td>11</td><td>247</td><td></td></tr></tbody></table></div>
+  <details class="kinds-d"><summary>What kind of work the 998 entries were</summary><div class="scroll" tabindex="0" role="region" aria-label="Kinds of work"><table class="data kinds"><thead><tr><th scope="col">Main kind of work</th><th scope="col">Workers</th><th scope="col">Banks</th><th scope="col">Everything</th><th scope="col">Fit first</th><th scope="col">Project</th><th scope="col">All</th></tr></thead><tbody><tr><th scope="row">RTL changes</th><td>68</td><td>40</td><td>45</td><td>16</td><td>1</td><td>170</td></tr><tr><th scope="row">Synthesis, placement, routing</th><td>97</td><td>36</td><td>11</td><td>2</td><td>1</td><td>147</td></tr><tr><th scope="row">Programs and kernels</th><td>111</td><td>5</td><td>39</td><td>15</td><td>42</td><td>212</td></tr><tr><th scope="row">Verification</th><td>145</td><td>33</td><td>16</td><td>1</td><td>17</td><td>212</td></tr><tr><th scope="row">Measurements</th><td>95</td><td>20</td><td>20</td><td>6</td><td>8</td><td>149</td></tr><tr><th scope="row">Analyses and models</th><td>16</td><td>10</td><td>17</td><td>1</td><td>14</td><td>58</td></tr><tr><th scope="row">Records and process</th><td>14</td><td>8</td><td>14</td><td>0</td><td>14</td><td>50</td></tr><tr class="tot"><th scope="row">All</th><td>546</td><td>152</td><td>162</td><td>41</td><td>97</td><td>998</td></tr></tbody></table></div><p class="note">Each entry counts once, under its main kind. On this core, most checks were recorded inside the entries that made each change, so few show here as verification. <a class="in" href="#verification">Verification</a> lists them.</p></details>
+  <h3 class="sub-h" id="landed">Where each design landed on the chip</h3>
+  <p class="map-intro">Each mark is one build. Further right, more of the chip’s 20,800 LUTs are used; further down, the build misses its clock by more. A design fits only in the teal corner: inside the chip, with no negative setup slack. Three designs never reached it. The fourth is the core on this page.</p>
   <div class="pick" id="path-pick" role="group" aria-label="Design"><button type="button" data-path="all" aria-pressed="true">All four</button><button type="button" data-path="full" aria-pressed="false">Everything in hardware</button><button type="button" data-path="worker" aria-pressed="false">Fast workers, slow CPU</button><button type="button" data-path="bank" aria-pressed="false">Eight register banks</button><button type="button" data-path="fit" aria-pressed="false">Fit first</button></div>
   <div class="split wide-left paths">
     <div>
@@ -218,7 +242,7 @@
 </section>
 
 <section id="isa" class="part" aria-labelledby="isa-h">
-  <header class="part-head"><h2 id="isa-h">Instructions it runs</h2><p>RV32IMFDC scalar code and the RVV 1.0 vector set, VLEN 2,048, ELEN 64, checked by random programs against Spike but not by a compliance suite. The frequent instructions run in pipelined hardware. Serial hardware and the microcode engine of figure 1 run the rest.</p></header>
+  <header class="part-head"><h2 id="isa-h">Instructions it runs</h2><p>RV32IMFDC scalar code and the RVV 1.0 vector set, VLEN 2,048, ELEN 64, checked by random programs against Spike, the RISC-V reference simulator, but not by a compliance suite. The frequent instructions run in pipelined hardware. Serial hardware and the microcode engine of figure 1 run the rest.</p></header>
   <div class="legend" aria-hidden="true"><span><i class="k-a"></i>pipelined hardware</span><span><i class="k-l"></i>serial or iterative hardware</span><span><i class="k-n"></i>microcode engine</span></div>
   <div class="split even">
     <div><h4>Scalar, machine mode, six stages at 100 MHz</h4><div class="scroll" tabindex="0" role="region" aria-label="Scalar extensions"><table class="data isa" id="isa-s"></table></div></div>
@@ -329,47 +353,56 @@
   </article>
 </section>
 
-<section id="verification" class="part" aria-labelledby="verification-h">
-  <header class="part-head"><h2 id="verification-h">Verification</h2><p>Each layer compares a larger piece with an independent reference. Small units: a proof, or a reference model under random inputs, with errors planted to show the check can fail. The whole core: random programs against Spike, the RISC-V reference simulator, whose floating point is Berkeley SoftFloat. The board: results against exact oracles and Spike.</p></header>
-  <dl class="facts checks-facts">
-    <div><dt>Random unit checks</dt><dd>over 1.5 million</dd></div>
-    <div><dt>Random-program runs against Spike</dt><dd>1,440 at route 11</dd><dd class="dim">and 18 to 88 after later changes, through S993</dd></div>
-    <div><dt>Planted errors</dt><dd>22 of 22 caught</dd></div>
-    <div><dt>Bugs shown here</dt><dd>2, both fixed</dd></div>
-  </dl>
-  <h3 class="sub-h">Units</h3>
-  <div class="scroll" tabindex="0" role="region" aria-label="Unit checks"><table class="data vmx"><thead><tr><th scope="col">Unit</th><th scope="col">Proof, in-house formal tool</th><th scope="col">Random inputs against a reference model</th><th scope="col">Planted errors caught</th></tr></thead><tbody><tr><th scope="row">Integer slice, 4 DSPs</th><td class="no">—</td><td class="yes"><b>600,011</b><span>ALU and multiply results, every op at 8, 16, 32 bits, 3 seeds; an earlier slice version also on Vivado’s DSP48E1 model</span></td><td class="yes"><b>6 of 6</b><span>cascade, high carry, negate, overflow, separator, unsigned</span></td></tr><tr><th scope="row">Folded lane pair <a class="in" href="#fig-contract">7</a></th><td class="yes"><b>6 assertions</b><span>same results at F4 and F10</span></td><td class="yes"><b>156,192</b><span>results against two separate slices, 4 seeds</span></td><td class="no">—</td></tr><tr><th scope="row">Shared FP32 operands <a class="in" href="#fig-shared">8</a></th><td class="yes"><b>3 assertions</b><span>phase, select, inputs</span></td><td class="no">—</td><td class="yes"><b>1 of 1</b><span>two wires crossed: fails in 4 cycles</span></td></tr><tr><th scope="row">FP32 multiply-add</th><td class="yes"><b>5 of 5 stages</b><span>equal to the earlier core</span></td><td class="yes"><b>174,923</b><span>operations, bit-exact against the earlier core</span></td><td class="yes"><b>6 of 6</b><span>one per stage; result halves swapped, caught by random programs</span></td></tr><tr><th scope="row">52-bit split sum <a class="in" href="#fig-sum">10</a></th><td class="yes"><b>1 assertion</b><span>borrow across bit 47 reached</span></td><td class="yes"><b>300,000</b><span>operand pairs on the DSP48E1 primitive; 10,726 borrows</span></td><td class="no">—</td></tr><tr><th scope="row">Shifter, carry-less multiply <a class="in" href="#fig-clmul">9</a></th><td class="yes"><b>10 assertions</b><span>control, product, partial sums, shifts</span></td><td class="no">—</td><td class="yes"><b>2 of 2</b><span>fill bit dropped, y reversed</span></td></tr><tr><th scope="row">Data memory <a class="in" href="#fig-memory">5</a></th><td class="no">—</td><td class="yes"><b>365,953</b><span>vector reads and writes at random byte addresses</span></td><td class="yes"><b>5 of 5</b><span>write rotation, row select, read register, spill, byte-enable rotation</span></td></tr><tr><th scope="row">Register row pair <a class="in" href="#fig-pair">2</a></th><td class="no">—</td><td class="yes"><b>4,690 reads</b><span>1,065 pairs, 288 mask writes; 4 seeds × 1,024 mixed commands</span></td><td class="no">—</td></tr><tr><th scope="row">Microcode engine</th><td class="no">—</td><td class="yes"><b>6,300</b><span>single instructions of 224 kinds: the microcode on a model of the engine, against Spike</span></td><td class="yes"><b>2 of 2</b><span>fetch changes, caught as hangs</span></td></tr></tbody></table></div>
-  <p class="note">Figure numbers link to the design. The reference models: a behavioural model of each slice, the FP32 unit and adder of the earlier core, a byte model of the memory, and Spike for the microcode. — means no result recorded for this unit.</p>
-  <h3 class="sub-h">The whole core, then the board</h3>
-  <ol class="ladder">
-    <li><b>1,440</b><span class="lt">random-program runs against Spike, route 11</span><span>720 programs in five mixes of scalar, bit-manipulation, vector and FP32 instructions, each run with both fold settings. Each program ends by writing all 32 vector registers, 14 integer registers, vl, vtype, vxsat and vxrm to memory, plus fcsr and FP registers in the FP mixes, and all 32 KiB are compared. Later mixes add microcode and scalar FP. For S993, the last RTL change, 88 programs passed on 8 December; only their summary survives.</span></li>
-    <li><b>48 of 48</b><span class="lt">test programs, on each full regression</span><span>From S983 to S993; a few steps ran part of the set. Results equal to a stored gold image; cycle counts compared with the parent build.</span></li>
-    <li><b>DDR3</b><span class="lt">whole chip, simulated</span><span>The whole chip in simulation, with the vendor’s behavioural DDR3 model: writes and reads pass. The board runs use on-chip memory only.</span></li>
-    <li><b>438,912</b><span class="lt">result words from both cores, run S1001</span><span>Equal to exact integer oracles and Spike (S1001). Film runs check every pixel exactly, and the count of retired instructions against Spike. S1021 rejected all 47 deliberately corrupted inputs.</span></li>
-  </ol>
-  <h3 class="sub-h">What the checks found</h3>
-  <div class="bugs">
-    <article><h4>vfmv.f.s wrote zero</h4><p>Random programs with FP vector moves failed 4 of 4 seeds against Spike. Reduced to one instruction: the scalar result select missed this encoding. Fixed in route 11; the same mix then passed 200 of 200.</p><p class="by">Found by random programs, before any board run</p></article>
-    <article><h4>72 wrong underflow flags</h4><p>Board runs compared 23,040 words with Spike and an exact FMA oracle: 72 FP flags were wrong. RISC-V detects tininess after rounding; the unit judged it on a coarser grid. Fixed in S1013. Then those 23,040 words and 53,760 more matched, at the same cycle counts.</p><p class="by">Found on the board, against Spike and an exact FMA oracle</p></article>
-  </div>
-  <div class="split proof-end">
-    <div class="prose"><p><b>Not used:</b> UVM, the RISC-V compliance suites, a proof of the whole core. DDR3 was not run on the board.</p></div>
-    <div class="prose"><p><b>The board build:</b> S1019 descends from routed build S994 through three edits of the routed design: two UART counter changes, and the underflow fix with some LUT repacking. Timing was rechecked on the edited design; board runs checked its results against Spike. The matching RTL was not synthesized again or proved equal.</p></div>
-  </div>
-</section>
-
 <section id="proofs" class="part" aria-labelledby="proofs-h">
   <header class="part-head"><h2 id="proofs-h">Formal proofs behind the design</h2>
-    <p>To fit, the core gave up lanes, registers and long adders. Each time the question was the same: does the rest of the processor still get the same value at the clock it expects? A proof answers for every input after reset, under the conditions its harness states, and shows which registers are free to move. Each proof covers one unit. The rest was checked by simulation and on the board: <a class="in" href="#verification">Verification</a>.</p></header>
-
+    <p><b>Formal was used to design this core, not only to check it.</b> To fit, the core gave up lanes, registers and long adders. Each candidate cut went to the in-house formal tool with one question: does the rest of the processor still get the same value at the clock it expects? A proof made the cut part of the architecture; a counterexample ruled it out or set a rule. Each proof covers one unit, for every input after reset, under the conditions its harness states. The rest was checked by simulation and on the board: <a class="in" href="#verification">Verification</a>.</p></header>
+  <div class="trio fdesign">
+    <div><h3>Cut, then prove</h3><p>Four cuts were kept because a proof showed that nothing downstream could tell: eight lanes on 16 DSPs instead of 32, FP32 operands taken from the slices’ registers, a carry-less multiply run from its top bit, and a 52-bit sum in a 48-bit DSP adder.</p></div>
+    <div><h3>Proved, not kept</h3><p>A three-stage fine alignment in a DSP was proved equal to the original one-stage shift. The board build keeps the original. A proof says a cut is safe; it does not say the cut pays.</p></div>
+    <div><h3>Found by the tool</h3><p>The S990 notes report that, without the rule “a pair cannot forward”, the tool found a store reading an odd register row too early, at tick 21. The rule is in the core. In an earlier design, a proof found a 43,886-bit buffer that no state could reach (<a class="in" href="#fig-frame">figure 12</a>).</p></div>
+  </div>
+  <h3 class="sub-h">Four cuts the proofs allowed</h3>
   <div class="scroll" tabindex="0" role="region" aria-label="Four parts before and after"><table class="data ledger swaps"><thead><tr><th scope="col">Part</th><th scope="col">Before</th><th scope="col">What the proof holds fixed</th><th scope="col">After</th><th scope="col">Gained</th><th scope="col">Paid with</th></tr></thead><tbody>
     <tr><th scope="row"><a class="in" href="#fig-contract">Integer lanes</a></th><td data-l="Before">8 slices at 100 MHz</td><td data-l="Held fixed"><span class="tagged">=7</span> ALU results at F4, products at F10</td><td data-l="After">4 slices at 200 MHz, with a register in front of each DSP</td><td data-l="Gained"><b>32 → 16 DSP</b></td><td data-l="Paid with">a 200 MHz clock</td></tr>
     <tr><th scope="row"><a class="in" href="#fig-shared">FP32 operands</a></th><td data-l="Before">a copy for each FP32 unit</td><td data-l="Held fixed"><span class="tagged">=8</span> every FP32 input at every 200 MHz edge, after reset and fill</td><td data-l="After">the operand registers of the integer slices</td><td data-l="Gained"><b>384 register bits</b></td><td data-l="Paid with">no extra cycles</td></tr>
     <tr><th scope="row"><a class="in" href="#fig-clmul">Carry-less multiply</a></th><td data-l="Before">64-bit variable shifter, 32-way bit select</td><td data-l="Held fixed"><span class="tagged">=9</span> busy and done in every clock, the product when done</td><td data-l="After">two fixed one-bit shifts</td><td data-l="Gained"><b>3,913 → 3,424 LUT</b>, scalar core, with a smaller shifter</td><td data-l="Paid with">no extra cycles</td></tr>
     <tr><th scope="row"><a class="in" href="#fig-sum">FP32 sum</a></th><td data-l="Before">52-bit adder in LUTs</td><td data-l="Held fixed"><span class="tagged">=10</span> magnitude, sign, zero and legal, three fast clocks later</td><td data-l="After">47 bits in a DSP, 5 in LUTs</td><td data-l="Gained"><b>20,534 → 19,854 LUT</b></td><td data-l="Paid with">4 DSP, one core clock</td></tr>
   </tbody></table></div>
-  <p class="note swaps-note">F counts 200 MHz edges from the edge that launches the operands. The scalar core was measured in two routed builds, the FP32 sum in two synthesized ones. Other changes are named below. Each figure below gives the limits of its comparison.</p>
+  <p class="note swaps-note">F counts 200 MHz edges from the edge that launches the operands, as in <a class="in" href="#fig-fold">figure 3</a>. Tags =7 to =10 are those of <a class="in" href="#fig-machine">figure 1</a>. The scalar core was measured in two routed builds, the FP32 sum in two synthesized ones. Other changes are named below. Each figure below gives the limits of its comparison.</p>
 
+  <h3 class="sub-h" id="tried-h">Every property, in symbols</h3>
+  <div class="split wide-left proof-how">
+    <div class="prose">
+      <p><b>How a proof works here.</b> The old circuit and the new one are joined into one model, a miter, fed the same inputs. The tool then asks whether any input, or any sequence of inputs from reset, can make them differ.</p>
+      <p><b>Without registers,</b> a stage is a function of n input bits. Equality for all 2<sup>n</sup> inputs is one satisfiability question: is there an x with f<sub>new</sub>(x) ≠ f<sub>old</sub>(x)? “No” is a proof. For the FP32 sum stage n = 106, about 8 × 10<sup>31</sup> inputs, settled without trying them one by one.</p>
+      <p><b>With registers,</b> a property is written G(p → q): at every clock, if p then q. It is proved by induction. Base: it holds in the first clocks after reset. Step: if it holds for k clocks in a row, it holds in the next. When a step fails without a real error, the property is too weak; helper invariants, such as the partial sums of the carry-less multiply, make it strong enough.</p>
+      <p><b>A proof can be empty.</b> If the assumptions rule out every input, anything is “proved”. So each run also reaches covers, states that must be possible, and each harness was run against planted errors, which it must reject.</p>
+    </div>
+    <p class="eqs proof-key">G(p → q) &nbsp;at every clock, p implies q<br>fill<sub>k</sub> &nbsp;more than k clocks since reset<br>x<sub>new</sub>, x<sub>old</sub> &nbsp;one signal in both circuits<br>x′ &nbsp;the same, in the new unit<br>⊕ &nbsp;exclusive or: a carry-less sum<br>≪, ≫ &nbsp;shifts<br>∀x ∈ {0,1}<sup>n</sup> &nbsp;every input of n bits</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Every property"><table class="data ledger tried"><thead><tr><th scope="col">Unit</th><th scope="col">Property</th><th scope="col">Result</th><th scope="col">Shown able to fail</th><th scope="col">Left out</th><th scope="col">RTL since the proof</th></tr></thead><tbody>
+    <tr class="grp"><th scope="colgroup" colspan="6">On this core, in-house formal tool</th></tr>
+    <tr><th scope="row"><a class="in" href="#fig-contract">Folded lanes, inputs</a></th><td class="eqc">G(fill<sub>2</sub> → x<sub>fold</sub> = x<sub>ref</sub>) at the inputs of each of the 4 DSPs, for both lanes, every product left free</td><td>4 proven</td><td>—</td><td>multiplier arithmetic, DSP48E1 primitive</td><td>slice, fold and DSP modules unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-contract">Folded lanes, results</a></th><td class="eqc">G(fill<sub>2</sub> → alu<sub>fold</sub> = alu<sub>ref</sub>) ∧ G(fill<sub>5</sub> → mul<sub>fold</sub> = mul<sub>ref</sub>), with the same product function on both sides</td><td>6 proven in the run, the 4 above among them; 11 covers</td><td>a changed slice: a counterexample at 13 cycles</td><td>multiplier arithmetic, DSP48E1 primitive</td><td>slice, fold and DSP modules unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-shared">Shared FP32 operands</a></th><td class="eqc">G(fill → in<sub>shared</sub> = in<sub>own</sub>) for phase, select and the operands</td><td>3 proven, 4 covers</td><td>two crossed wires: 4 cycles</td><td>FP32 arithmetic</td><td>slice unchanged since S980; the FP32 wrapper gained the option of <a class="in" href="#fig-sum">figure 10</a></td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-clmul">Shifter</a></th><td class="eqc">∀a, s: sll(a,s) = rev(srl(rev(a),s)), rol(a,s) = rev(ror(rev(a),s)); right shift, arithmetic shift, rotate and bit extract equal to the old ones</td><td>6 proven</td><td>fill bit dropped: 1 cycle</td><td>the scalar pipeline around it</td><td>unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-clmul">Carry-less multiply</a></th><td class="eqc">G(busy′ = busy ∧ done′ = done), G(done → acc′ = acc); after k steps acc = ⊕<sub>j&lt;k</sub> y<sub>j</sub>(x ≪ j) and acc′ = (⊕<sub>j≥32−k</sub> y<sub>j</sub>(x ≪ j)) ≫ (32 − k)</td><td>4 proven; 10 covers for both units</td><td>y reversed: 34 cycles</td><td>the scalar pipeline around it</td><td>unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-sum">Split sum</a></th><td class="eqc">G(fill<sub>2</sub> → v<sub>new</sub>(t) = v<sub>old</sub>(t − 3)), v = (magnitude, sign, zero, legal), the DSP as its register model</td><td>1 proven; a borrow across bit 47 covered</td><td>—</td><td>DSP48E1 primitive</td><td>file unchanged since S984</td></tr>
+    <tr><th scope="row">FP32 stages</th><td class="eqc">∀x ∈ {0,1}<sup>n</sup>: f<sub>new</sub>(x) = f<sub>old</sub>(x), one question per stage: prepare n = 101, scale 94, sum 106, normalize 65, round 44</td><td>5 of 5: no such x</td><td>one output bit flipped: 5 of 5 counterexamples</td><td>pipeline control between the stages</td><td>rounding and pipeline files changed after S979</td></tr>
+    <tr><th scope="row">Fine alignment in a DSP, a trial</th><td class="eqc">G(fill<sub>2</sub> → a<sub>new</sub>(t) = a<sub>old</sub>(t − 3)), a: the aligned 52 bits</td><td>1 proven; a discard covered at 4 cycles</td><td>—</td><td>—</td><td>not adopted: the board build keeps the original alignment</td></tr>
+    <tr><th scope="row"><a class="in" href="#pair-proof">Row-pair forwarding, S990</a></th><td class="eqc">no store reads an odd row early, under the rule “a pair cannot forward”</td><td>reported only</td><td>without the rule, such a store at tick 21</td><td>the tool logs, which were not kept</td><td>the rule is in the board build</td></tr>
+    <tr class="grp"><th scope="colgroup" colspan="6">On earlier designs: examples from the ledger</th></tr>
+    <tr><th scope="row"><a class="in" href="#fig-frame">Unreachable frame</a></th><td class="eqc">Init → Inv and Inv ∧ T → Inv′, Inv: state ∉ {ALU, LOAD, STORE, CUSTOM} ∧ no frame access starts</td><td>proven</td><td>STREAM reached; three dispatcher edits and one wrong ready caught</td><td>—</td><td>not in the board build</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-root">Square root, two bits per clock</a></th><td class="eqc">two signed steps = two restoring steps, for every valid root, remainder and next four bits; the clock schedule by reachability</td><td>proven; base 3 frames, step 2</td><td>a reversed sign caught</td><td>—</td><td>not in the board build</td></tr>
+    <tr><th scope="row">Clear-prefix invariant, S212</th><td class="eqc">Init → Inv held; Inv ∧ T → Inv′ failed</td><td>not proved</td><td>a counterexample to the step at 6 cycles: the invariant was too weak</td><td>—</td><td>not in the board build</td></tr>
+    <tr><th scope="row">Eight register banks, S476</th><td class="eqc">ten properties of the eight-bank design</td><td>8 proven</td><td>2 counterexamples</td><td>—</td><td>not in the board build</td></tr>
+  </tbody></table></div>
+  <p class="note">Runs on this core are of 7 December, except the row-pair run of S990. In all, 212 of the 998 ledger entries were mainly verification work, most of them on the worker design.</p>
+  <div class="split proof-end">
+    <div class="prose"><p><b>Not proved:</b> issue and forwarding rules, register file, data memory, microcode, the scalar pipeline, the whole processor and any program. Those were checked by simulation and on the board (<a class="in" href="#verification">Verification</a>). No proof was run again on the board build, S1019; the last column says what changed since.</p></div>
+    <div class="prose" id="pair-proof"><p><b>Row pair, reported only:</b> forwarding compares one row number, the even one. The S990 notes report a formal run on the issue logic: with the rule “a pair cannot forward”, no store reads an odd row too early; without it, the tool found such a store at tick 21. The record keeps the harness and notes but not the tool logs, so this page does not count it as proved.</p></div>
+  </div>
+  <h3 class="sub-h">The four cuts, one by one</h3>
   <article class="fig" id="fig-contract" aria-labelledby="pc-h">
     <div class="fig-text"><header><span>Figure 7</span><h3 id="pc-h">Half the slices, the same results at the same edges</h3></header>
       <div class="ft"><p class="idea">Two separate lanes return ALU results at F4 and products at F10; the folded slice must match, with new work every core clock. The proof fixes those edges and frees everything between them. On routes 9 and 10, every path that missed 200 MHz ended at a folded DSP input, most after four LUTs that format the operand. The proof let that operand take its own register, in a fast clock that was spare before F10.</p>
@@ -455,17 +488,227 @@
     </article>
   </div>
 
-  <h3 class="sub-h">What is proved, and what is not</h3>
-  <div class="scroll" tabindex="0" role="region" aria-label="Scope of the proofs"><table class="data ledger bounds"><thead><tr><th scope="col">Figure</th><th scope="col">Compared</th><th scope="col">Result</th><th scope="col">Left out</th><th scope="col">Tool</th><th scope="col">RTL since the proof</th></tr></thead><tbody>
-    <tr><th scope="row"><a class="in" href="#fig-contract">7</a></th><td>Folded lane pair with two separate lanes</td><td>6 assertions; 4 on the multiplier inputs, proved first with free products</td><td>multiplier arithmetic, DSP48E1 primitive</td><td>in-house formal tool</td><td>slice, fold and DSP modules unchanged since S980</td></tr>
-    <tr><th scope="row"><a class="in" href="#fig-shared">8</a></th><td>Inputs of one FP32 pair, shared and own registers</td><td>3 assertions; crossed wires fail in 4 cycles</td><td>FP32 arithmetic</td><td>in-house formal tool</td><td>slice unchanged since S980; the FP32 wrapper gained the option of figure 10</td></tr>
-    <tr><th scope="row"><a class="in" href="#fig-clmul">9</a></th><td>Scalar shifter and carry-less multiply with the old ones</td><td>10 assertions, 6 for shifts; two planted errors fail</td><td>the scalar pipeline around them</td><td>in-house formal tool</td><td>both modules unchanged since S980</td></tr>
-    <tr><th scope="row"><a class="in" href="#fig-sum">10</a></th><td>Split sum with the old 52-bit sum</td><td>1 assertion, and a borrow reached</td><td>DSP48E1 primitive</td><td>in-house formal tool</td><td>file unchanged since S984</td></tr>
-    <tr><th scope="row">—</th><td>Five stages of the FP32 multiply-add with those of the earlier core</td><td>5 of 5 equal; 5 of 5 planted errors found</td><td>pipeline control between the stages</td><td>in-house formal tool</td><td>rounding and pipeline files changed after S979</td></tr>
-  </tbody></table></div>
+</section>
+
+<section id="verification" class="part" aria-labelledby="verification-h">
+  <header class="part-head"><h2 id="verification-h">Verification</h2><p>Each layer compares a larger piece with an independent reference. Small units: a proof, or a reference model under random inputs, with errors planted to show the check can fail. The whole core: random programs against Spike, the RISC-V reference simulator, whose floating point is Berkeley SoftFloat. The board: results against exact oracles and Spike. The proofs, and how they shaped the design, are in <a class="in" href="#proofs">Formal</a>, above.</p></header>
+  <dl class="facts checks-facts">
+    <div><dt>Random unit checks</dt><dd>over 1.5 million</dd></div>
+    <div><dt>Random programs run against Spike</dt><dd>1,440 runs at route 11</dd><dd class="dim">then sets of 18 to 88 programs after each later change, to S993. These count programs, not experiments.</dd></div>
+    <div><dt>Planted errors</dt><dd>23 of 23 caught</dd></div>
+    <div><dt>Bugs shown here</dt><dd>2, both fixed</dd></div>
+  </dl>
+  <article class="fig full map-fig" id="core-map" aria-labelledby="map-h">
+    <header><span>Block diagram</span><h3 id="map-h">The new core, block by block, and how each block was checked</h3></header>
+    <div class="fig-bar"><div class="pick" id="map-pick" role="group" aria-label="Show the blocks checked by"><button type="button" data-m="all" aria-pressed="true">All</button><button type="button" data-m="P" aria-pressed="false">P, proof</button><button type="button" data-m="U" aria-pressed="false">U, unit tests</button><button type="button" data-m="C" aria-pressed="false">C, core simulation</button><button type="button" data-m="B" aria-pressed="false">B, board</button></div><p class="dim map-key">A filled letter marks a check the block received. Select a block.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Block diagram"><svg id="f-map" viewBox="0 0 1240 570" role="group" aria-label="Block diagram of the core in the XC7A35T: scalar core, vector unit, memories and I/O, each marked with the checks it received"></svg></div>
+    <dl class="mapread" id="map-read" aria-live="polite"></dl>
+    <p class="note">Sizes are LUT cells and block RAMs of routed build S1019, as in the <a class="in" href="#fpga">FPGA</a> table; two LUT cells can share one LUT. P: a proof for every input, by the in-house formal tool. U: random inputs against a reference model. C: random programs against Spike, test programs against stored results, or the whole chip with a DDR3 model. B: board runs against exact oracles and Spike. G: at every clock. fill<sub>k</sub>: more than k clocks since reset. The proofs ran on the RTL of 7 December; <a class="in" href="#tried-h">what changed since</a> is listed under Formal.</p>
+  </article>
+  <h3 class="sub-h">Units</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Unit checks"><table class="data vmx"><thead><tr><th scope="col">Unit</th><th scope="col">Proof, in-house formal tool</th><th scope="col">Random inputs against a reference model</th><th scope="col">Planted errors caught</th></tr></thead><tbody><tr><th scope="row">Integer slice, 4 DSPs</th><td class="no">—</td><td class="yes"><b>600,011</b><span>ALU and multiply results, every op at 8, 16, 32 bits, 3 seeds; an earlier slice version also on Vivado’s DSP48E1 model</span></td><td class="yes"><b>6 of 6</b><span>cascade, high carry, negate, overflow, separator, unsigned</span></td></tr><tr><th scope="row">Folded lane pair <a class="in" href="#fig-contract">7</a></th><td class="yes"><b>6 assertions</b><span>same results at F4 and F10</span></td><td class="yes"><b>156,192</b><span>results against two separate slices, 4 seeds</span></td><td class="yes"><b>1 of 1</b><span>a changed slice: the multiply check fails at 13 cycles</span></td></tr><tr><th scope="row">Shared FP32 operands <a class="in" href="#fig-shared">8</a></th><td class="yes"><b>3 assertions</b><span>phase, select, inputs</span></td><td class="no">—</td><td class="yes"><b>1 of 1</b><span>two wires crossed: fails in 4 cycles</span></td></tr><tr><th scope="row">FP32 multiply-add</th><td class="yes"><b>5 of 5 stages</b><span>equal to the earlier core</span></td><td class="yes"><b>174,923</b><span>operations, bit-exact against the earlier core</span></td><td class="yes"><b>6 of 6</b><span>one per stage; result halves swapped, caught by random programs</span></td></tr><tr><th scope="row">52-bit split sum <a class="in" href="#fig-sum">10</a></th><td class="yes"><b>1 assertion</b><span>borrow across bit 47 reached</span></td><td class="yes"><b>300,000</b><span>operand pairs on the DSP48E1 primitive; 10,726 borrows</span></td><td class="no">—</td></tr><tr><th scope="row">Shifter, carry-less multiply <a class="in" href="#fig-clmul">9</a></th><td class="yes"><b>10 assertions</b><span>control, product, partial sums, shifts</span></td><td class="no">—</td><td class="yes"><b>2 of 2</b><span>fill bit dropped, y reversed</span></td></tr><tr><th scope="row">Data memory <a class="in" href="#fig-memory">5</a></th><td class="no">—</td><td class="yes"><b>365,953</b><span>vector reads and writes at random byte addresses</span></td><td class="yes"><b>5 of 5</b><span>write rotation, row select, read register, spill, byte-enable rotation</span></td></tr><tr><th scope="row">Register row pair <a class="in" href="#fig-pair">2</a></th><td class="no">—</td><td class="yes"><b>4,690 reads</b><span>1,065 pairs, 288 mask writes; 4 seeds × 1,024 mixed commands</span></td><td class="no">—</td></tr><tr><th scope="row">Microcode engine</th><td class="no">—</td><td class="yes"><b>6,300</b><span>single instructions of 224 kinds: the microcode on a model of the engine, against Spike</span></td><td class="yes"><b>2 of 2</b><span>fetch changes, caught as hangs</span></td></tr></tbody></table></div>
+  <p class="note">Figure numbers link to the design. The reference models: a behavioural model of each slice, the FP32 unit and adder of the earlier core, a byte model of the memory, and Spike for the microcode. — means no result recorded for this unit.</p>
+  <h3 class="sub-h">The whole core, then the board</h3>
+  <ol class="ladder">
+    <li><b>1,440</b><span class="lt">random-program runs against Spike, route 11</span><span>720 programs in five mixes of scalar, bit-manipulation, vector and FP32 instructions, each run with both fold settings. Each program ends by writing all 32 vector registers, 14 integer registers, vl, vtype, vxsat and vxrm to memory, plus fcsr and FP registers in the FP mixes, and all 32 KiB are compared. Later mixes add microcode and scalar FP. For S993, the last RTL change, a set of 88 random programs passed on 8 December; only its summary survives.</span></li>
+    <li><b>48 of 48</b><span class="lt">test programs, on each full regression</span><span>From S983 to S993; a few steps ran part of the set. Results equal to a stored gold image; cycle counts compared with the parent build.</span></li>
+    <li><b>DDR3</b><span class="lt">whole chip, simulated</span><span>The whole chip in simulation, with the vendor’s behavioural DDR3 model: writes and reads pass. The board runs use on-chip memory only.</span></li>
+    <li><b>438,912</b><span class="lt">result words from both cores, run S1001</span><span>Equal to exact integer oracles and Spike (S1001). Film runs check every pixel exactly, and the count of retired instructions against Spike. S1021 rejected all 47 deliberately corrupted inputs.</span></li>
+  </ol>
+  <h3 class="sub-h">What the checks found</h3>
+  <div class="bugs">
+    <article><h4>vfmv.f.s wrote zero</h4><p>Random programs with FP vector moves failed 4 of 4 seeds against Spike. Reduced to one instruction: the scalar result select missed this encoding. Fixed in route 11; the same mix then passed 200 of 200.</p><p class="by">Found by random programs, before any board run</p></article>
+    <article><h4>72 wrong underflow flags</h4><p>Board runs compared 23,040 words with Spike and an exact FMA oracle: 72 FP flags were wrong. RISC-V detects tininess after rounding; the unit judged it on a coarser grid. Fixed in S1013. Then those 23,040 words and 53,760 more matched, at the same cycle counts.</p><p class="by">Found on the board, against Spike and an exact FMA oracle</p></article>
+  </div>
   <div class="split proof-end">
-    <div class="prose"><p><b>Not proved:</b> issue and forwarding rules, register file, data memory, microcode, the scalar pipeline, the whole processor and any program. Those were checked by simulation and on the board (<a class="in" href="#verification">Verification</a>). No proof was run again on the board build, S1019; the last column says what changed since.</p></div>
-    <div class="prose" id="pair-proof"><p><b>Row pair, reported only:</b> forwarding compares one row number, the even one. The S990 notes report a formal run on the issue logic: with the rule “a pair cannot forward”, no store reads an odd row too early; without it, the tool found such a store at tick 21. The record keeps the harness and notes but not the tool logs, so this page does not count it as proved.</p></div>
+    <div class="prose"><p><b>Not used:</b> UVM, the RISC-V compliance suites, a proof of the whole core. DDR3 was not run on the board.</p></div>
+    <div class="prose"><p><b>The board build:</b> S1019 descends from routed build S994 through three edits of the routed design: two UART counter changes, and the underflow fix with some LUT repacking. Timing was rechecked on the edited design; board runs checked its results against Spike. The matching RTL was not synthesized again or proved equal.</p></div>
+  </div>
+</section>
+
+<section id="source" class="part" aria-labelledby="source-h">
+  <header class="part-head"><h2 id="source-h">From the source</h2><p>Excerpts of the core’s RTL and proof harnesses, from the commit of board build S1019, as written. Line numbers are the files’; skipped lines are marked.</p></header>
+  <div class="pick" id="src-pick" role="group" aria-label="Excerpt"><button type="button" data-src="src-fold" aria-pressed="true">Folded lanes</button><button type="button" data-src="src-clmul" aria-pressed="false">Shifter and carry-less multiply</button><button type="button" data-src="src-sum" aria-pressed="false">Split sum</button><button type="button" data-src="src-proof" aria-pressed="false">Proof harnesses</button></div>
+  <div class="src-pane split wide-left" id="src-fold">
+    <div><p class="src-f">project/fit/fit_vslice.sv, lines 271–310</p><div class="scroll code-box" tabindex="0" role="region" aria-label="Source: folded lanes"><pre class="code"><code><span data-n="271">    logic epoch, sampled_epoch;</span>
+<span data-n="272">    always_ff @(posedge clk) begin</span>
+<span data-n="273">        if (!rst_n) epoch &lt;= 1'b0;</span>
+<span data-n="274">        else epoch &lt;= !epoch;</span>
+<span data-n="275">    end</span>
+<span data-n="276">    always_ff @(posedge clk2x) sampled_epoch &lt;= epoch;</span>
+<span data-n="277">    (* max_fanout = 16 *) logic sel_now;</span>
+<span data-n="278">    always_ff @(posedge clk2x) sel_now &lt;= epoch == sampled_epoch;</span>
+<span data-n="279">    wire sel_even = !sel_now;                  <i>// the slices hold the even lane (for checks)</i></span>
+<span data-n="280">    vop_e op_f;</span>
+<span data-n="281">    actl_t ctl_f;</span>
+<span data-n="282">    logic [1:0] sew_f;</span>
+<span data-n="283">    always_ff @(posedge clk2x) begin</span>
+<span data-n="284">        op_f &lt;= op; ctl_f &lt;= ctl; sew_f &lt;= sew;</span>
+<span data-n="285">    end</span>
+<span data-n="286"></span>
+<span data-n="287">    for (genvar i = 0; i &lt; PAIRS; i++) begin : g_pair</span>
+<span data-n="288">        localparam int L = 64*i;</span>
+<span data-n="289">        localparam int M = 8*i;</span>
+<span data-n="290">        logic [31:0] a_l, b_l, d_l, alu, alu_c, mul, mul_t1, mul_t2;</span>
+<span data-n="291">        logic [3:0] m_l;</span>
+<span data-n="292">        always_ff @(posedge clk2x) begin           <i>// F1: even lane, F2: odd lane</i></span>
+<span data-n="293">            a_l &lt;= sel_now ? a[L +: 32] : a[L+32 +: 32];</span>
+<span data-n="294">            b_l &lt;= sel_now ? b[L +: 32] : b[L+32 +: 32];</span>
+<span data-n="295">            d_l &lt;= sel_now ? d[L +: 32] : d[L+32 +: 32];</span>
+<span data-n="296">            m_l &lt;= sel_now ? m[M +: 4] : m[M+4 +: 4];</span>
+<span data-n="297">        end</span>
+<span data-n="298">        assign lane_a[32*i +: 32] = a_l;</span>
+<span data-n="299">        assign lane_b[32*i +: 32] = b_l;</span>
+<span data-n="300">        assign lane_d[32*i +: 32] = d_l;</span>
+<span data-n="301">        fit_vslice #(.FMT_REG(1)) physical (</span>
+<span data-n="302">            .clk(clk2x), .op(op_f), .ctl(ctl_f), .sew(sew_f),</span>
+<span data-n="303">            .a(a_l), .b(b_l), .d(d_l), .m(m_l), .alu_q(alu), .alu_c, .mul_q(mul));</span>
+<span data-n="304">        always_ff @(posedge clk2x) {mul_t2, mul_t1} &lt;= {mul_t1, mul};   <i>// F9: odd, even</i></span>
+<span data-n="305">        always_ff @(posedge clk) begin</span>
+<span data-n="306">            alu_q[L +: 64] &lt;= {alu_c, alu};           <i>// F4: odd stage 2, even register</i></span>
+<span data-n="307">            mul_q[L +: 64] &lt;= {mul_t1, mul_t2};       <i>// F10</i></span>
+<span data-n="308">        end</span>
+<span data-n="309">    end</span>
+<span data-n="310">endmodule</span></code></pre></div></div>
+    <div class="prose"><p><b>Two lanes share one slice.</b> A phase register, sel_now, is 1 in the first half of each 100 MHz cycle. At the fast edges F1 and F2 the lane registers take the even lane, then the odd one, so each 5 ns stage starts at a register.</p><p>Results return at the 100 MHz edges F4 and F10: the latencies of an unfolded slice. That equality is what <a class="in" href="#fig-contract">figure 7</a> proves.</p></div>
+  </div>
+  <div class="src-pane split wide-left" id="src-clmul" hidden>
+    <div><p class="src-f">project/fit/fit_scalar.sv, lines 53–97</p><div class="scroll code-box" tabindex="0" role="region" aria-label="Source: shifter and carry-less multiply"><pre class="code"><code><span data-n="53">module fit_shift32 (</span>
+<span data-n="54">    input  wire logic [31:0] a,</span>
+<span data-n="55">    input  wire logic [4:0] s,</span>
+<span data-n="56">    input  wire logic left, rotate, arith,</span>
+<span data-n="57">    output logic [31:0] right, left_q</span>
+<span data-n="58">);</span>
+<span data-n="59">    wire [31:0] lo = left ? {&lt;&lt;{a}} : a;</span>
+<span data-n="60">    wire [31:0] hi = rotate ? lo : {32{arith &amp;&amp; a[31]}};</span>
+<span data-n="61">    wire [63:0] w = {hi, lo} &gt;&gt; s;</span>
+<span data-n="62">    assign right = w[31:0];</span>
+<span data-n="63">    assign left_q = {&lt;&lt;{w[31:0]}};</span>
+<span data-n="64">endmodule</span>
+<span data-n="65"></span>
+<span data-n="66"><i>// Iterative carry-less multiply, most significant multiplier bit first:</i></span>
+<span data-n="67"><i>// acc' = (acc &lt;&lt; 1) ^ (y[31] ? x : 0) with y shifted left each step leaves,</i></span>
+<span data-n="68"><i>// after 32 steps, acc = XOR over j of b[j]*(a &lt;&lt; j), the 64-bit carry-less</i></span>
+<span data-n="69"><i>// product. load captures a and b and clears acc (repeating while held, as</i></span>
+<span data-n="70"><i>// before); go starts the steps, clear ends a completed operation. Proved</i></span>
+<span data-n="71"><i>// equal to the original shift-and-add recurrence (scalar_units_fv.sv).</i></span>
+<span data-n="72">module fit_clmul32 (</span>
+<span data-n="73">    input  wire logic clk, rst_n,</span>
+<span data-n="74">    input  wire logic load, go, clear,</span>
+<span data-n="75">    input  wire logic [31:0] a, b,</span>
+<span data-n="76">    output logic busy, done,</span>
+<span data-n="77">    output logic [63:0] acc</span>
+<span data-n="78">);</span>
+<span data-n="79">    logic [4:0] step;</span>
+<span data-n="80">    logic [31:0] x, y;</span>
+<span data-n="81">    always_ff @(posedge clk or negedge rst_n) begin</span>
+<span data-n="82">        if (!rst_n) begin busy &lt;= 0; done &lt;= 0; step &lt;= 0; end</span>
+<span data-n="83">        else if (clear) begin busy &lt;= 0; done &lt;= 0; end</span>
+<span data-n="84">        else if (go &amp;&amp; !busy &amp;&amp; !done) begin busy &lt;= 1; step &lt;= 0; end</span>
+<span data-n="85">        else if (busy) begin</span>
+<span data-n="86">            step &lt;= step + 1'b1;</span>
+<span data-n="87">            if (step == 31) begin busy &lt;= 0; done &lt;= 1; end</span>
+<span data-n="88">        end</span>
+<span data-n="89">    end</span>
+<span data-n="90">    always_ff @(posedge clk) begin</span>
+<span data-n="91">        if (load &amp;&amp; !busy &amp;&amp; !done) begin acc &lt;= 64'b0; x &lt;= a; y &lt;= b; end</span>
+<span data-n="92">        else if (busy) begin</span>
+<span data-n="93">            acc &lt;= {acc[62:0], 1'b0} ^ {32'b0, y[31] ? x : 32'b0};</span>
+<span data-n="94">            y &lt;= {y[30:0], 1'b0};</span>
+<span data-n="95">        end</span>
+<span data-n="96">    end</span>
+<span data-n="97">endmodule</span></code></pre></div></div>
+    <div class="prose"><p><b>One shifter for every shift.</b> Left forms run on the bit-reversed operand; rotates feed the operand into both halves of a 64-to-32 right shift.</p><p><b>The multiply runs from the top bit.</b> Each clock: shift the sum left by one, add x if the top bit of y is set, shift y. No variable shifter, no 32-way select. <a class="in" href="#fig-clmul">Figure 9</a> proves both equal to the old units.</p></div>
+  </div>
+  <div class="src-pane split wide-left" id="src-sum" hidden>
+    <div><p class="src-f">project/fit/fit_fma_sum.sv, lines 32–47 and 81–93</p><div class="scroll code-box" tabindex="0" role="region" aria-label="Source: split sum"><pre class="code"><code><span data-n="32">module fit_sum52_dsp (</span>
+<span data-n="33">    input wire clk2x,</span>
+<span data-n="34">    input wire [51:0] product, addend,</span>
+<span data-n="35">    input wire product_sign, addend_sign,</span>
+<span data-n="36">    output logic legal, sign, zero,</span>
+<span data-n="37">    output logic [51:0] magnitude</span>
+<span data-n="38">);</span>
+<span data-n="39">    <i>// UG479 Table 2-13. Z is always P, X is always A; no 47-bit input mux.</i></span>
+<span data-n="40">    wire sub = product_sign ^ addend_sign;</span>
+<span data-n="41">    wire less = product &lt; addend;</span>
+<span data-n="42">    wire nz = sub ? product != addend : (|product) || (|addend);</span>
+<span data-n="43">    wire ok = !product[51] &amp;&amp; !(|addend[51:50]);</span>
+<span data-n="44">    wire neg_x = sub &amp;&amp; !less, neg_z = sub &amp;&amp; less;</span>
+<span data-n="45">    wire [3:0] mode = {2'b00,neg_x,sub};</span>
+<span data-n="46">    wire [47:0] x = {1'b0,addend[46:0]}, z = {1'b0,product[46:0]};</span>
+<span data-n="47">    wire [47:0] lo;</span>
+<span class="gap">lines 48–80: the DSP48E1 instance, and the same adder in plain RTL for simulation</span>
+<span data-n="81">    logic [3:0] meta1, meta2; <i>// {legal, sign, zero, subtract}</i></span>
+<span data-n="82">    logic [4:0] hi1, hi2;</span>
+<span data-n="83">    wire [4:0] ph = product[51:47], ah = addend[51:47];</span>
+<span data-n="84">    always_ff @(posedge clk2x) begin</span>
+<span data-n="85">        meta1 &lt;= {ok,ok &amp;&amp; nz &amp;&amp; (sub &amp;&amp; less ? addend_sign : product_sign),!ok || !nz,sub};</span>
+<span data-n="86">        meta2 &lt;= meta1;</span>
+<span data-n="87">        hi1 &lt;= !sub ? ph + ah : less ? ah - ph : ph - ah;</span>
+<span data-n="88">        hi2 &lt;= hi1;</span>
+<span data-n="89">        {legal,sign,zero} &lt;= meta2[3:1];</span>
+<span data-n="90">        <i>// With zero-padded 47-bit limbs, bit 47 is carry on add, borrow on subtract.</i></span>
+<span data-n="91">        magnitude &lt;= meta2[3] ? {meta2[0] ? hi2 - 5'(lo[47]) : hi2 + 5'(lo[47]), lo[46:0]} : '0;</span>
+<span data-n="92">    end</span>
+<span data-n="93">endmodule</span></code></pre></div></div>
+    <div class="prose"><p><b>52 bits in a 48-bit adder.</b> The low 47 bits go through a DSP48E1. Its bit 47 is the carry when adding and the borrow when subtracting.</p><p>The top 5 bits are added in LUTs, two fast clocks behind, and corrected by that bit. Sign, zero and legal travel alongside. <a class="in" href="#fig-sum">Figure 10</a>.</p></div>
+  </div>
+  <div class="src-pane split wide-left" id="src-proof" hidden>
+    <div><p class="src-f">sim/fit/formal/fold_pair_fv.sv, lines 36–64; scalar_units_fv.sv, lines 72–94</p><div class="scroll code-box" tabindex="0" role="region" aria-label="Source: proof harnesses"><pre class="code"><code><span class="gap">sim/fit/formal/fold_pair_fv.sv</span>
+<span data-n="36">    for (genvar k = 0; k &lt; 4; k++) begin : g_cut</span>
+<span data-n="37">        wire [42:0] xf = {candidate.g_pair[0].physical.g_dsp[k].dsp.a_r,</span>
+<span data-n="38">                          candidate.g_pair[0].physical.g_dsp[k].dsp.b_r};</span>
+<span data-n="39">        wire [42:0] pf = candidate.g_pair[0].physical.g_dsp[k].dsp.prod;</span>
+<span data-n="40">        <i>// The slice registers its formatted operands (FMT_REG), so the DSP A</i></span>
+<span data-n="41">        <i>// and B registers hold the even lane in [F3, F4) and the odd lane in</i></span>
+<span data-n="42">        <i>// [F4, F5). Keep each with its product from the fast edge that</i></span>
+<span data-n="43">        <i>// consumes it (F4 even, F5 odd) and compare both at the CPU edge F6</i></span>
+<span data-n="44">        <i>// with the reference lanes' registers of the same beat ([F2, F4),</i></span>
+<span data-n="45">        <i>// kept one CPU cycle).</i></span>
+<span data-n="46">        logic [42:0] even_x, even_p, odd_x, odd_p;</span>
+<span data-n="47">        always_ff @(posedge clk2x) if (candidate.sel_even) begin even_x &lt;= xf; even_p &lt;= pf; end</span>
+<span data-n="48">        always_ff @(posedge clk2x) if (!candidate.sel_even) begin odd_x &lt;= xf; odd_p &lt;= pf; end</span>
+<span data-n="49">        logic [42:0] xe, xo, pe, po;</span>
+<span data-n="50">        always_ff @(posedge clk) begin</span>
+<span data-n="51">            xe &lt;= {g_ref[0].ref_lane.g_dsp[k].dsp.a_r, g_ref[0].ref_lane.g_dsp[k].dsp.b_r};</span>
+<span data-n="52">            xo &lt;= {g_ref[1].ref_lane.g_dsp[k].dsp.a_r, g_ref[1].ref_lane.g_dsp[k].dsp.b_r};</span>
+<span data-n="53">            pe &lt;= g_ref[0].ref_lane.g_dsp[k].dsp.prod;</span>
+<span data-n="54">            po &lt;= g_ref[1].ref_lane.g_dsp[k].dsp.prod;</span>
+<span data-n="55">        end</span>
+<span data-n="56">        a_mul_args: assert property (@(posedge clk) rst_n &amp;&amp; seen[2] |-&gt; xe == even_x &amp;&amp; xo == odd_x);</span>
+<span data-n="57">`ifdef COUPLE_PRODUCTS</span>
+<span data-n="58">        u_same_function: assume property (@(posedge clk) rst_n &amp;&amp; seen[2] |-&gt; pe == even_p &amp;&amp; po == odd_p);</span>
+<span data-n="59">`endif</span>
+<span data-n="60">    end</span>
+<span data-n="61">`endif</span>
+<span data-n="62">    a_alu: assert property (@(posedge clk) rst_n &amp;&amp; seen[2] |-&gt; ca == ga);</span>
+<span data-n="63">    a_mul: assert property (@(posedge clk) rst_n &amp;&amp; seen[5] |-&gt; cm == gm);</span>
+<span data-n="64">    c_full: cover property (@(posedge clk) rst_n &amp;&amp; seen[5]);</span>
+<span class="gap">sim/fit/formal/scalar_units_fv.sv</span>
+<span data-n="72">    a_control: assert property (@(posedge clk) disable iff (!rst_n) n_busy == r_busy &amp;&amp; n_done == r_done);</span>
+<span data-n="73">    a_product: assert property (@(posedge clk) disable iff (!rst_n) n_done |-&gt; n_acc == r_acc);</span>
+<span data-n="74"></span>
+<span data-n="75">    <i>// Helper invariants. After k steps from operands (x, y):</i></span>
+<span data-n="76">    <i>//   original:  acc = XOR_{j&lt;k} y[j] (x &lt;&lt; j)</i></span>
+<span data-n="77">    <i>//   new:       acc = XOR_{j&gt;=32-k} y[j] (x &lt;&lt; j) &gt;&gt; (32-k), y_reg = y &lt;&lt; k</i></span>
+<span data-n="78">    function automatic logic [63:0] low_sum(logic [31:0] x, y, int unsigned k);</span>
+<span data-n="79">        logic [63:0] r = '0;</span>
+<span data-n="80">        for (int j = 0; j &lt; 32; j++) if (j &lt; k &amp;&amp; y[j]) r ^= {32'b0, x} &lt;&lt; j;</span>
+<span data-n="81">        return r;</span>
+<span data-n="82">    endfunction</span>
+<span data-n="83">    function automatic logic [63:0] high_sum(logic [31:0] x, y, int unsigned k);</span>
+<span data-n="84">        logic [63:0] r = '0;</span>
+<span data-n="85">        for (int j = 0; j &lt; 32; j++) if (j &gt;= 32 - k &amp;&amp; y[j]) r ^= ({32'b0, x} &lt;&lt; j) &gt;&gt; (32 - k);</span>
+<span data-n="86">        return r;</span>
+<span data-n="87">    endfunction</span>
+<span data-n="88">    wire [5:0] k = ref_unit.cl_step;</span>
+<span data-n="89">    a_ref_partial: assert property (@(posedge clk) disable iff (!rst_n) r_busy |-&gt;</span>
+<span data-n="90">        k &lt; 32 &amp;&amp; r_acc == low_sum(ref_unit.cl_a, ref_unit.cl_b, k));</span>
+<span data-n="91">    a_new_partial: assert property (@(posedge clk) disable iff (!rst_n) r_busy |-&gt;</span>
+<span data-n="92">        dut.step == k[4:0] &amp;&amp; dut.x == ref_unit.cl_a &amp;&amp; dut.y == ref_unit.cl_b &lt;&lt; k &amp;&amp;</span>
+<span data-n="93">        n_acc == high_sum(ref_unit.cl_a, ref_unit.cl_b, k));</span>
+<span data-n="94">    c_done: cover property (@(posedge clk) disable iff (!rst_n) n_done &amp;&amp; n_acc[63:32] != 0);</span></code></pre></div></div>
+    <div class="prose"><p><b>The reference sits in the same harness:</b> two unfolded slices beside the folded pair, the old carry-less multiply beside the new one.</p><p>An assertion must hold at every clock after reset, for every input sequence. The cut points compare the DSP inputs at the edges that consume them, so each product can be left free. low_sum and high_sum are the step invariants of the induction; c_done shows that a product with a nonzero top half is reached.</p></div>
   </div>
 </section>
 
@@ -490,6 +733,13 @@
       <p class="dim">Shares are counted from the 21,760 LUT cells of the routed netlist, which occupy 19,587 LUTs: 18,861 as logic, 726 as memory. The flip-flops by block add up to 18,178: the 18,156 in slices and 22 in the DDR3 output pins. The DDR3, radio and bridge logic is present but was not used in any measurement on this page.</p>
       <details open><summary>Cells per block</summary><div class="scroll" tabindex="0" role="region" aria-label="Cells per block"><table class="data" id="area-table"></table></div></details>
     </div>
+  </div>
+  <h3 class="sub-h">In Vivado</h3>
+  <div class="shots">
+    <figure class="wide"><a href="assets/vivado-utilization.webp"><img src="assets/vivado-utilization.webp" width="1500" height="576" loading="lazy" alt="Vivado utilization by hierarchy for arty_ddr_top: 19,587 slice LUTs, 18,156 registers, 47.5 block RAM tiles, 60 DSPs and 63 bonded IOBs, with rows for the scalar core, the vector unit and its blocks"></a><figcaption><b>Utilization by block.</b> Vivado 2025.2, routed checkpoint of S1019. Vivado counts LUTs; the table above counts LUT cells, and two cells can share one LUT.</figcaption></figure>
+    <figure class="wide"><a href="assets/vivado-timing.webp"><img src="assets/vivado-timing.webp" width="1500" height="622" loading="lazy" alt="Vivado timing. Design timing summary: worst negative slack 0.019 ns, worst hold slack 0.021 ns, worst pulse width slack 0.264 ns, no failing endpoints, all user specified timing constraints met. Intra-clock paths: cpu_raw WNS 0.019 ns over 24,778 endpoints, mig_ref_raw WNS 0.028 ns and WHS 0.021 ns over 12,846 endpoints"></a><figcaption><b>Timing.</b> Worst setup slack +0.019 ns and worst hold slack +0.021 ns over 39,832 endpoints, none failing: all user constraints met. Below, by clock: cpu_raw is the 100 MHz core clock, mig_ref_raw the 200 MHz clock of the folded lanes and FP32 units, which is also the DDR3 delay reference.</figcaption></figure>
+    <figure class="floor"><a href="assets/vivado-floorplan.webp"><img src="assets/vivado-floorplan.webp" width="616" height="730" loading="lazy" alt="Vivado device view of the XC7A35T with the cells of each block coloured: FP32 units at the top left, scalar core at the bottom, register file, slices and microcode between them"></a><figcaption><b>Where each block sits.</b> The device view of the same checkpoint, placed cells coloured by block. The FP32 units fill the top left, the scalar core the bottom; register file, slices and microcode lie between, near the block RAM and DSP columns they use. Other cells are not coloured.</figcaption>
+      <ul class="fp-key"><li><i style="background:#e66e50"></i>FP32 units</li><li><i style="background:#007768"></i>integer slices</li><li><i style="background:#59cdb9"></i>INT32 second row</li><li><i style="background:#4678c8"></i>register file</li><li><i style="background:#c8a028"></i>microcode engine</li><li><i style="background:#b450aa"></i>scalar core</li><li><i style="background:#787878"></i>data memory</li></ul></figure>
   </div>
   <h3 class="sub-h">Changes, before and after</h3>
   <div class="scroll" tabindex="0" role="region" aria-label="Design changes"><table class="data ledger changes"><thead><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Paid with</th><th scope="col">Measured by</th><th scope="col">Same results shown by</th></tr></thead><tbody>
@@ -553,7 +803,9 @@
         <tr><th scope="row">Kernel rates, busy lanes</th><td>Runs S997, S1000, S1005 and S1021, timed by the core’s cycle counter.</td></tr>
         <tr><th scope="row">Scenes and film</th><td>Runs S1004 to S1023. The film’s pixels are checked against their SHA-256 as they load.</td></tr>
         <tr><th scope="row">FPGA use</th><td>Routed build S1019; every constrained path meets 100 and 200 MHz.</td></tr>
-        <tr><th scope="row">Formal proofs</th><td>in-house formal tool. Four proof groups, and five FP32 stages proved equal to the earlier core. <a class="in" href="#verification">Verification</a>.</td></tr>
+        <tr><th scope="row">Formal proofs</th><td>in-house formal tool. Four proof groups and five FP32 stages on this core, and one trial not adopted: <a class="in" href="#tried-h">every property</a>.</td></tr>
+        <tr><th scope="row">Experiments</th><td>The project ledger, S1 to S1023: 998 entries, each read and filed by design, kind and result.</td></tr>
+        <tr><th scope="row">Block diagram, Vivado views</th><td>Hierarchy and routed checkpoint of S1019, opened in Vivado 2025.2.</td></tr>
         <tr><th scope="row">Instructions</th><td>1,440 random-program runs against Spike at route 11, smaller sets through S993, 48 test programs on each full regression, and board runs against exact oracles.</td></tr>
       </tbody></table></div>
     </div>
