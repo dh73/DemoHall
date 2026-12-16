@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1c1d">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Watch an Arduino sketch and Pokémon Emerald run on the same FPGA. Explore the extended AVR core, hardware measurements and remote play.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pocket AVR · DemoHall</title>
+<link rel="canonical" href="https://dh73.github.io/DemoHall/atmega328p/pocket-avr/">
+<meta property="og:title" content="Pocket AVR · Pokémon Emerald on an AVR">
+<meta property="og:description" content="One FPGA runs an Arduino sketch, then boots a Game Boy Advance game.">
+<meta property="og:image" content="https://dh73.github.io/DemoHall/atmega328p/pocket-avr/assets/card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23142323'/%3E%3Cpath d='M4 28 13 12h5L9 28zm10 0 9-16h5l-9 16zm10 0 9-16h3l-9 16z' fill='%234ef5d4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="exhibit.css">
+
+</head>
+<body>
+<noscript><p class="js-notice">Enable scripts to play the recordings and explore the diagrams.</p></noscript>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <symbol id="mark" viewBox="0 0 36 24"><path fill="currentColor" stroke="none" d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M4 15.5V20h4.5M20 15.5V20h-4.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.25" d="M6.5 4.5 19 12 6.5 19.5Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5.5v13m8-13v13"/></symbol>
+  <symbol id="gamepad" viewBox="0 0 32 32"><path d="M11 7h10q5 0 6 6l2 10q0 4-4 3l-5-5h-8l-5 5q-4 1-4-3l2-10q1-6 6-6Z"/><path d="M8 14h6m-3-3v6m9-3h.1m3-2h.1"/></symbol>
+  <symbol id="network" viewBox="0 0 32 32"><path d="M3 11q13-12 26 0M7 16q9-9 18 0m-14 5q5-6 10 0"/><circle cx="16" cy="25" r="1.5"/></symbol>
+  <symbol id="cpu" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="3"/><path d="M11 2v4m5-4v4m5-4v4M11 26v4m5-4v4m5-4v4M2 11h4m-4 5h4m-4 5h4m20-10h4m-4 5h4m-4 5h4"/><rect x="11" y="11" width="10" height="10" rx="1"/></symbol>
+  <symbol id="sketch" viewBox="0 0 32 32"><path d="m11 9-7 7 7 7m10 0 7-7-7-7m-3-3-4 20"/></symbol>
+  <symbol id="cart" viewBox="0 0 32 32"><path d="M3 5h26v6h-2v15H5V11H3zM9 5v12h14V5M11 23h10"/></symbol>
+  <symbol id="translate" viewBox="0 0 32 32"><path d="M3 7h10M3 12h10M3 17h6m12-5 5 5-5 5m-8-5h13M19 26h10"/></symbol>
+  <symbol id="image" viewBox="0 0 32 32"><path d="M17 25H4V6h19v7M4 20l8-8 6 6m5 3.5v-6l6-2V20"/><circle cx="20.5" cy="22.5" r="2.5"/><circle cx="26.5" cy="20.5" r="2.5"/></symbol>
+  <symbol id="link" viewBox="0 0 32 32"><path d="M3 11h26v15H3zM3 20h26M8 5v6M24 5v6M7 23h2m3 0h2"/></symbol>
+  <symbol id="screen" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="21" rx="3"/><path d="M2 12h28M7 8.5h.2m3.8 0h.2"/></symbol>
+  <symbol id="muted-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+  <symbol id="audio" viewBox="0 0 32 32"><path d="M2 14v4m5-8v12m6-17v22m6-16v10m6-14v18m5-11v4"/></symbol>
+  <symbol id="target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m9 16 5 5 9-10"/></symbol>
+  <symbol id="timing" viewBox="0 0 32 32"><path d="M2 22v-8m6 8V7m6 15V11m6 11V3m6 19V9M2 27h27"/></symbol>
+  <symbol id="board" viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="3"/><path d="M8 10h10v10H8zm15 0v5M9 24h1m4 0h1m7-3h2"/></symbol>
+  <symbol id="traces" viewBox="0 0 230 480">
+      <g fill="none" stroke="currentColor" stroke-width="1.25">
+        <path d="M0 64h40l31 31h63l63-63h33M0 74h36l31 31h72l64-64h27M0 164h23l42-42h83l70-70h12M0 180h22l44-44h86l73-73h5M4 395h46l41-41h41l62-62V174l36-36M0 404h54l40-40h43l67-67V179l26-26M0 415h59l40-40h43l73-73V184l15-15M230 411h-71l-48 48H0M230 401h-75l-48 48H0M110 480l62-62h58M43 0v41l36 36h39M80 0v29l17 17h27l24-24V0"/>
+        <path d="M15 0v23M0 325h30l24-24M0 338h34l29-29M0 351h38l34-34M130 480l35-35h30M180 0v23l-62 62H75L29 39V0"/>
+        <rect x="60" y="174" width="106" height="106" rx="8"/><rect x="65" y="179" width="96" height="96" rx="6"/>
+      </g>
+      <g fill="currentColor"><circle cx="118" cy="77" r="3"/><circle cx="195" cy="445" r="3"/><circle cx="54" cy="301" r="3"/><circle cx="63" cy="309" r="3"/><circle cx="72" cy="317" r="3"/><circle cx="21" cy="107" r="5"/><path d="M23 230h20v7H23zm0 13h20v7H23zm0 13h20v7H23zm49 145h9v17h-9zm14 0h9v17h-9zm14 0h9v17h-9z"/></g>
+    </symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap mast">
+  <a class="brand" href="../../" aria-label="All DemoHall exhibits"><svg width="32" height="22" aria-hidden="true"><use href="#mark"/></svg>DemoHall</a>
+  <nav aria-label="Exhibit"><a id="to-home" href="#overview" aria-current="page">Overview</a><a id="to-depth" href="#analysis">In depth</a></nav>
+</div></header>
+<main id="content" tabindex="-1">
+<div id="overview">
+<section class="hero" aria-labelledby="headline"><div class="wrap stage">
+  <div class="story">
+    <p class="kicker"><svg aria-hidden="true" class="icon"><use href="#cpu"/></svg>Pocket AVR</p>
+    <h1 id="headline">Pokémon Emerald<br><span>on an AVR.</span></h1>
+    <p class="intro">Our 8‑bit ATmega328P core runs Arduino sketches. A hardware translator and a 32‑bit extension let the same core run Emerald’s ARM code.</p>
+    <a class="pill" href="#analysis">Inside the processor <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+    <button type="button" id="handheld" aria-label="Watch GBA power-on in the enlarged recording">      <span class="hardware">
+        <span class="shell"></span>
+        <svg class="pcb left" viewBox="0 0 230 480" aria-hidden="true"><use href="#traces"/></svg>
+        <svg class="pcb right" viewBox="0 0 230 480" aria-hidden="true"><use href="#traces"/></svg>
+        <span class="wash"></span>
+        <span id="bezel">
+          <span id="display">
+            <img alt="" src="assets/card.png">
+          </span>
+          <span aria-hidden="true" class="badge"><span>AVR</span><em>advance</em></span>
+        </span>
+        <span class="trim" aria-hidden="true">
+          <span class="shoulder left">L</span><span class="shoulder right">R</span>
+          <span class="power"><i></i>Power</span>
+          <span id="dpad"><span class="cross"></span><i></i><span class="cap" data-dir="64"></span><span class="cap" data-dir="128"></span><span class="cap" data-dir="32"></span><span class="cap" data-dir="16"></span></span>
+          <span class="faces"><span class="cap">B</span><span class="cap">A</span></span>
+          <span class="system"><span class="cap">Select</span><span class="cap">Start</span></span>
+          <span class="grill"></span><span class="screw left"></span><span class="screw right"></span>
+        </span>
+      </span>
+<span class="play-cue"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch power-on</span></button>
+  </div>
+  <div id="bench"><figure id="cinema" class="boot-clip" aria-label="Hardware recording">
+    <div class="instrument">
+      <div class="bench-screen">
+            <video id="film" aria-describedby="clip-note" playsinline muted loop preload="auto" disablepictureinpicture aria-label="Watch the FPGA start, the sketch upload and its serial replies, then the first Game Boy Advance frames." poster="assets/board.png"></video>
+            <button type="button" class="on-screen" aria-label="Play recording"><span><svg aria-hidden="true" class="icon"><use href="#play"/></svg></span></button>
+            <p id="film-error" hidden>Video unavailable. Showing a still from this clip.</p>
+      </div>
+    </div>
+    <figcaption class="movie-bar">
+      <div class="switch" aria-label="Choose a recording" role="group">
+        <button type="button" data-clip="0" aria-pressed="true" title="Configure the FPGA, upload the sketches and start Emerald">Boot</button>
+        <button type="button" data-clip="1" aria-pressed="false" title="Remote input on the DE10-Nano">Controls</button>
+        <button type="button" data-clip="2" aria-pressed="false" title="Reference emulator footage">Replay</button>
+      </div>
+      <div class="movie-buttons">
+        <button class="tool" id="start" type="button" aria-label="Play recording"><svg aria-hidden="true" class="icon"><use href="#play"/></svg></button>
+        <input aria-label="Recording position" id="scrub" type="range" min="0" max="50.596" value="0" step="0.05">
+        <span id="elapsed" aria-hidden="true">0:00</span>
+        <button class="tool" id="sound-toggle" type="button" aria-label="Unmute game audio" title="Unmute game audio"><svg aria-hidden="true" class="icon"><use href="#muted-speaker"/></svg></button>
+        <button class="tool" id="expand" type="button" aria-label="Enlarge video"><svg aria-hidden="true" class="icon"><use href="#zoom"/></svg></button>
+      </div>
+    </figcaption>
+    <p id="clip-note" aria-live="polite" aria-atomic="true">The FPGA runs an Arduino multiplication test with the game off, then boots Emerald.</p>
+    <div class="source"><span id="caption">FPGA configuration · DE10-Nano</span><a id="evidence-link" href="#analysis/fpga">Run details<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="screen-strip" role="group" aria-label="Open full-size screenshots">
+      <button type="button" data-inspect="1" aria-label="Open FPGA log screenshot"><span class="thumb"><img alt="" data-copy="1"></span><b>FPGA log</b><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></button>
+      <button type="button" data-inspect="3" aria-label="Open the sketch’s serial replies"><span class="thumb"><img alt="" data-copy="3"></span><b>Sketch output</b><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></button>
+      <button type="button" data-inspect="5" aria-label="Open Power-on screenshot"><span class="thumb"><img alt="" data-copy="5"></span><b>Power-on</b><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></button>
+    </div>
+  </figure></div>
+</div></section>
+<section class="wrap route" aria-labelledby="architecture">
+  <div class="sect-title"><h2 id="architecture">One core, two ways in</h2><a href="#analysis/verification">How we checked it <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></div>
+  <figure class="wiring" aria-label="Execution and streaming paths">
+    <div class="map" role="img" aria-label="An Arduino sketch runs directly on our FPGA AVR. Game Boy Advance code goes through an ARM and Thumb translator into that same processor. The FPGA produces graphics and audio. A gateway relays the stream to your browser and sends your controls back to the board.">
+    <svg viewBox="0 0 1160 168" class="plan wide" aria-hidden="true"><defs><marker id="wide-av" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#667b79"/></marker><marker id="wide-gb" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#038370"/></marker><marker id="wide-ret" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#65817d"/></marker></defs><path d="M173 32H345Q357 32 364 42L369 49Q375 58 386 58H389" class="wire av" marker-end="url(#wide-av)"/><path d="M173 117H203" class="wire gb" marker-end="url(#wide-gb)"/><path d="M350 117H352Q361 117 367 107L372 99Q377 90 386 90H389" class="wire gb" marker-end="url(#wide-gb)"/><path d="M586 74H622" class="wire gb" marker-end="url(#wide-gb)"/><path d="M795 74H828" class="wire gb" marker-end="url(#wide-gb)"/><path d="M965 74H998" class="wire gb" marker-end="url(#wide-gb)"/><path d="M1079 111V137Q1079 149 1067 149H858M710 149H501Q489 149 489 137V115" class="wire ret" marker-end="url(#wide-ret)"/><g class="part "><rect width="170" height="54" x="3" y="5" rx="10"/><use href="#sketch" class="sign" x="15" y="19.0" width="26" height="26"/><text x="49" y="37.0" class="lab">Arduino sketch</text></g><g class="part added"><rect width="170" height="54" x="3" y="90" rx="10"/><use href="#cart" class="sign" x="15" y="104.0" width="26" height="26"/><text x="53" y="115.0" class="lab">GBA game</text><text x="53" y="133.0" class="desc">ARM + Thumb</text></g><g class="part added"><rect width="144" height="54" x="206" y="90" rx="10"/><use href="#translate" class="sign" x="218" y="104.0" width="26" height="26"/><text x="252" y="122.0" class="lab">Translator</text></g><g class="part chip"><g stroke="#86c8bc" stroke-width="3"><path d="M411 32v6m0 73v5"/><path d="M423 32v6m0 73v5"/><path d="M435 32v6m0 73v5"/><path d="M447 32v6m0 73v5"/><path d="M459 32v6m0 73v5"/><path d="M471 32v6m0 73v5"/><path d="M483 32v6m0 73v5"/><path d="M495 32v6m0 73v5"/><path d="M507 32v6m0 73v5"/><path d="M519 32v6m0 73v5"/><path d="M531 32v6m0 73v5"/><path d="M543 32v6m0 73v5"/><path d="M555 32v6m0 73v5"/><path d="M567 32v6m0 73v5"/></g><rect width="194" height="74" x="392" y="37" rx="10"/><use href="#cpu" class="sign" x="404" y="61.0" width="26" height="26"/><text x="442" y="72.0" class="lab">AVR core</text><text x="442" y="90.0" class="desc">Optional 32-bit unit</text></g><g class="part "><rect width="170" height="74" x="625" y="37" rx="10"/><use href="#image" class="sign" x="637" y="61.0" width="26" height="26"/><text x="675" y="72.0" class="lab">Video + audio</text><text x="675" y="90.0" class="desc">FPGA hardware</text></g><g class="part "><rect width="134" height="74" x="831" y="37" rx="10"/><use href="#link" class="sign" x="843" y="61.0" width="26" height="26"/><text x="881" y="72.0" class="lab">Gateway</text><text x="881" y="90.0" class="desc">Ethernet</text></g><g class="part "><rect width="155" height="74" x="1001" y="37" rx="10"/><use href="#screen" class="sign" x="1013" y="61.0" width="26" height="26"/><text x="1051" y="72.0" class="lab">Browser</text><text x="1051" y="90.0" class="desc">Private link</text></g><text class="note" text-anchor="middle" x="269" y="21">AVR instructions</text><text class="note" text-anchor="middle" x="784" y="153">Keys via gateway</text></svg><svg viewBox="0 0 760 244" class="plan medium" aria-hidden="true"><defs><marker id="medium-av" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#667b79"/></marker><marker id="medium-gb" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#038370"/></marker><marker id="medium-ret" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#65817d"/></marker></defs><path d="M173 32H199" class="wire gb" marker-end="url(#medium-gb)"/><path d="M359 32H365Q375 32 381 43Q387 54 398 54" class="wire gb" marker-end="url(#medium-gb)"/><path d="M173 112H353Q367 112 377 99Q387 86 398 86" class="wire av" marker-end="url(#medium-av)"/><path d="M582 70H604" class="wire gb" marker-end="url(#medium-gb)"/><path d="M682 105V172" class="wire gb" marker-end="url(#medium-gb)"/><path d="M607 206H585" class="wire gb" marker-end="url(#medium-gb)"/><path d="M401 206H340Q328 206 328 194V171Q328 161 340 161H460Q470 161 470 151V110" class="wire ret" marker-end="url(#medium-ret)"/><g class="part added"><rect width="171" height="56" x="2" y="4" rx="10"/><use href="#cart" class="sign" x="14" y="19.0" width="26" height="26"/><text x="52" y="30.0" class="lab">GBA game</text><text x="52" y="48.0" class="desc">ARM + Thumb</text></g><g class="part added"><rect width="157" height="56" x="202" y="4" rx="10"/><use href="#translate" class="sign" x="214" y="19.0" width="26" height="26"/><text x="248" y="37.0" class="lab">Translator</text></g><g class="part "><rect width="171" height="54" x="2" y="85" rx="10"/><use href="#sketch" class="sign" x="14" y="99.0" width="26" height="26"/><text x="48" y="117.0" class="lab">Arduino sketch</text></g><g class="part chip"><g stroke="#86c8bc" stroke-width="3"><path d="M420 30v6m0 69v5"/><path d="M432 30v6m0 69v5"/><path d="M444 30v6m0 69v5"/><path d="M456 30v6m0 69v5"/><path d="M468 30v6m0 69v5"/><path d="M480 30v6m0 69v5"/><path d="M492 30v6m0 69v5"/><path d="M504 30v6m0 69v5"/><path d="M516 30v6m0 69v5"/><path d="M528 30v6m0 69v5"/><path d="M540 30v6m0 69v5"/><path d="M552 30v6m0 69v5"/><path d="M564 30v6m0 69v5"/></g><rect width="181" height="70" x="401" y="35" rx="10"/><use href="#cpu" class="sign" x="413" y="57.0" width="26" height="26"/><text x="451" y="68.0" class="lab">AVR core</text><text x="451" y="86.0" class="desc">Optional 32-bit unit</text></g><g class="part "><rect width="151" height="70" x="607" y="35" rx="10"/><use href="#image" class="sign" x="619" y="57.0" width="26" height="26"/><text x="657" y="68.0" class="lab">Video + audio</text><text x="657" y="86.0" class="desc">FPGA hardware</text></g><g class="part "><rect width="151" height="62" x="607" y="175" rx="10"/><use href="#link" class="sign" x="619" y="193.0" width="26" height="26"/><text x="657" y="204.0" class="lab">Gateway</text><text x="657" y="222.0" class="desc">Ethernet</text></g><g class="part "><rect width="181" height="62" x="401" y="175" rx="10"/><use href="#screen" class="sign" x="413" y="193.0" width="26" height="26"/><text x="451" y="204.0" class="lab">Browser</text><text x="451" y="222.0" class="desc">Private link</text></g><text class="note" text-anchor="middle" x="262" y="99">AVR code</text><text class="note" text-anchor="middle" x="207" y="187">Keys via gateway</text></svg><svg viewBox="0 0 346 381" class="plan narrow" aria-hidden="true"><defs><marker id="narrow-av" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#667b79"/></marker><marker id="narrow-gb" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#038370"/></marker><marker id="narrow-ret" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse" refX="6" refY="3.5"><path d="M0 0 7 3.5 0 7Z" fill="#65817d"/></marker></defs><path d="M85 59V125Q85 138 97 138H111Q123 138 123 150V157" class="wire av" marker-end="url(#narrow-av)"/><path d="M260 59V81" class="wire gb" marker-end="url(#narrow-gb)"/><path d="M260 131V134Q260 144 246 144H232Q222 144 222 153V157" class="wire gb" marker-end="url(#narrow-gb)"/><path d="M173 222V244" class="wire gb" marker-end="url(#narrow-gb)"/><path d="M129 300V307Q129 312 123 312H82Q76 312 76 318V322" class="wire gb" marker-end="url(#narrow-gb)"/><path d="M149 351H185" class="wire gb" marker-end="url(#narrow-gb)"/><path d="M265 325V315Q265 311 277 311H314Q326 311 326 297V201Q326 192 316 192H277" class="wire ret" marker-end="url(#narrow-ret)"/><g class="part "><rect width="164" height="54" x="3" y="5" rx="10"/><use href="#sketch" class="sign" x="15" y="19.0" width="26" height="26"/><text x="49" y="37.0" class="lab">Arduino sketch</text></g><g class="part added"><rect width="165" height="54" x="178" y="5" rx="10"/><use href="#cart" class="sign" x="190" y="19.0" width="26" height="26"/><text x="228" y="30.0" class="lab">GBA game</text><text x="228" y="48.0" class="desc">ARM + Thumb</text></g><g class="part added"><rect width="165" height="47" x="178" y="84" rx="10"/><use href="#translate" class="sign" x="190" y="94.5" width="26" height="26"/><text x="224" y="112.5" class="lab">Translator</text></g><g class="part chip"><g stroke="#86c8bc" stroke-width="3"><path d="M92 157v6m0 59v5"/><path d="M104 157v6m0 59v5"/><path d="M116 157v6m0 59v5"/><path d="M128 157v6m0 59v5"/><path d="M140 157v6m0 59v5"/><path d="M152 157v6m0 59v5"/><path d="M164 157v6m0 59v5"/><path d="M176 157v6m0 59v5"/><path d="M188 157v6m0 59v5"/><path d="M200 157v6m0 59v5"/><path d="M212 157v6m0 59v5"/><path d="M224 157v6m0 59v5"/><path d="M236 157v6m0 59v5"/><path d="M248 157v6m0 59v5"/><path d="M260 157v6m0 59v5"/></g><rect width="200" height="60" x="73" y="162" rx="10"/><use href="#cpu" class="sign" x="85" y="179.0" width="26" height="26"/><text x="123" y="190.0" class="lab">AVR core</text><text x="123" y="208.0" class="desc">Optional 32-bit unit</text></g><g class="part "><rect width="200" height="53" x="73" y="247" rx="10"/><use href="#image" class="sign" x="85" y="260.5" width="26" height="26"/><text x="123" y="271.5" class="lab">Video + audio</text><text x="123" y="289.5" class="desc">FPGA hardware</text></g><g class="part "><rect width="146" height="52" x="3" y="325" rx="10"/><use href="#link" class="sign" x="15" y="338.0" width="26" height="26"/><text x="53" y="349.0" class="lab">Gateway</text><text x="53" y="367.0" class="desc">Ethernet</text></g><g class="part "><rect width="155" height="52" x="188" y="325" rx="10"/><use href="#screen" class="sign" x="200" y="338.0" width="26" height="26"/><text x="238" y="349.0" class="lab">Browser</text><text x="238" y="367.0" class="desc">Private link</text></g><text class="note" text-anchor="middle" x="44" y="103">AVR code</text><text class="note" text-anchor="middle" x="298" y="282">Keys</text></svg>
+    </div>
+  </figure>
+</section>
+<section class="wrap gallery" aria-labelledby="remote">
+  <div class="sect-title"><h2 id="remote">The board stays home</h2><a href="#analysis/network">Input delay <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a></div>
+  <p class="lead">A private network carries video, sound and controls to your browser. In five local tests the median display rate was <strong>59.78 fps</strong>.</p>
+  <div class="shots">
+    <button class="shot" data-shot="0" type="button">
+      <span class="preview physical"><img alt="" src="assets/de10.jpg"></span>
+      <span class="caption">DE10-Nano <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg></span>
+    </button>
+    <button class="shot" data-shot="1" type="button">
+      <span class="preview console"><img alt="" src="assets/player.png"></span>
+      <span class="caption">Desktop player <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg></span>
+    </button>
+    <button class="shot" data-shot="2" type="button">
+      <span class="preview phone"><img alt="" src="assets/party.png"><img alt="" src="assets/restart.png"></span>
+      <span class="caption">Party editor <svg aria-hidden="true" class="icon"><use href="#zoom"/></svg></span>
+    </button>
+  </div>
+</section>
+<div class="deep-strip"><div class="wrap">
+  <div><p class="kicker">One route in simulation</p><h2>210,594,169 instructions checked</h2></div>
+  <a class="pill" href="#analysis/verification">See the tests <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+</div></div>
+</div>
+<section id="depth" class="wrap" aria-labelledby="depth-label" hidden>
+  <div class="index">
+    <h1 id="depth-label">Inside Pocket AVR</h1>
+    <nav id="topics" aria-label="In-depth chapters"><a href="#analysis/processor"><svg class="icon" aria-hidden="true"><use href="#cpu"/></svg>Processor</a><a href="#analysis/button"><svg class="icon" aria-hidden="true"><use href="#gamepad"/></svg>Button A</a><a href="#analysis/picture"><svg class="icon" aria-hidden="true"><use href="#image"/></svg>Picture</a><a href="#analysis/sound"><svg class="icon" aria-hidden="true"><use href="#audio"/></svg>Sound</a><a href="#analysis/network"><svg class="icon" aria-hidden="true"><use href="#network"/></svg>Network</a><a href="#analysis/timing"><svg class="icon" aria-hidden="true"><use href="#timing"/></svg>Speed</a><a href="#analysis/verification"><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Verification</a><a href="#analysis/fpga"><svg class="icon" aria-hidden="true"><use href="#board"/></svg>FPGA</a></nav>
+  </div>
+  <div class="chapter">
+    <article data-name="processor" aria-label="Processor" tabindex="-1" hidden><p class="kind">01 &nbsp;/&nbsp; Processor</p><h2>The AVR executes the game</h2>
+<p class="answer">Emerald uses 32‑bit ARM and 16‑bit Thumb instructions. Our hardware translator turns each instruction into one or more operations for <strong>AVR v2</strong>, a 32‑bit extension to our 8‑bit AVR.</p>
+<figure class="dark lab-box stack-lab">
+  <div class="demo-title"><span>Thumb instruction</span><strong>Save three registers</strong></div>
+  <div class="stack-work">
+    <ol class="steps" aria-label="Select an AVR operation">
+      <li><button data-beat="1"><span>1</span>Copy the stack pointer</button></li>
+      <li><button data-beat="2"><span>2</span>Store register r0</button></li>
+      <li><button data-beat="3"><span>3</span>Move the pointer down 12 bytes</button></li>
+      <li><button data-beat="4"><span>4</span>Store register r1</button></li>
+      <li><button data-beat="5"><span>5</span>Store the return address</button></li>
+    </ol>
+    <div class="stack">
+      <div class="old"><span>Old address</span><samp>0x03007F00</samp></div>
+      <div data-store="5"><span>lr</span><samp>0x03007EFC</samp></div>
+      <div data-store="4"><span>r1</span><samp>0x03007EF8</samp></div>
+      <div data-store="2"><span>r0</span><samp>0x03007EF4</samp></div>
+      <div id="pointer"><span>SP</span><svg class="icon"><use href="#arrow"/></svg></div>
+    </div>
+  </div>
+  <figcaption id="stack-info" aria-live="polite"></figcaption>
+</figure>
+<p class="narration">The AVR tests conditions, accesses memory and chooses the next address. In the example, one Thumb instruction saves three registers in five AVR operations. Select a step to see the stack pointer (SP) move.</p>
+<details><summary>How the two paths meet</summary>
+  <p>Each wide operation has a 64‑bit description. An AVR sketch can issue it from flash using one reserved instruction followed by four 16‑bit words. The translator feeds the same format straight into the AVR’s execution register, called X. The translator holds fetched bits and a position in the sequence. The AVR controls the wide arithmetic unit and holds 42 words of 32 bits each, plus a carry bit for shifts.</p>
+</details>
+<details><summary>What the Arduino sketch still does</summary>
+  <p>A second sketch prepares the game registers and starts execution at the beginning of the cartridge. The sketch occupies 2,492 bytes. Every 200 ms, Timer1 lets an AVR interrupt handler run between game instructions. Every fifth visit advances the cartridge clock by a second.</p>
+</details>
+</article>
+<article data-name="button" aria-label="Button A" tabindex="-1" hidden><p class="kind">02 &nbsp;/&nbsp; Button A</p><h2>One press changes one bit</h2>
+<p class="answer">At the Continue menu, pressing A flips the lowest bit from one to zero. Switch between two recordings to see what changes.</p>
+<figure class="dark lab-box button-lab">
+  <div class="demo-title"><span>Continue menu</span><strong>Emulator replays</strong></div>
+  <div class="press-body">
+    <div>
+      <div class="minor">Input at frames 480–481</div>
+      <div class="choices" role="group" aria-label="Compare recorded inputs">
+        <button data-key="1" aria-pressed="true">Press A</button><button data-key="0" aria-pressed="false">No press</button>
+      </div>
+      <dl class="registers">
+        <div><dt>Read keys</dt><dd id="keys-value">0x03FE</dd></div>
+        <div><dt>Low 10 bits</dt><dd id="bits">111111111<b>0</b></dd></div>
+        <div><dt>After XOR</dt><dd id="xor">1</dd></div>
+      </dl>
+    </div>
+    <div class="press-view">
+      <img src="assets/continue.png" alt="Continue, New Game and Option in the game menu" id="fade">
+      <p class="minor">Output frame</p><div class="choices horizontal" aria-label="Select output frame" role="group">
+        <button data-at="480">480</button><button data-at="509">509</button><button data-at="510">510</button><button data-at="518">518</button><button data-at="524">524</button>
+      </div>
+    </div>
+  </div>
+  <figcaption id="press-info" aria-live="polite"></figcaption>
+</figure>
+<p class="narration">The game reads A at frame 480. Both images still match at 509. The fade starts at 510, about half a second after the read in game time. Both replays ran entirely in the reference emulator.</p>
+<details><summary>Follow the two Thumb instructions</summary>
+  <p>At frame 480 the game reads the button register. Four instructions later it compares that reading with the previous one using an exclusive OR. The result is one with A held and zero with A released. Each of these two instructions translates to one wide AVR operation.</p>
+  <p>We compared the uncompressed pixels from the two emulator runs. The menu stayed fixed without A through frame 524. The stills here come from the compressed reference recording and reuse the unchanged menu. Only the route with A was also checked in the simulated FPGA design.</p>
+</details>
+</article>
+<article data-name="picture" aria-label="Picture" tabindex="-1" hidden><p class="kind">03 &nbsp;/&nbsp; Picture</p><h2>A picture travels in strips</h2>
+<p class="answer">The FPGA combines backgrounds and sprites into 160 rows of pixels. It stages the rows in DDR3 memory. Each video packet carries up to three rows to the gateway over Ethernet.</p>
+<figure class="dark lab-box picture-lab">
+  <div class="demo-title"><span>240 × 160 pixels</span><strong>One frame</strong></div>
+  <div class="strips">
+    <div class="bands"><img src="assets/bedroom.png" alt="Reference frame in the player's bedroom in Littleroot Town"><span id="highlight"></span></div>
+    <div class="band-tools">
+      <label class="minor" for="packet-slider">Select a packet</label>
+      <div class="packet-number"><output for="packet-slider" id="packet-id">27</output> / 54</div>
+      <input id="packet-slider" type="range" min="1" max="54" value="27" aria-label="Picture packet">
+      <dl class="registers">
+        <div><dt>Rows</dt><dd id="row-id"></dd></div>
+        <div><dt>Pixel data</dt><dd id="payload"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <figcaption>Packet layout on a frame from the reference emulator. Select packet 54 to see the last row.</figcaption>
+</figure>
+<p class="narration">Each pixel uses 15 bits of color in a 16‑bit word. That makes <strong>76,800 bytes per frame</strong>, or 36.7 Mb/s at the console’s rate, before headers and sound.</p>
+<details><summary>How the gateway saves bandwidth</summary>
+  <p>The board sends 53 UDP packets of 1,440 pixel bytes and a final 480-byte strip. For remote play the gateway can reuse a previous picture, shift it when the scene scrolls, and send the differences. The lossless path reconstructs the original pixel values in the browser. The player draws the result on a canvas.</p>
+</details>
+</article>
+<article data-name="sound" aria-label="Sound" tabindex="-1" hidden><p class="kind">04 &nbsp;/&nbsp; Sound</p><h2>Sound keeps its own time</h2>
+<p class="answer">The FPGA mixes six channels into left and right samples. Each block carries the time of its first sample and the interval to the next one. The browser can buffer audio independently of video.</p>
+<figure class="dark lab-box audio-lab">
+  <div class="demo-title"><span>FPGA mixer</span><strong>16‑bit stereo</strong></div>
+  <div class="mixer" role="img" aria-label="Two square waves, a programmable wave, noise and two sampled channels feed a mixer. Each stereo sample has a signed 16-bit left value and a signed 16-bit right value.">
+    <div class="channels">
+      <div><svg viewBox="0 0 70 24"><path d="M1 20V4h10v16h7V4h9v16h6V4h8v16h5V4h7v16h5V4h6v16h5"/></svg>Square 1</div>
+      <div><svg viewBox="0 0 70 24"><path d="M1 20V4h17v16h17V4h17v16h17"/></svg>Square 2</div>
+      <div><svg viewBox="0 0 70 24"><path d="M1 13h5V8h5V4h5v5h5v5h5v6h6v-5h5V9h5V4h5v5h5v5h5v6h6v-5h6"/></svg>Wave</div>
+      <div><svg viewBox="0 0 70 24"><path d="M1 12h4V4h2v16h6V8h5v7h4V3h8v16h4V6h3v7h7v9h5V3h3v10h6v6h6V5h5"/></svg>Noise</div>
+      <div><svg viewBox="0 0 70 24"><path d="M1 13h5V4h5v14h5V8h5v6h5v6h6V7h5v2h5V3h5v6h5v5h5v6h6v-7h6"/></svg>Sample A</div>
+      <div><svg viewBox="0 0 70 24"><path d="M1 14h5V8h5v5h5v-2h6V3h5v13h5V7h5v11h5v-5h5V9h5v10h5v-9h6v4h6"/></svg>Sample B</div>
+    </div>
+    <div class="mix"><svg class="icon"><use href="#audio"/></svg>Mix</div>
+    <div class="lr"><div>L <span>16 bits</span></div><div>R <span>16 bits</span></div></div>
+  </div>
+  <figcaption>Signal diagram. At 65,536 stereo pairs per second, a full block of 256 pairs spans 3.91 ms.</figcaption>
+</figure>
+<p class="narration">In one 20.07-second board test, the browser converted the stream to 48,000 stereo pairs per second. The player counted <strong>zero audio underruns</strong> in that interval.</p>
+<details><summary>What the sound checks measured</summary>
+  <p>The player tracks whether its buffer runs dry. We checked sound fidelity separately in simulation. On one route through Emerald, all 2,395,654 stereo pairs matched the reference emulator before compression, transport and browser resampling. The Boot clip uses stereo sound from the board, resampled to 48 kHz for the video. Controls and Replay are silent.</p>
+</details>
+</article>
+<article data-name="network" aria-label="Network" tabindex="-1" hidden><p class="kind">05 &nbsp;/&nbsp; Network</p><h2>Playing away from the board</h2>
+<p class="answer">The DE10-Nano plugs into Ethernet at home. A gateway computer streams pictures and sound over a private network. Play in a browser with touch controls, a keyboard or a gamepad.</p>
+<figure class="dark lab-box link-lab">
+  <div class="demo-title"><span>Remote menu test</span><strong>DE10-Nano</strong></div>
+  <div class="latency">
+    <div><p>First recording <span>24 of 24 presses</span></p><b>305 ms</b></div>
+    <div class="track" role="presentation"><i style="width:76.25%"></i></div>
+    <div><p>Second recording <span>24 of 24 presses</span></p><b>265 ms</b></div>
+    <div class="track" role="presentation"><i style="width:66.25%"></i></div>
+    <div aria-hidden="true" class="axis"><span>0</span><span>100</span><span>200</span><span>300</span><span>400 ms</span></div>
+  </div>
+  <figcaption>Median lower bounds from a browser key press to the cursor moving on a virtual display. The Controls clip shows part of the second recording.</figcaption>
+</figure>
+<p class="narration">Frame rate measures how often the browser presents a frame. Input delay includes the trip from the browser to the board, the game’s response and the picture’s trip back.</p>
+<details><summary>What the measurements mean</summary>
+  <p>Five local browser runs with real hardware displayed 57.13, 59.49, 59.78, 59.78 and 59.79 frames per second. These short browser measurements vary around the game’s nominal rate of 59.73.</p>
+  <p>We measured input delay separately. The two remote recordings tracked browser key events and the first visible cursor change on a virtual display. The time to scan out a physical screen is outside that measurement. Your connection and the game’s own response both affect play.</p>
+</details>
+<details><summary>Inside the gateway</summary>
+  <p>FPGA logic drives the Ethernet controller. A gateway service receives UDP packets, compresses frames and manages saves. The gateway accepts requests over a private network. WebSockets carry the stream and controls. An optional WebRTC path lets small packets arrive out of order.</p>
+  <p>The player draws pictures on a canvas and schedules sound with Web Audio. The party editor works on a private copy. When you apply a change, the player backs up the 128 KiB save and restarts the game. A restart discards unsaved play.</p>
+</details>
+</article>
+<article data-name="timing" aria-label="Speed" tabindex="-1" hidden><p class="kind">06 &nbsp;/&nbsp; Speed</p><h2>A frame in 16.74 ms</h2>
+<p class="answer">The Game Boy Advance gives each frame about 16.74 ms. All 2,184 complete frames in our simulated save sequence fit that budget. The slowest took the equivalent of <strong>15.48 ms</strong> at 80 MHz.</p>
+<figure class="dark lab-box plot">
+  <div class="demo-title"><label for="frame-slider">Simulated frame <output id="frame-number" for="frame-slider">211</output></label><strong id="work-ms">15.48 ms</strong></div>
+  <div class="plot-box">
+    <div class="reference"><span>16.74 ms budget</span></div>
+    <svg id="chart" viewBox="0 0 912 170" preserveAspectRatio="none" role="img" aria-label="FPGA time per frame across the save route. The peak is 15.48 milliseconds on frame 211 and the median is 7.80 milliseconds.">
+      <path class="area"/><path class="outline"/>
+    </svg>
+    <div id="cursor"><i></i></div>
+    <input id="frame-slider" type="range" min="1" max="2184" value="211" aria-label="Select simulated frame">
+  </div>
+  <div class="choices moments" role="group" aria-label="Jump to an event">
+    <button data-frame="211">Slowest</button><button data-frame="480">Press A</button><button data-frame="620">Room</button><button data-frame="935">Save</button><button data-frame="1995">Saved</button>
+  </div>
+  <figcaption id="work-report">Frame 211 used 1,238,760 clocks. Drag across the chart to inspect any frame.</figcaption>
+</figure>
+<p class="narration">Caches and advance reads hide some of the wait for memory. On the board, a timer keeps the game at its original pace. The extra time helps absorb stalls.</p>
+<details><summary>How the numbers were calculated</summary>
+  <p>We let the simulated hardware run without waiting for the frame timer. One console frame spans 280,896 ticks at 16,777,216 ticks per second. At 80 MHz that allows about 1,339,416.5 FPGA clocks per frame. We subtracted consecutive cumulative clock counts, excluding 34 startup rows. The median was 623,604 clocks. Every frame is selectable in the chart.</p>
+  <p>The full run took 1,389,634,726 clocks for 210,594,169 game instructions, including stalls and the final output drain. That is 6.60 FPGA clocks per game instruction, or 0.152 game instructions per clock. Ordinary AVR sketch throughput is a separate measurement.</p>
+</details>
+</article>
+<article data-name="verification" aria-label="Verification" tabindex="-1" hidden><p class="kind">07 &nbsp;/&nbsp; Verification</p><h2>How we know it ran on the AVR</h2>
+<p class="answer">In the circuit model, a game instruction can finish only when the AVR commits a 32‑bit operation on the same clock edge. The same rule holds when the game takes an interrupt.</p>
+<figure class="dark lab-box logic">
+  <div class="demo-title"><span>Formal verification</span><strong>One-way implication</strong></div>
+  <div class="implication">
+    <div>Game instruction finishes<br><span>or game interrupt is taken</span></div>
+    <div class="implies" aria-label="requires"><svg class="icon"><use href="#arrow"/></svg><span>requires</span></div>
+    <div>AVR commits<br><span>an enabled 32‑bit operation</span></div>
+  </div>
+  <figcaption>One game instruction may take several AVR operations. The last one completes the instruction. A separate test checks the computed result.</figcaption>
+</figure>
+<p class="narration">On one route through Emerald, we compared the simulated processor with a reference emulator after each of <strong>210,594,169 instructions</strong>. Registers, status, next address and game timing matched. Correctness for all ARM programs remains open.</p>
+<details><summary>Formal model and reachability</summary>
+  <p>Our in-house formal flow built the circuit models, proved six execution rules and rechecked the invariants. Memory responses, stalls and interrupts stayed unconstrained. Outside reset, the wide registers and carry can change only on an enabled wide AVR step. With the extension off, the translator stays idle.</p>
+  <p>We also reached examples of ARM, Thumb, interrupts, stalls, flash and ordinary AVR operation in the model. Separate checks cover translation, fetch and interrupts under their interface assumptions. These safety rules alone cannot guarantee forward progress.</p>
+</details>
+<details><summary>Cosimulation and a deliberate fault</summary>
+  <p>Our in-house simulation compared both AVR paths with an adjusted reference emulator across 396,608 single-instruction cases. These included all 65,536 Thumb words, sampled ARM words and all register lists for block moves. Flipping one bit in the flash copy of a move instruction triggered a mismatch.</p>
+  <p>The reference accounts for ARM7TDMI behavior, including empty register lists, and the addressing rules for unprivileged loads and stores. In 8,646 cases the reference left the next address undefined. Only that comparison was omitted.</p>
+</details>
+<details><summary>What matched along the save route</summary>
+  <p>Our in-house simulation counted 219,021,233 translated AVR operations, including intermediate steps. Across 2,184 complete frames and 34 startup rows, the game produced 83,873,760 pixels. All compared pixels, 2,395,654 stereo pairs and 131,072 save bytes matched.</p>
+  <p>A test program launched the game with simulated DDR3, using the reference starting state and input sequence. The network was outside this comparison. The test checked instruction boundaries and outputs, leaving individual memory transactions outside its scope.</p>
+</details>
+<details><summary>How ordinary Arduino code was checked</summary>
+  <p>We used in-house formal verification to compare 45 outputs with those of our earlier AVR core. All matched with the extension absent, switched off, or enabled with the reserved instruction excluded. Its bit pattern remained legal as data or an operand. Allowing that opcode produced differences on every output across the counterexamples.</p>
+  <p>Game inputs were inactive. Write data and masks were compared during writes. Unknown and undriven signals carried a waiver. The comparison covers our two processor designs. It excludes physical chips and peripheral circuits.</p>
+</details>
+</article>
+<article data-name="fpga" aria-label="FPGA" tabindex="-1" hidden><p class="kind">08 &nbsp;/&nbsp; FPGA</p><h2>One FPGA, two modes</h2>
+<p class="answer">We configured the DE10-Nano once. With the game disabled, we uploaded two Arduino sketches through the AVR bootloader. The first multiplied two numbers. The second started Emerald once we enabled game mode.</p>
+<figure class="dark lab-box boot-run" aria-label="Hardware recording chapters">
+  <div class="demo-title"><span>16 Dec 2026 · DE10-Nano</span><strong>One configuration</strong></div>
+  <ol>
+    <li><button type="button" data-boot-time="0"><span>0:00</span><b>Configure the FPGA</b><small>JTAG USERCODE <samp>0B298FE5</samp></small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+    <li><button type="button" data-boot-time="4.02"><span>0:04</span><b>Upload the first sketch</b><small>1,724 bytes verified</small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+    <li><button type="button" data-boot-time="12.44"><span>0:12</span><b>Read the AVR reply</b><small>52 × 74 = 3,848</small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+    <li><button type="button" data-boot-time="18.60"><span>0:18</span><b>Upload the game loader</b><small>2,492 bytes verified</small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+    <li><button type="button" data-boot-time="20.24"><span>0:20</span><b>Load the cartridge</b><small>16 MiB in 36.4 s</small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+    <li><button type="button" data-boot-time="24.46"><span>0:24</span><b>Watch Emerald start</b><small>Release to frame 0</small><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button></li>
+  </ol>
+  <figcaption>Select a chapter to play it. Setup is edited for time. The power-on sequence uses the board’s original frames and sound at game speed. The screenshots show original log and display excerpts with source and setup details cropped out.</figcaption>
+</figure>
+<div class="review-stills"><button type="button" data-inspect="1"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>JTAG log</button><button type="button" data-inspect="2"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>Upload</button><button type="button" data-inspect="3"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>Sketch output</button><button type="button" data-inspect="5"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>Power-on</button></div>
+<details><summary>How we checked the game was off</summary>
+  <p>The GBA circuitry stayed on the chip. Its enable signal, cartridge input and 32‑bit extension were off. We sampled the status before and after each upload, 16 times during the first and 18 during the second. Every reading showed control <samp>0x0001</samp>, status <samp>0x41563200</samp> and zero game instructions executed.</p>
+  <p>The AVR bootloader verified each sketch by reading it back from flash. The same FPGA configuration stayed in place for both sketches and the game.</p>
+</details>
+<details><summary>What the AVR sent back</summary>
+  <p>We sent two pairs of characters over the serial link. Then the bridge sent two bytes with the maximum value of 255. The AVR multiplied each pair and sent the result back. Serial loopback was off.</p>
+  <div class="serial-io">
+    <div><small>Bytes sent · hex</small><small>AVR reply · decimal</small></div>
+    <div><samp>34 4A</samp><samp>52 x 74 = 3848</samp></div>
+    <div><samp>41 56</samp><samp>65 x 86 = 5590</samp></div>
+    <div><samp>FF FF</samp><samp>255 x 255 = 65025</samp></div>
+  </div>
+</details>
+<details><summary>What changed when Emerald started</summary>
+  <p>The host loaded the cartridge into DDR3, selected wide mode and reset the AVR. It checked all 131,072 save bytes before enabling the game. The loader started translated execution at the beginning of the cartridge.</p>
+  <p>After 1,380 frames, the board reported <strong>138,279,912 completed game instructions</strong>. Over Ethernet, the recorder received frames 0 through 1,379 and 5,912 audio packets with no gaps. The film includes all 1,380 frames, starting at frame 0. Both audio channels carried the same samples in this sequence.</p>
+</details>
+<figure class="dark lab-box silicon">
+  <div class="demo-title"><span>Whole design · Cyclone V</span><strong>80 MHz core</strong></div>
+  <div class="usage">
+    <div><b>Logic</b><span>32,626 / 41,910 ALMs</span><div class="track"><i style="width:77.85%"></i></div><strong>78%</strong></div>
+    <div><b>RAM blocks</b><span>422 / 553 M10K</span><div class="track"><i style="width:76.31%"></i></div><strong>76%</strong></div>
+    <div><b>Memory bits</b><span>3,150,480 / 5,662,720</span><div class="track"><i style="width:55.64%"></i></div><strong>56%</strong></div>
+    <div><b>DSP blocks</b><span>19 / 112</span><div class="track"><i style="width:16.96%"></i></div><strong>17%</strong></div>
+  </div>
+  <figcaption>These resource pools have separate limits. RAM blocks and memory bits describe the same memory from two angles.</figcaption>
+</figure>
+<p class="narration">The AVR shares the chip with graphics, sound, caches and networking. The game starts only after the hardware sees both Cortex-A9 processors in reset. The design uses the chip’s memory and Ethernet controllers.</p>
+<details><summary>What changes in the processor</summary>
+  <p>The FPGA’s ATmega328P profile has 32 byte registers, 32 KiB of sketch flash and 2 KiB of SRAM. The optional wide unit adds 32‑bit arithmetic, a shifter and storage for the game’s registers, alternate register banks, status and temporary values. The cartridge image lives in DDR3.</p>
+</details>
+<details><summary>Routed timing and limits</summary>
+  <p>After in-house synthesis and routing, we checked timing at four corners for the programmed 5CSEBA6U23I7. Minimum setup slack was +0.039 ns and hold slack was +0.091 ns on constrained paths. The fit reused the graphics and network partitions and used 30,393 registers. External JTAG pin delays were unspecified. Power was not measured.</p>
+</details>
+</article>
+    <nav class="step" aria-label="Continue reading">
+      <a href="#overview" id="back"><svg aria-hidden="true" class="icon rev"><use href="#arrow"/></svg><span>Overview</span></a>
+      <a class="pill" href="#analysis/picture" id="forward"><span>Picture</span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+    </nav>
+  </div>
+</section>
+</main>
+<dialog id="gallery-box" aria-labelledby="gallery-title">
+  <div class="g-top"><span id="number"></span><h2 id="gallery-title">The player</h2><button class="tool" aria-label="Close screenshot" data-exit><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button></div>
+  <div class="g-photo">
+    <button class="tool" aria-label="Previous screenshot" data-delta="-1"><svg aria-hidden="true" class="icon rev"><use href="#arrow"/></svg></button>
+    <img id="image-view" alt="">
+    <button class="tool" aria-label="Next screenshot" data-delta="1"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+  </div>
+  <p id="gallery-copy" aria-live="polite"></p>
+  <img hidden id="editor-shot" alt="" src="assets/team.png">
+</dialog>
+<dialog id="screens" aria-labelledby="screen-label">
+ <div class="inspect-tools"><h2 id="screen-label"></h2>
+  <div class="inspect-side"><button type="button" id="screen-text" aria-pressed="false" hidden>Text</button><button type="button" id="screen-zoom" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg><span>Zoom in</span></button>
+  <button type="button" id="screen-close" aria-label="Close screenshot"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+ </div>
+ <div class="inspect-pane" tabindex="0" aria-label="Recorded screen"><img id="screen-image" alt=""><pre id="raw-log" hidden>Warning (210120): Cyclone V information is incomplete. The ISP clamp functionality will be disabled.
+Info (213045): Using programming cable &quot;DE-SoC [3-2]&quot;
+Info (213011): Using programming file fpga.sof with checksum 0x0B298FE5 for device 5CSEBA6U23@2
+Info (209060): Started Programmer operation at Wed Dec 16 03:45:34 2026
+Info (209016): Configuring device index 2
+Info (209017): Device 2 contains JTAG ID code 0x02D020DD
+Info (209007): Configuration succeeded -- 1 device(s) configured
+Info (209011): Successfully performed operation(s)
+Info (209061): Ended Programmer operation at Wed Dec 16 03:45:37 2026
+</pre></div>
+ <div class="inspect-foot"><p id="screen-description"></p><button id="watch-stage" type="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span></span></button></div>
+ <div class="inspect-tabs" role="group" aria-label="Hardware screenshots"><button type="button" aria-pressed="false">FPGA status</button><button type="button" aria-pressed="false">JTAG log</button><button type="button" aria-pressed="false">Upload</button><button type="button" aria-pressed="false">Sketch output</button><button type="button" aria-pressed="false">Cartridge</button><button type="button" aria-pressed="false">Power-on</button></div>
+ <div hidden><img data-original alt="" ><img data-original alt="" src="assets/jtag.png"><img data-original alt="" src="assets/upload.png"><img data-original alt="" src="assets/reply.png"><img data-original alt="" src="assets/cartridge.png"><img data-original alt="" src="assets/power.png"></div>
+</dialog>
+<dialog id="film-box" aria-label="Enlarged recording"></dialog>
+<script src="exhibit.js"></script>
+</body>
+</html>

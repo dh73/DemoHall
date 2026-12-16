@@ -2,6 +2,16 @@
 
 [Open DemoHall](https://dh73.github.io/DemoHall/)
 
+### Pocket AVR
+
+Extended ATmega328P · DE10-Nano · 80 MHz
+
+Watch the board run an Arduino sketch, then boot Pokémon Emerald without reconfiguring the FPGA.
+
+[![Pokémon Emerald title screen captured from the board over Ethernet](atmega328p/pocket-avr/assets/card.png)](https://dh73.github.io/DemoHall/atmega328p/pocket-avr/)
+
+[Open exhibit](https://dh73.github.io/DemoHall/atmega328p/pocket-avr/)
+
 ### Afterglow
 
 ATmega328P · 80 MHz · RGB565
