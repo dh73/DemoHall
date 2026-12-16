@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Arty RVV, a RISC-V core with 2048-bit vector registers in the XC7A35T of an Arty A7: measured against other vector cores, with its architecture, the formal equality proofs behind it, kernel rates, FPGA use and a recorded ray tracing run.">
+<title>Arty RVV / DemoHall</title>
+<link rel="stylesheet" href="../../assets/cockpit.css">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="data.js"></script>
+<script defer src="issue-model.js"></script>
+<script defer src="exhibit.js"></script>
+<script defer src="figures.js"></script>
+<script defer src="proofs.js"></script>
+<script defer src="orbit.js"></script>
+<script defer src="film.js"></script>
+<script defer src="bench.js"></script>
+<script defer src="scenes.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="paths.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
+  <nav aria-label="Exhibit"><a href="#paths">Alternatives</a><a href="#results">Results</a><a href="#busy">Busy lanes</a><a href="#isa">Instructions</a><a href="#scenes">Scenes</a><a href="#design">Design</a><a href="#verification">Verification</a><a href="#proofs">Formal</a><a href="#rates">Rates</a><a href="#fpga">FPGA</a><a href="#film">Film</a><a href="#evidence">Evidence</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="lead" aria-labelledby="title">
+  <div class="lead-copy">
+    <div class="lead-top">
+      <div><p class="eyebrow"><i aria-hidden="true"></i> RISC-V <span>/</span> 2048-BIT VECTORS <span>/</span> XC7A35T</p>
+      <h1 id="title">Arty RVV<span>.</span></h1></div>
+      <figure class="lead-film"><canvas id="mini" width="128" height="112" role="img" aria-label="Ray traced film of four mirrored spheres, recorded from the board"></canvas>
+        <button id="mini-play" type="button" aria-label="Play the film" disabled><i class="start" aria-hidden="true"></i></button>
+        <figcaption><a href="#film">141.58 frames/s rendered</a></figcaption></figure>
+    </div>
+    <p class="ask">The question</p>
+    <p class="claim">What kind of RISC-V vector processor fits in an Arty A7-35T, one of the smallest FPGA boards?</p>
+    <p class="ask">The answer</p>
+    <p class="answer">All of RVV 1.0, with <b>2,048-bit registers</b> and <b>eight FP32 lanes</b>. Frequent instructions run in pipelined hardware, up to 256 bits per clock; a few run in serial hardware, the rare ones in microcode. It fills 94% of the LUTs, meets its 100 and 200 MHz constraints, and on its best kernel issues FP32 multiply-adds in <b>98.9%</b> of clocks.</p>
+    <h2 class="mini-h">How it fits: new in this core</h2>
+    <ol class="news">
+      <li><a href="#fig-pair"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="2" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="2" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="1" y="12" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="12" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="1" y="22" width="27" height="7" rx="1" fill="#007768"/><rect x="31" y="22" width="27" height="7" rx="1" fill="#59cdb9"/><rect x="1" y="32" width="27" height="7" rx="1" fill="#dbe6e3"/><rect x="31" y="32" width="27" height="7" rx="1" fill="#dbe6e3"/></svg><b>Two register rows per INT32 multiply</b><span><em>9,663 → 5,567</em> cycles, matrix update</span><i>+24 DSP</i></a></li>
+      <li><a href="#fig-fold"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="M1 12V3h14.5v9H30V3h14.5v9H58" fill="none" stroke="#142323" stroke-width="1.4"/><rect x="1.0" y="21" width="13" height="16" rx="1" fill="#007768"/><rect x="15.5" y="21" width="13" height="16" rx="1" fill="#59cdb9"/><rect x="30.0" y="21" width="13" height="16" rx="1" fill="#007768"/><rect x="44.5" y="21" width="13" height="16" rx="1" fill="#59cdb9"/></svg><b>Eight lanes on 16 DSPs at 200 MHz</b><span><em>36 → 20</em> DSP, results at the same clock</span><i>a second clock</i></a></li>
+      <li><a href="#fig-issue"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="4" width="28" height="14" rx="1" fill="#59cdb9"/><rect x="42" y="4" width="17" height="14" rx="1" fill="#4d6763"/><rect x="18" y="22" width="32" height="14" rx="1" fill="#007768"/></svg><b>Overlapped memory and arithmetic</b><span><em>607 → 463</em> cycles, SAXPY</span><i>+800 LUT</i></a></li>
+      <li><a href="#proofs"><svg viewBox="0 0 60 40" aria-hidden="true"><rect x="1" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="31" y="4" width="27" height="9" rx="1" fill="#cfe9e3"/><rect x="8" y="27" width="11.5" height="9" rx="1" fill="#007768"/><rect x="21" y="27" width="11.5" height="9" rx="1" fill="#59cdb9"/><rect x="34" y="27" width="11.5" height="9" rx="1" fill="#007768"/><path d="M58 2V38" stroke="#142323" stroke-width="1.4"/><path d="M47 18h8M47 22h8" stroke="#142323" stroke-width="2"/></svg><b>Smaller parts, formally proved equal</b><span><em>same outputs</em> as the old part, for all inputs after reset</span><i>4 units</i></a></li>
+    </ol>
+  </div>
+
+<section class="answer-panel" aria-labelledby="fit-h">
+    <h2 id="fit-h" class="panel-h">What fits in the XC7A35T</h2>
+    <div class="cmp-key"><span><i class="kp"></i>in the device</span><span><i class="ka"></i>used by this core</span><span class="dim">routed build S1019</span></div>
+    <div id="fit" class="cmp" style="--cn:150px"></div>
+    <dl class="facts">
+      <div><dt>Vector instructions</dt><dd>RVV 1.0, complete</dd><dd class="dim">32 registers of 2,048 bits, ELEN 64</dd></div>
+      <div><dt>Datapath</dt><dd>256 bits per clock</dd><dd class="dim">one result row, or an INT32 row pair</dd></div>
+      <div><dt>Clocks</dt><dd>100 and 200 MHz</dd><dd class="dim">core, and the DSP multipliers</dd></div>
+      <div><dt>FP32, measured</dt><dd>1.58 GFLOP/s</dd><dd class="dim">peak 1.6, coupled waves</dd></div>
+      <div><dt>INT8, measured</dt><dd>2.96 GMAC/s</dd><dd class="dim">peak 3.2, residual layer</dd></div>
+      <div><dt>Scalar</dt><dd>RV32IMFDC</dd><dd class="dim">with Zba, Zbb, Zbc, Zbs</dd></div>
+    </dl>
+    <h3 class="mini-h">What it gives up</h3>
+    <ul class="plain gives">
+      <li>Rare instructions run in microcode: scalar FP takes about 220 to 250 cycles per operation.</li>
+      <li>Data lives in 32 KiB of on-chip memory. The DDR3 logic is built in, but no measurement here uses it.</li>
+      <li>Machine mode only, no atomic instructions.</li>
+    </ul>
+    <p class="note">Three other designs built for this chip, and why they failed: <a class="in" href="#paths">Alternatives</a>. How it compares with other small vector cores: <a class="in" href="#results">Results</a>. How well it uses its lanes: <a class="in" href="#busy">Busy lanes</a>.</p>
+  </section>
+</section>
+
+<section id="paths" class="part" aria-labelledby="paths-h">
+  <header class="part-head"><h2 id="paths-h">Four designs for one small chip</h2><p>Between 8 October and 15 December 2026, four designs were built for this XC7A35T, most synthesized or routed as a whole chip. The teal corner of the map holds builds within 20,800 LUTs and with no negative setup slack; a design that fits must also pass the other resource and timing checks. Three designs never reached it. The fourth is the core on this page.</p></header>
+  <div class="pick" id="path-pick" role="group" aria-label="Design"><button type="button" data-path="all" aria-pressed="true">All four</button><button type="button" data-path="full" aria-pressed="false">Everything in hardware</button><button type="button" data-path="worker" aria-pressed="false">Fast workers, slow CPU</button><button type="button" data-path="bank" aria-pressed="false">Eight register banks</button><button type="button" data-path="fit" aria-pressed="false">Fit first</button></div>
+  <div class="split wide-left paths">
+    <div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Design map"><svg id="c-paths" viewBox="0 0 760 452" role="img" aria-label="Map of builds: LUTs as a share of the chip against worst setup slack. Only the fit-first core reaches the corner where both fit."></svg></div>
+      <p class="note">Each mark is one build: 26 whole chips and 5 arithmetic tiles; 3 core-only estimates lie off the map. Hover for numbers. Hollow: synthesis estimate before placement. Filled: routed. Slack is the worst over every clock in the build. Worker designs: CPU at 50 MHz, arithmetic at 150 MHz. Bank tiles: 150 MHz. Fit first: CPU at 100 MHz, and from route 6 the arithmetic at 200 MHz. The bank points are the arithmetic tile alone, before the CPU and I/O. The vertical scale is square-root, so small slacks near zero stay visible.</p>
+    </div>
+    <div class="path-card" id="path-card" aria-live="polite"></div>
+  </div>
+  <div class="time-head"><h3>68 days, <span id="time-n">1,894</span> commits, 998 numbered experiments</h3><p>When each design was tried. Bars: commits per day to the project folders; until 23 October they also hold work for a larger board. Marks: the <span id="time-b">34</span> builds of the map, one mark per design per day; the number above a mark counts that day’s builds.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Timeline"><svg id="c-time" viewBox="0 0 1240 316" role="img" aria-label="Timeline from 8 October to 15 December 2026. Worker builds on 25 October, bank builds on 28 and 29 October, everything-in-hardware builds on 17 November and 7 December, fit-first builds from 7 to 14 December."></svg></div>
+  <p class="note">Dates are the dates of each build’s saved report or record. The repository starts on 14 October; RTL files dated 8 to 13 October predate it. From 20 November to 6 December no commit touched the core’s folder. The ledger numbers every experiment from 24 October, including the ones that failed; a few numbers hold several entries.</p>
+</section>
+
+<section id="results" class="part" aria-labelledby="results-h">
+  <header class="part-head"><h2 id="results-h">How it compares with other small vector cores</h2><p>Grey is the other core, teal is Arty RVV, and every bar carries its value. Shorter is better. Arty RVV needs less time or fewer cycles in every comparison below. Per unit of area, TinyRVV leads per DSP slice in both kinds of code, and per LUT in scalar code.</p></header>
+  <div class="glance">
+    <div class="cmp-key"><span><i class="kp"></i>Other core</span><span><i class="ka"></i>Arty RVV</span></div>
+    <div id="glance" class="cmp" style="--cn:300px"></div>
+    <p class="note">Three kinds of evidence: both cores on this board, this board against an RTL simulation, and published numbers. A ratio from one kind does not carry over to another.</p>
+  </div>
+
+  <article class="study" aria-labelledby="tiny-h">
+    <header><span class="grade g3">Both on this board</span><h3 id="tiny-h">TinyRVV</h3>
+      <p>A CVE2 core with TinyRVV at revision 459f0258: 256-bit vector registers, a 32-bit memory port. Both bitstreams were placed, routed and run on the same Arty A7-35T. One program ran on both: 11 workloads, 27 result frames from each core, all results equal. For TinyRVV, 41 multiply instructions were re-encoded and 4 counter reads moved to its machine-counter addresses, nothing else.</p></header>
+    <div class="split even tiny-charts">
+      <div>
+        <div class="duel-head"><h4 id="duel-h">11 workloads, one by one</h4>
+          <div class="pick" role="group" aria-label="Measure"><button type="button" data-duel="time" aria-pressed="true">Time</button><button type="button" data-duel="cycles" aria-pressed="false">Cycles</button><button type="button" data-duel="scalar" aria-pressed="false">Scalar code</button></div></div>
+        <div class="cmp-key"><span><i class="kp"></i>TinyRVV</span><span><i class="ka"></i>Arty RVV</span></div>
+        <p class="dim" id="duel-unit"></p>
+        <div id="duel" class="cmp" style="--cn:200px"></div>
+      </div>
+      <div>
+        <h4>Vector code, four ways to count</h4>
+        <div class="cmp-key"><span><i class="kp"></i>TinyRVV = 100</span><span><i class="ka"></i>Arty RVV</span><span class="dim">shorter is better</span></div>
+        <div id="ways" class="cmp" style="--cn:170px"></div>
+        <div class="factors" aria-label="Elapsed-time ratio as a product of three measured factors">
+          <div class="f-total"><b>12.61×</b><span>as fast</span></div><i aria-hidden="true">≈</i>
+          <div><b>2.37×</b><span>instruction ratio</span><p>1.0 to 8.0</p></div><i aria-hidden="true">×</i>
+          <div><b>2.42×</b><span>cycles per instruction</span><p>1.7 to 3.6</p></div><i aria-hidden="true">×</i>
+          <div><b>2.20×</b><span>clock ratio</span><p>100 ÷ 45.45 MHz</p></div>
+        </div>
+        <p class="note">Instruction and CPI ratios: TinyRVV ÷ Arty. Clock: Arty ÷ TinyRVV frequency. Geometric means; rounded, the factors multiply to 12.62. The cores differ in register length, memory port, issue and clock, so no factor is the effect of one feature.</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="scroll" tabindex="0" role="region" aria-label="The two cores">
+      <table class="data spec"><thead><tr><th scope="col">Routed build</th><th scope="col">TinyRVV, 459f0258</th><th scope="col">Arty RVV, S994</th></tr></thead><tbody>
+        <tr><th scope="row">Clock</th><td>45.45 MHz</td><td>100 MHz</td></tr>
+        <tr><th scope="row">Vector register</th><td>256 bits</td><td>2,048 bits</td></tr>
+        <tr><th scope="row">Vector memory port</th><td>32 bits</td><td>256 bits</td></tr>
+        <tr><th scope="row">LUT</th><td>3,950</td><td>19,727</td></tr>
+        <tr><th scope="row">Flip-flops</th><td>2,519</td><td>18,152</td></tr>
+        <tr><th scope="row">Block RAM, 36 Kb</th><td>13</td><td>47.5</td></tr>
+        <tr><th scope="row">DSP48E1</th><td>4</td><td>60</td></tr>
+        <tr><th scope="row">Setup slack</th><td>0.538 ns</td><td>0.005 ns</td></tr>
+      </tbody></table></div>
+      <div class="prose">
+        <p><b>Why time and area disagree.</b> TinyRVV spends 506 LUTs on its vector unit. This core spends most of its LUTs on one. Vector code repays that: 2.52× the throughput per LUT. Scalar code does not: 0.55×. Per DSP, TinyRVV leads on both, because it has only four.</p>
+        <p><b>Whose programs.</b> Nine workloads come from the benchmarks in the <a href="https://github.com/UBC-ORCA/cve2-tinyrvv/tree/459f0258228f546c4a1348afd3dcd0f18968dcad/sw/benchmarks" rel="noopener">TinyRVV authors’ repository</a>: matrix multiply and image luma. The FIR filter and the matrix update were added here.</p>
+        <p><b>Not counted.</b> Taking each core’s faster tested path, scalar or vector, gives 11.85×. Versions scheduled for this core alone raise that to 18.25×. TinyRVV received no matching work, so neither figure is the headline.</p>
+        <details><summary>All cycle and instruction counts; three-seed workloads show geometric means</summary><div class="scroll" tabindex="0" role="region" aria-label="Cycle and instruction counts"><table class="data" id="pair-table"></table></div></details>
+      </div>
+    </div>
+  </article>
+
+  <article class="study" aria-labelledby="scene-h">
+    <header><span class="grade g3">Both on this board</span><h3 id="scene-h">57 moving spheres, mirrors and shadows</h3>
+      <p>The same scene on the same two routed designs, with new program memory, 192 × 128 pixels, mean of six poses. Integer arithmetic, so TinyRVV can run it. Both drew the same pixels in all six poses; the film ran on Arty alone.</p></header>
+    <div class="split">
+      <div>
+        <div class="shot"><canvas id="orbit-cv" width="192" height="128" role="img" aria-label="Three rings of coloured spheres orbit a golden centre above a checkered mirror, recorded from the board"></canvas></div>
+        <div class="controls"><button type="button" class="primary" id="orbit-play">Pause</button><input type="range" id="orbit-seek" min="0" max="127" value="0" aria-label="Frame"><output id="orbit-at">…</output></div>
+        <div class="cmp-key" style="margin-top:18px"><span><i class="kp"></i>TinyRVV</span><span><i class="ka"></i>Arty RVV</span></div>
+        <div id="scene" class="bars" role="img" aria-label="Frame time for the five programs"></div>
+      </div>
+      <div class="prose">
+        <p>The fastest program on this core is <b>11.17×</b> as fast as the fastest on TinyRVV: 0.91 ms against 10.16 ms per frame.</p>
+        <p>Vector code shared by both cores is slower than scalar code on both. The scheduled version traces 64 rays at a time, and computes projections, shading terms and hit intervals with vectors. It was written for this core. TinyRVV has no equivalent version here.</p>
+        <p id="orbit-check" class="dim"></p>
+        <p class="dim">Two earlier versions of the programs gave 6.12× and 9.73×, best against best.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="study" aria-labelledby="lite-h">
+    <header><span class="grade g2">Board against simulation</span><h3 id="lite-h">RVV-lite</h3>
+      <p>VexRiscv with the RVV-lite unit from UBC, with the fixes its records list, 16,384-bit registers and a 64-bit datapath. Only clock cycles are compared. The peer was simulated at RTL, not routed, so nothing here is a time, a clock rate or an area.</p></header>
+    <div class="split wide-left">
+      <div>
+        <div class="cmp-key"><span><i class="kp"></i>RVV-lite, simulated</span><span><i class="ka"></i>Arty RVV, board</span><span><i class="kf"></i>RVV-lite memory floor, deduced</span><span class="dim">clock cycles, byte AXPY</span></div>
+        <div id="lite" class="cmp" style="--cn:110px"></div>
+      </div>
+      <div class="prose">
+        <p><b>Arty RVV is ahead at every size.</b> RVV-lite needs 4.0× to 16.9× the cycles, 10.17× on geometric mean over 11 sizes. At 4,096 bytes: 9,373 cycles against 556.</p>
+        <p><b>Much of this is memory.</b> The peer was simulated behind a 32-bit bridge. It finishes at most one read in two clocks and one write in three, as its setup notes state. Four bytes of AXPY need two reads and one write: 2 + 2 + 3 = 7 clocks, or 1.75 per byte, with partial words rounded up. That deduced floor is the black tick: 7,168 of the 9,373 cycles at 4,096 bytes. RVV-lite with a wider memory was not simulated.</p>
+        <p class="dim">2,048 and 2,049 bytes are left out: each trapped in one of the peer’s two simulated versions.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="study" aria-labelledby="pub-h">
+    <header><span class="grade g1">Published, not reproduced</span><h3 id="pub-h">Vicuna and X-Fusion CV32E20</h3>
+      <p>Other boards, memories, compilers and inputs. Vicuna’s cycles are computed from its published rates; X-Fusion’s are copied from its tables.</p></header>
+    <div class="split">
+      <div>
+        <h4>INT32 matrix product, clock cycles</h4>
+        <div class="cmp-key"><span><i class="kp"></i>Vicuna</span><span><i class="ka"></i>Arty RVV, board</span></div>
+        <div id="vicuna" class="cmp" style="--cn:110px"></div>
+        <p class="dim"><a href="https://www.luffca.com/2022/12/riscv-vector-vicuna-fpga/" rel="noopener">Luffca’s measurements of Vicuna</a>, 512-bit registers, 256-bit multiplier, 100 MHz, Nexys Video: 5.865 and 6.544 operations per cycle, against 21.01 and 25.04 here (2 operations per multiply-add). Cycles = 2N³ ÷ operations per cycle. Arty: run S997.</p>
+      </div>
+      <div>
+        <h4>21 loops, clock cycles, geometric mean</h4>
+        <div class="cmp-key"><span><i class="kp"></i>X-Fusion</span><span><i class="ka"></i>Arty RVV, board</span></div>
+        <div id="xf" class="cmp" style="--cn:190px"></div>
+        <p class="dim"><a href="https://oa.upm.es/94619/3/TFM_ANE_C_M.pdf" rel="noopener">UPM thesis</a>, 128-bit registers, Pynq-Z2, tables 5.1, 5.2 and 5.4 as copied into record S1006. The two sides use different inputs, code, platforms and timing boundaries; loops are matched by operation, width and length only.</p>
+        <details><summary>Each loop, direct vector code</summary><div id="xf-loops" class="cmp" style="--cn:130px"></div></details>
+        <details><summary>All 21 loops, all counts</summary><div class="scroll" tabindex="0" role="region" aria-label="X-Fusion loop cycles"><table class="data" id="xf-table"></table></div></details>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="busy" class="part" aria-labelledby="busy-h">
+  <header class="part-head"><h2 id="busy-h">The lanes are busy</h2><p>The vector unit writes at most one 256-bit result row per clock, or one INT32 row pair. Count a kernel’s useful operations and divide by what the lanes could do in the clocks the board counted. That share of peak is a floor: the lanes were busy at least that often.</p></header>
+  <div class="split">
+    <div>
+      <div class="eqs busy-eq">
+        <span>Wave equation, state in registers, run S1021</span>
+        <b>589,824 FLOP ÷ 16 per row = 36,864 rows</b>
+        <b>36,864 rows ÷ 37,281 clocks = 98.9%</b>
+        <p>Each row is 8 FP32 multiply-adds and holds all four FP32 units for one core clock, two fast clocks, and at most one row issues per clock. So the units were busy in at least 36,864 of the 37,281 clocks.</p>
+      </div>
+      <p class="note">Clocks: the board’s cycle counter around the call, including the final fence. Work: fixed by the program’s loop bounds. Measured, not a formal proof: the proofs in the Formal section cover the arithmetic units, not the issue rules.</p>
+    </div>
+    <div>
+      <div class="legend" aria-hidden="true"><span><i class="k-a"></i>useful arithmetic, share of peak</span><span><i class="k-l"></i>load rows</span><span><i class="k-n"></i>remaining capacity</span></div>
+      <div id="busy-rows"></div>
+      <p class="note">Kernels with little arithmetic per byte stay low: SAXPY moves two loads and a store per multiply-add, so a quarter of its clocks write a result. Matrix work follows the rule of the records from S1000, 64 multiplies and 63 additions per output: adding the first product to zero earns no credit. S997’s own rates counted all 64 multiply-adds. So their useful share sits just below their share of full rows: 85.7% against 86.4% for FP32, 77.0% against 78.2% for INT32. INT32 peak assumes row pairs, 16 products per clock. Every kernel, with rates: <a class="in" href="#rates">Kernel rates</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="isa" class="part" aria-labelledby="isa-h">
+  <header class="part-head"><h2 id="isa-h">Instructions it runs</h2><p>RV32IMFDC scalar code and the RVV 1.0 vector set, VLEN 2,048, ELEN 64, checked by random programs against Spike but not by a compliance suite. The frequent instructions run in pipelined hardware. Serial hardware and the microcode engine of figure 1 run the rest.</p></header>
+  <div class="legend" aria-hidden="true"><span><i class="k-a"></i>pipelined hardware</span><span><i class="k-l"></i>serial or iterative hardware</span><span><i class="k-n"></i>microcode engine</span></div>
+  <div class="split even">
+    <div><h4>Scalar, machine mode, six stages at 100 MHz</h4><div class="scroll" tabindex="0" role="region" aria-label="Scalar extensions"><table class="data isa" id="isa-s"></table></div></div>
+    <div><h4>Vector, RVV 1.0, 256 bits per clock</h4><div class="scroll" tabindex="0" role="region" aria-label="Vector instruction groups"><table class="data isa" id="isa-v"></table></div></div>
+  </div>
+</section>
+
+<section id="scenes" class="part" aria-labelledby="scenes-h">
+  <header class="part-head"><h2 id="scenes-h">More programs from the board</h2><p>Saved board output, replayed in this browser. In each card, grey is the slower program or the peak rate, teal the measured run. Scalar FP32 runs in microcode, so no card compares FP32 against scalar code.</p></header>
+  <div class="scards">
+    <article class="scard" aria-labelledby="helix-h">
+      <div class="shot"><canvas id="helix-cv" width="192" height="128" role="img" aria-label="Two helices of turquoise and coral spheres turn above their reflections"></canvas></div>
+      <div class="controls"><button type="button" class="primary" id="helix-play">Pause</button><input type="range" id="helix-seek" min="0" max="127" value="0" aria-label="Frame"><output id="helix-at">…</output></div>
+      <span class="grade g3">On this board, run S1008</span><h3 id="helix-h">Mirror helix</h3>
+      <p>60 spheres in twelve rotating clusters, a tilted mirror and a shadow ray. Moving a sphere shifts its footprint, so each frame adds the moving centres to stored depth fields and keeps the nearest key per ray with vector maximum operations.</p>
+      <div id="helix-cmp" class="cmp"></div>
+    </article>
+    <article class="scard" aria-labelledby="wave-h">
+      <div class="shot"><canvas id="wave-cv" width="1024" height="192" role="img" aria-label="Twelve coupled oscillators across 64 starting conditions"></canvas></div>
+      <div class="controls"><span class="dim">Step</span><input type="range" id="wave-seek" min="0" max="32" value="32" aria-label="Time step"><output id="wave-at"></output></div>
+      <span class="grade g3">On this board, runs S1006 and S1021</span><h3 id="wave-h">Coupled waves</h3>
+      <p>Twelve masses, each tied to the other eleven, for 64 starting conditions over 32 steps. Rows are masses, columns are starting conditions. Both states fit in 24 vector registers.</p>
+      <div id="wave-cmp" class="cmp"></div>
+    </article>
+    <article class="scard" aria-labelledby="road-h">
+      <div class="shot two"><canvas id="road-cv" width="1024" height="512" role="img" aria-label="Highway camera frame, 64 × 32 luma"></canvas><canvas id="feat-cv" width="992" height="480" role="img" aria-label="Response of the selected filter"></canvas></div>
+      <div class="controls"><span class="dim">Filter</span><div class="pick" id="chan" role="group" aria-label="Filter channel"></div></div>
+      <span class="grade g3">On this board, run S1004</span><h3 id="road-h">One highway frame, nine filters</h3>
+      <p>Nine 3 × 3 FP32 filters from a DCT-IV basis. One vector operation covers 62 pixels and all nine filters reuse each load. Orange is negative, green positive.</p>
+      <div id="road-cmp" class="cmp"></div>
+    </article>
+    <article class="scard" aria-labelledby="tone-h">
+      <div class="spectrum" id="spec" role="img" aria-label="Power in 16 filter bands"></div>
+      <div class="controls two"><span class="dim">0 to 24 kHz</span><div class="pick" id="tone" role="group" aria-label="Input tone"></div></div>
+      <span class="grade g3">On this board, run S1000</span><h3 id="tone-h">A tone hidden in noise</h3>
+      <p>Sixteen 64-tap FIR filters scan synthetic samples at 48 kHz; the tallest band holds the tone. Filtering all sixteen bands per input load cuts vector traffic from 260 KiB to 20 KiB per block.</p>
+      <div id="tone-cmp" class="cmp"></div>
+    </article>
+  </div>
+  <p class="note">Harder scenes, such as refraction, attractors or reaction–diffusion, have not been captured on this core yet.</p>
+</section>
+
+<section id="design" class="part" aria-labelledby="design-h">
+  <header class="part-head"><h2 id="design-h">What is new in the design</h2>
+    <p>Multipliers on a faster clock, copied block RAM and microcode are known techniques. Designed for this core are the row pair, a fold that keeps every integer latency, and the issue rules that join them under one write slot. Earlier cores were not surveyed, so no first is claimed. Tags <span class="tagged">=7</span> to <span class="tagged">=10</span> in figure 1 mark the parts whose form rests on a <a class="in" href="#proofs">formal equality proof</a>.</p></header>
+
+  <article class="fig full" id="fig-machine" aria-labelledby="fm-h">
+    <header><span>Figure 1</span><h3 id="fm-h">The path of an operation</h3></header>
+    <div class="pick ops" id="ops" role="group" aria-label="Operation"></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Datapath figure"><svg id="f-machine" viewBox="0 0 1240 590" role="group" aria-label="Datapath: program memory, scalar core, command queue, two issue slots, data memory with byte rotator, vector registers in even and odd block RAM halves, integer slices, FP32 units, second-row lanes, one write port and the microcode engine. Tags mark four parts with equality proofs: integer slices, shared operand registers, scalar execute stage and FP32 sum"></svg></div>
+    <dl class="readout" id="op-read" aria-live="polite"></dl>
+    <p class="note">Drawn from the RTL. The clock numbers are design latencies, not a trace from the board. t is the clock in which a row issues, at 100 MHz. Each filled square is one DSP48E1. Each register or data memory cell is one 18 Kb block RAM.</p>
+  </article>
+
+  <article class="fig" id="fig-pair" aria-labelledby="fp-h">
+    <div class="fig-text"><header><span>Figure 2</span><h3 id="fp-h">Two register rows per INT32 multiply</h3></header>
+      <div class="ft"><p class="idea">The folded slices give 32 INT8 products per clock, but only 8 INT32. So even and odd rows sit in two block RAM banks with one shared address, and one read returns both. The even row uses the folded slices, the odd row eight added lanes at 100 MHz. A low 32-bit product never needs the high × high term, so each added lane takes three DSPs, not four.</p>
+      <ul class="kp"><li><b>9,663 → 5,567</b><span>cycles, 16 × 64 × 64 INT32 update, simulation</span></li><li><b>5,570</b><span>cycles on the board for the same schedule, run S997</span></li><li><b>+24 DSP</b><span>and 12 block RAMs and 1,086 LUTs, estimated before routing</span></li></ul>
+      <p class="lim"><span>Limits</span> Scalar × vector low products only: unmasked, length a multiple of 16, destination not v0. Everything else issues at most one row per clock. A pair cannot forward its result: its design notes report a <a class="in" href="#pair-proof">formal counterexample</a> if it does.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Rows per clock"><button type="button" data-pair="0" aria-pressed="false">One row</button><button type="button" data-pair="1" aria-pressed="true">Row pair</button></div><div class="stepper"><button type="button" id="pair-play">Play</button><label class="sr" for="pair-t">Clock</label><input type="range" id="pair-t" min="0" max="15" value="3"><output id="pair-now" for="pair-t"></output></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Row pair figure"><svg id="f-pair" viewBox="0 0 900 440" role="img" aria-label="Source and destination registers as even and odd rows, the folded slices and the added lanes, with the rows read and written in the selected clock"></svg></div>
+      <p class="note">The schedule of the RTL for one register of 64 words. Not a trace from the board.</p></div>
+  </article>
+
+  <article class="fig" id="fig-fold" aria-labelledby="ff-h">
+    <div class="fig-text"><header><span>Figure 3</span><h3 id="ff-h">Eight lanes on four slices, same latency</h3></header>
+      <div class="ft"><p class="idea">Eight 32-bit lanes need 32 DSPs at 100 MHz, more than a third of this FPGA. Here each slice runs at 200 MHz and serves two lanes. An operand row is held for one core clock, two fast clocks: even lanes enter at F1, odd lanes at F2, and the products emerge one fast clock apart, at F7 and F8. Registers align them, and both reach the core at F10, the edge an unfolded lane would use. The four FP32 units read the same lane registers.</p>
+      <ul class="kp"><li><b>36 → 20 DSP</b><span>between two routed builds</span></li><li><b>48 of 48</b><span>test programs, equal cycle counts</span></li><li><b>+0.028 ns</b><span>slack of the 200 MHz clock in S1019</span></li></ul>
+      <p class="lim"><span>Limits</span> The LUT drop of the same step, 17,201 → 14,991, also includes a registered serial engine. The FP32 sum in a DSP adds one core clock: FP32 results arrive at t + 12, not t + 11.</p>
+      <p class="where">Proved: same ALU result at F4 and same products at F10 as two separate lanes, for every operation, width, operand and mask (<a class="in" href="#fig-contract">figure 7</a>).</p></div></div>
+    <div class="fig-art"><div class="scroll" tabindex="0" role="region" aria-label="Fold timing figure"><svg id="f-fold" viewBox="0 0 900 470" role="img" aria-label="Waveform of the 100 and 200 MHz clocks. Operands are held from F0 to F2, even lanes enter at F1, odd lanes at F2. ALU results are taken at F4, products and shifts at F10 and FP32 results at F20."></svg></div>
+      <p class="note">F counts 200 MHz edges and F0 is t + 2, the edge that launches the operands. So F4 starts clock t + 4, F10 starts t + 7 and F20 starts t + 12. A result taken at that edge is written to the registers in that clock. Bold: one row. Pale: the rows behind it, one per core clock.</p></div>
+  </article>
+
+  <article class="fig" id="fig-issue" aria-labelledby="fi-h">
+    <div class="fig-text"><header><span>Figure 4</span><h3 id="fi-h">Overlapped memory and arithmetic</h3></header>
+      <div class="ft"><p class="idea">A 2,048-bit register takes eight clocks to load. So an arithmetic and a memory instruction enter two slots in program order and issue their rows side by side. Each row is checked against the rows in flight and the older slot’s rows still to come: no scoreboard for all 256 rows. Register port 2, which reads addends and store data, can take a single-row result in the clock it is written, three clocks sooner than through the registers.</p>
+      <ul class="kp"><li><b>607 → 463</b><span>cycles, 1,024-element SAXPY, simulation</span></li><li><b>+800 LUT</b><span>at synthesis, 19,854 → 20,654</span></li><li><b>2.3%</b><span>largest gap between the cycle model and six measured or simulated totals</span></li></ul>
+      <p class="lim"><span>Limits</span> One write slot per clock serves loads and arithmetic, so matrix kernels did not gain. The chart is a cycle model of the issue logic for these six unmasked kernels, not a trace from the FPGA; scalar code and pipeline drain are simplified.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Program"><button type="button" data-issue="saxpy" aria-pressed="true">SAXPY</button><button type="button" data-issue="gemm" aria-pressed="false">INT32 matrix</button><button type="button" data-issue="wave" aria-pressed="false">FP32 wave</button></div><div class="stepper"><label for="issue-t">From clock</label><input type="range" id="issue-t" min="0" max="100" value="0"><output id="issue-now" for="issue-t"></output></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Issue timing figure"><svg id="f-issue" viewBox="0 0 900 372" role="img" aria-label="Rows issued by the arithmetic slot and the memory slot and written to registers, clock by clock, before and after"></svg></div>
+      <p class="note" id="issue-note" aria-live="polite"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Earliest dependent issue"><table class="data dep"><caption>Earliest issue of a row that needs the result of a row issued at t, with no other conflict</caption><thead><tr><th scope="col">Result of</th><th scope="col">Written</th><th scope="col">As addend or store data</th><th scope="col">As multiplicand</th></tr></thead><tbody>
+        <tr><th scope="row">Load; integer add, logic, min, max, merge</th><td>t + 4</td><td>t + 2</td><td>t + 5</td></tr>
+        <tr><th scope="row">Integer multiply or shift, one row</th><td>t + 7</td><td>t + 5</td><td>t + 8</td></tr>
+        <tr><th scope="row">INT32 multiply, row pair</th><td>t + 7</td><td>t + 8</td><td>t + 8</td></tr>
+        <tr><th scope="row">FP32 multiply-add</th><td>t + 12</td><td>t + 10</td><td>t + 13</td></tr>
+      </tbody></table></div></div>
+  </article>
+
+  <article class="fig" id="fig-memory" aria-labelledby="fa-h">
+    <div class="fig-text"><header><span>Figure 5</span><h3 id="fa-h">32 bytes from any address</h3></header>
+      <div class="ft"><p class="idea">Filters read at every byte offset; splitting each crossing load into two accesses would halve their load rate. Each two-byte bank gets its own row address, so one access can span two rows. An odd address splits one byte pair across the rows; that bank serves the second row from its other port. A five-level rotator, by 1, 2, 4, 8 and 16 bytes, puts them in order. 16- and 32-bit elements must be aligned.</p>
+      <ul class="kp"><li><b>224,632</b><span>random vector reads, no mismatch</span></li><li><b>141,321</b><span>random vector writes, no mismatch</span></li><li><b>32 KiB</b><span>on-chip data memory</span></li></ul>
+      <p class="lim"><span>Limits</span> One rotator serves loads and stores, so a load cannot issue in the clock before a store. The gain was not measured on its own.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="stepper grow"><label for="addr">Byte address</label><input type="range" id="addr" min="0" max="31" value="13"><output id="addr-now" for="addr"></output></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Unaligned access figure"><svg id="f-mem" viewBox="0 0 900 420" role="img" aria-label="The 32 bytes of one access in two memory rows, and their path through five rotator stages"></svg></div>
+      <p class="note" id="addr-note" aria-live="polite"></p></div>
+  </article>
+
+  <article class="fig" id="fig-mul" aria-labelledby="fd-h">
+    <div class="fig-text"><header><span>Figure 6</span><h3 id="fd-h">Four DSPs for every element width</h3></header>
+      <div class="ft"><p class="idea">Separate multipliers for these 8, 16 and 32-bit lanes would take 4 + 2 + 4 = 10 DSPs per slice. One slice has four. At 8 bits each makes one product. At 32 bits the four make the partial products of one, and the two middle terms add inside the DSP column. A shift is a multiply by a power of two in the same DSPs, so it is written at t + 7 like a product, not at t + 4 like a sum, and never uses the row pair.</p>
+      <ul class="kp"><li><b>32 · 16 · 8</b><span>INT8, INT16, INT32 products per core clock</span></li><li><b>16</b><span>INT32 products with a row pair</span></li><li><b>4, not 10</b><span>DSPs per slice</span></li></ul>
+      <p class="lim"><span>Limits</span> At 16 bits only two of the four DSP results are used.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Element width"><button type="button" data-sew="8" aria-pressed="false">8 bits</button><button type="button" data-sew="16" aria-pressed="false">16 bits</button><button type="button" data-sew="32" aria-pressed="true">32 bits</button></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Multiplier figure"><svg id="f-mul" viewBox="0 0 900 380" role="img" aria-label="Products of the four DSPs of one slice, placed by bit weight"></svg></div></div>
+  </article>
+</section>
+
+<section id="verification" class="part" aria-labelledby="verification-h">
+  <header class="part-head"><h2 id="verification-h">Verification</h2><p>Each layer compares a larger piece with an independent reference. Small units: a proof, or a reference model under random inputs, with errors planted to show the check can fail. The whole core: random programs against Spike, the RISC-V reference simulator, whose floating point is Berkeley SoftFloat. The board: results against exact oracles and Spike.</p></header>
+  <dl class="facts checks-facts">
+    <div><dt>Random unit checks</dt><dd>over 1.5 million</dd></div>
+    <div><dt>Random-program runs against Spike</dt><dd>1,440 at route 11</dd><dd class="dim">and 18 to 88 after later changes, through S993</dd></div>
+    <div><dt>Planted errors</dt><dd>22 of 22 caught</dd></div>
+    <div><dt>Bugs shown here</dt><dd>2, both fixed</dd></div>
+  </dl>
+  <h3 class="sub-h">Units</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Unit checks"><table class="data vmx"><thead><tr><th scope="col">Unit</th><th scope="col">Proof, in-house formal tool</th><th scope="col">Random inputs against a reference model</th><th scope="col">Planted errors caught</th></tr></thead><tbody><tr><th scope="row">Integer slice, 4 DSPs</th><td class="no">—</td><td class="yes"><b>600,011</b><span>ALU and multiply results, every op at 8, 16, 32 bits, 3 seeds; an earlier slice version also on Vivado’s DSP48E1 model</span></td><td class="yes"><b>6 of 6</b><span>cascade, high carry, negate, overflow, separator, unsigned</span></td></tr><tr><th scope="row">Folded lane pair <a class="in" href="#fig-contract">7</a></th><td class="yes"><b>6 assertions</b><span>same results at F4 and F10</span></td><td class="yes"><b>156,192</b><span>results against two separate slices, 4 seeds</span></td><td class="no">—</td></tr><tr><th scope="row">Shared FP32 operands <a class="in" href="#fig-shared">8</a></th><td class="yes"><b>3 assertions</b><span>phase, select, inputs</span></td><td class="no">—</td><td class="yes"><b>1 of 1</b><span>two wires crossed: fails in 4 cycles</span></td></tr><tr><th scope="row">FP32 multiply-add</th><td class="yes"><b>5 of 5 stages</b><span>equal to the earlier core</span></td><td class="yes"><b>174,923</b><span>operations, bit-exact against the earlier core</span></td><td class="yes"><b>6 of 6</b><span>one per stage; result halves swapped, caught by random programs</span></td></tr><tr><th scope="row">52-bit split sum <a class="in" href="#fig-sum">10</a></th><td class="yes"><b>1 assertion</b><span>borrow across bit 47 reached</span></td><td class="yes"><b>300,000</b><span>operand pairs on the DSP48E1 primitive; 10,726 borrows</span></td><td class="no">—</td></tr><tr><th scope="row">Shifter, carry-less multiply <a class="in" href="#fig-clmul">9</a></th><td class="yes"><b>10 assertions</b><span>control, product, partial sums, shifts</span></td><td class="no">—</td><td class="yes"><b>2 of 2</b><span>fill bit dropped, y reversed</span></td></tr><tr><th scope="row">Data memory <a class="in" href="#fig-memory">5</a></th><td class="no">—</td><td class="yes"><b>365,953</b><span>vector reads and writes at random byte addresses</span></td><td class="yes"><b>5 of 5</b><span>write rotation, row select, read register, spill, byte-enable rotation</span></td></tr><tr><th scope="row">Register row pair <a class="in" href="#fig-pair">2</a></th><td class="no">—</td><td class="yes"><b>4,690 reads</b><span>1,065 pairs, 288 mask writes; 4 seeds × 1,024 mixed commands</span></td><td class="no">—</td></tr><tr><th scope="row">Microcode engine</th><td class="no">—</td><td class="yes"><b>6,300</b><span>single instructions of 224 kinds: the microcode on a model of the engine, against Spike</span></td><td class="yes"><b>2 of 2</b><span>fetch changes, caught as hangs</span></td></tr></tbody></table></div>
+  <p class="note">Figure numbers link to the design. The reference models: a behavioural model of each slice, the FP32 unit and adder of the earlier core, a byte model of the memory, and Spike for the microcode. — means no result recorded for this unit.</p>
+  <h3 class="sub-h">The whole core, then the board</h3>
+  <ol class="ladder">
+    <li><b>1,440</b><span class="lt">random-program runs against Spike, route 11</span><span>720 programs in five mixes of scalar, bit-manipulation, vector and FP32 instructions, each run with both fold settings. Each program ends by writing all 32 vector registers, 14 integer registers, vl, vtype, vxsat and vxrm to memory, plus fcsr and FP registers in the FP mixes, and all 32 KiB are compared. Later mixes add microcode and scalar FP. For S993, the last RTL change, 88 programs passed on 8 December; only their summary survives.</span></li>
+    <li><b>48 of 48</b><span class="lt">test programs, on each full regression</span><span>From S983 to S993; a few steps ran part of the set. Results equal to a stored gold image; cycle counts compared with the parent build.</span></li>
+    <li><b>DDR3</b><span class="lt">whole chip, simulated</span><span>The whole chip in simulation, with the vendor’s behavioural DDR3 model: writes and reads pass. The board runs use on-chip memory only.</span></li>
+    <li><b>438,912</b><span class="lt">result words from both cores, run S1001</span><span>Equal to exact integer oracles and Spike (S1001). Film runs check every pixel exactly, and the count of retired instructions against Spike. S1021 rejected all 47 deliberately corrupted inputs.</span></li>
+  </ol>
+  <h3 class="sub-h">What the checks found</h3>
+  <div class="bugs">
+    <article><h4>vfmv.f.s wrote zero</h4><p>Random programs with FP vector moves failed 4 of 4 seeds against Spike. Reduced to one instruction: the scalar result select missed this encoding. Fixed in route 11; the same mix then passed 200 of 200.</p><p class="by">Found by random programs, before any board run</p></article>
+    <article><h4>72 wrong underflow flags</h4><p>Board runs compared 23,040 words with Spike and an exact FMA oracle: 72 FP flags were wrong. RISC-V detects tininess after rounding; the unit judged it on a coarser grid. Fixed in S1013. Then those 23,040 words and 53,760 more matched, at the same cycle counts.</p><p class="by">Found on the board, against Spike and an exact FMA oracle</p></article>
+  </div>
+  <div class="split proof-end">
+    <div class="prose"><p><b>Not used:</b> UVM, the RISC-V compliance suites, a proof of the whole core. DDR3 was not run on the board.</p></div>
+    <div class="prose"><p><b>The board build:</b> S1019 descends from routed build S994 through three edits of the routed design: two UART counter changes, and the underflow fix with some LUT repacking. Timing was rechecked on the edited design; board runs checked its results against Spike. The matching RTL was not synthesized again or proved equal.</p></div>
+  </div>
+</section>
+
+<section id="proofs" class="part" aria-labelledby="proofs-h">
+  <header class="part-head"><h2 id="proofs-h">Formal proofs behind the design</h2>
+    <p>To fit, the core gave up lanes, registers and long adders. Each time the question was the same: does the rest of the processor still get the same value at the clock it expects? A proof answers for every input after reset, under the conditions its harness states, and shows which registers are free to move. Each proof covers one unit. The rest was checked by simulation and on the board: <a class="in" href="#verification">Verification</a>.</p></header>
+
+  <div class="scroll" tabindex="0" role="region" aria-label="Four parts before and after"><table class="data ledger swaps"><thead><tr><th scope="col">Part</th><th scope="col">Before</th><th scope="col">What the proof holds fixed</th><th scope="col">After</th><th scope="col">Gained</th><th scope="col">Paid with</th></tr></thead><tbody>
+    <tr><th scope="row"><a class="in" href="#fig-contract">Integer lanes</a></th><td data-l="Before">8 slices at 100 MHz</td><td data-l="Held fixed"><span class="tagged">=7</span> ALU results at F4, products at F10</td><td data-l="After">4 slices at 200 MHz, with a register in front of each DSP</td><td data-l="Gained"><b>32 → 16 DSP</b></td><td data-l="Paid with">a 200 MHz clock</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-shared">FP32 operands</a></th><td data-l="Before">a copy for each FP32 unit</td><td data-l="Held fixed"><span class="tagged">=8</span> every FP32 input at every 200 MHz edge, after reset and fill</td><td data-l="After">the operand registers of the integer slices</td><td data-l="Gained"><b>384 register bits</b></td><td data-l="Paid with">no extra cycles</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-clmul">Carry-less multiply</a></th><td data-l="Before">64-bit variable shifter, 32-way bit select</td><td data-l="Held fixed"><span class="tagged">=9</span> busy and done in every clock, the product when done</td><td data-l="After">two fixed one-bit shifts</td><td data-l="Gained"><b>3,913 → 3,424 LUT</b>, scalar core, with a smaller shifter</td><td data-l="Paid with">no extra cycles</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-sum">FP32 sum</a></th><td data-l="Before">52-bit adder in LUTs</td><td data-l="Held fixed"><span class="tagged">=10</span> magnitude, sign, zero and legal, three fast clocks later</td><td data-l="After">47 bits in a DSP, 5 in LUTs</td><td data-l="Gained"><b>20,534 → 19,854 LUT</b></td><td data-l="Paid with">4 DSP, one core clock</td></tr>
+  </tbody></table></div>
+  <p class="note swaps-note">F counts 200 MHz edges from the edge that launches the operands. The scalar core was measured in two routed builds, the FP32 sum in two synthesized ones. Other changes are named below. Each figure below gives the limits of its comparison.</p>
+
+  <article class="fig" id="fig-contract" aria-labelledby="pc-h">
+    <div class="fig-text"><header><span>Figure 7</span><h3 id="pc-h">Half the slices, the same results at the same edges</h3></header>
+      <div class="ft"><p class="idea">Two separate lanes return ALU results at F4 and products at F10; the folded slice must match, with new work every core clock. The proof fixes those edges and frees everything between them. On routes 9 and 10, every path that missed 200 MHz ended at a folded DSP input, most after four LUTs that format the operand. The proof let that operand take its own register, in a fast clock that was spare before F10.</p>
+      <ul class="kp"><li><b>−0.076 → +0.104 ns</b><span>first route to meet 200 MHz</span></li><li><b>16, not 32</b><span>DSPs for eight lanes</span></li><li><b>6 assertions</b><span>4 on the multiplier inputs, proved first with free products</span></li></ul>
+      <p class="lim"><span>Limits</span> One lane pair was proved; the core has four copies. The multiplier outputs are left free; the output proof assumes equal products for the inputs shown equal. The DSP48E1 primitive was only simulated.</p>
+      <p class="where">In <a class="in" href="#fig-machine" data-show-proofs>figure 1</a>: the integer slices. Timing in <a class="in" href="#fig-fold">figure 3</a>.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Proof step"><button type="button" data-contract="1" aria-pressed="true">1. Same operands</button><button type="button" data-contract="2" aria-pressed="false">2. Same multiplier</button><button type="button" data-contract="3" aria-pressed="false">3. Same results</button></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Fold proof timeline"><svg id="f-contract" viewBox="0 0 946 360" role="img" aria-label="Timeline from edge F0 to F10. Two 100 MHz slices above, one 200 MHz slice below. Operand pairs are consumed at F4 and F5 and compared at F6. ALU results are compared at F4, products at F10."></svg></div>
+      <div class="eq" id="contract-eq" aria-live="polite"></div>
+      <p class="note">F4 appears twice. Deep in the multiply, the DSPs consume the even operand pair at F4. At the same edge the ALU returns both its results. Neither is the issue clock t: F0 is t + 2.</p></div>
+    <div class="wide" id="routes">
+      <h4>Whole-chip routes, worst setup slack</h4>
+      <div class="scroll" tabindex="0" role="region" aria-label="Route history"><table class="data routes"><thead><tr><th scope="col">Route</th><th scope="col">What moved</th><th scope="col">DSP</th><th scope="col">LUT</th><th scope="col">Failing ends</th><th scope="col" colspan="2">Slack, ns</th></tr></thead><tbody>
+        <tr><th scope="row">5</th><td>Eight slices at 100 MHz</td><td>36</td><td>17,201</td><td>839</td><td class="sl"><i style="--s:2.210"></i></td><td>−2.210</td></tr>
+        <tr><th scope="row">6</th><td>Four slices at 200 MHz, lane select in front of the slice</td><td>20</td><td>15,211</td><td>286</td><td class="sl"><i style="--s:.794"></i></td><td>−0.794</td></tr>
+        <tr><th scope="row">7</th><td>Fast copy registers, lane select after them</td><td>20</td><td>14,991</td><td>4</td><td class="sl"><i style="--s:.110"></i></td><td>−0.110</td></tr>
+        <tr><th scope="row">8</th><td>Registered lane select; four FP32 units added</td><td>28</td><td>19,447</td><td>117</td><td class="sl"><i style="--s:.829"></i></td><td>−0.829</td></tr>
+        <tr><th scope="row">9</th><td>Operand registers shared with FP32, one more FP32 stage, smaller scalar units</td><td>28</td><td>18,820</td><td>6</td><td class="sl"><i style="--s:.029"></i></td><td>−0.029</td></tr>
+        <tr><th scope="row">10</th><td>FP32 moves and scalar-operand forms added</td><td>28</td><td>18,915</td><td>3</td><td class="sl"><i style="--s:.076"></i></td><td>−0.076</td></tr>
+        <tr class="met"><th scope="row">11</th><td>Register in front of the DSP inputs. Figures 7, 8 and 9 were proved on these sources.</td><td>28</td><td>18,595</td><td>0</td><td class="sl"><i class="ok" style="--s:.104"></i></td><td>+0.104</td></tr>
+      </tbody></table></div>
+      <p class="note">Below zero, a build fails at its clock. Most steps changed several things, and the tool settings changed at route 9, so no step shows the effect of one change. Route 11 also corrected one FP32 move instruction. These builds were not run on a board.</p>
+    </div>
+  </article>
+
+  <article class="fig" id="fig-shared" aria-labelledby="ps-h">
+    <div class="fig-text"><header><span>Figure 8</span><h3 id="ps-h">One set of operand registers for two units</h3></header>
+      <div class="ft"><p class="idea">The FP32 units read the same three operands as the integer slices, on the same schedule. A copy of their own would take 3 × 32 bits in each of four lane pairs. The proof: at every 200 MHz edge, a unit on the shared registers gets what its own copy would give it — operands, valid bit, controls and rounding mode.</p>
+      <ul class="kp"><li><b>384</b><span>register bits gone from the source</span></li><li><b>3 assertions</b><span>clock phase, lane select, inputs</span></li><li><b>19,447 → 18,820</b><span>LUT at route 9, with three other changes</span></li></ul>
+      <p class="lim"><span>Limits</span> FP32 arithmetic is left out: both sides hold the same unit, so equal inputs are enough.</p>
+      <p class="where">In <a class="in" href="#fig-machine" data-show-proofs>figure 1</a>: the operand bus.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Operand registers"><button type="button" data-shared="own" aria-pressed="false">Own copy</button><button type="button" data-shared="shared" aria-pressed="true">Shared</button><button type="button" data-shared="swap" aria-pressed="false">Shared, two wires crossed</button></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Operand sharing figure"><svg id="f-shared" viewBox="0 0 780 360" role="img" aria-label="Vector registers feed the lane registers of the integer slices. The FP32 units read either their own copy or the same lane registers."></svg></div>
+      <p class="verdict" id="shared-verdict" aria-live="polite"></p></div>
+  </article>
+
+  <article class="fig" id="fig-clmul" aria-labelledby="pm-h">
+    <div class="fig-text"><header><span>Figure 9</span><h3 id="pm-h">A carry-less multiply that runs backwards</h3></header>
+      <div class="ft"><p class="idea">In step k the old circuit XORs in x shifted left by k: a 64-bit variable shifter and a 32-way bit select, for three scalar instructions. The new one reads y from the top and shifts the sum instead:</p>
+      <p class="eqs">acc′ = (acc &lt;&lt; 1) xor (y[31] ? x : 0)<br>y′ = y &lt;&lt; 1</p>
+      <p class="idea">After k steps the old sum is the xor of y[j]·(x &lt;&lt; j) for j &lt; k, the new one the xor of y[j]·(x &lt;&lt; (j − 32 + k)) for j ≥ 32 − k. At k = 32 both cover all 32 rows. Both partial sums were proved, and they carry the induction. The same run proved one right shifter equal to every shift and rotate, with sll(a, s) = rev(srl(rev(a), s)).</p>
+      <ul class="kp"><li><b>3,913 → 3,424</b><span>LUT, scalar core, routes 8 → 9</span></li><li><b>10 assertions</b><span>busy, done, product, partial sums, shifts</span></li><li><b>34 clocks</b><span>to a wrong product when y is read from the wrong end</span></li></ul>
+      <p class="lim"><span>Limits</span> Tool settings also changed between routes 8 and 9, so the LUT drop is not from this change alone. Still 32 steps per product.</p>
+      <p class="where">In <a class="in" href="#fig-machine" data-show-proofs>figure 1</a>: the execute stage.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="stepper grow"><button type="button" id="clmul-play">Play</button><label class="sr" for="clmul-k">Step</label><input type="range" id="clmul-k" min="0" max="32" value="0"><output id="clmul-now" for="clmul-k"></output></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Carry-less multiply figure"><svg id="f-clmul" viewBox="-8 0 916 362" role="img" aria-label="The 32 rows of a carry-less product in the old and the new order. The two partial sums hold different rows until step 32, where they are equal."></svg></div>
+      <p class="note">x = 9e37 79b9, y = b5c0 fbcf. The two accumulators are shown in hexadecimal. This is one example, computed in your browser. The proof covers every x and y.</p></div>
+  </article>
+
+  <article class="fig" id="fig-sum" aria-labelledby="pa-h">
+    <div class="fig-text"><header><span>Figure 10</span><h3 id="pa-h">A 52-bit sum in a 48-bit adder</h3></header>
+      <div class="ft"><p class="idea">The FP32 multiply-add needs a 52-bit sum or difference. A DSP48E1 adds 48 bits. So the sum is split:</p>
+      <p class="eqs">L = X[46:0] ± Y[46:0]<br>H = X[51:47] ± Y[51:47] ± L[47]<br>X, Y = P, A for a sum; the larger first for a difference</p>
+      <p class="idea">Three fast clocks later, magnitude, sign, zero and the legal flag equal those of the old adder, for all input bit patterns and both signs, illegal inputs included. The search reached a borrow across bit 47, so the hard case is not empty.</p>
+      <ul class="kp"><li><b>20,534 → 19,854</b><span>LUT at synthesis, for 4 DSPs</span></li><li><b>+1 clock</b><span>FP32 written at t + 12; SAXPY 591 → 607 cycles</span></li><li><b>300,000</b><span>random operand pairs on the DSP48E1 primitive</span></li></ul>
+      <p class="lim"><span>Limits</span> The proof reads the behavioural model of the DSP. The primitive itself was simulated.</p>
+      <p class="where">In <a class="in" href="#fig-machine" data-show-proofs>figure 1</a>: the third DSP of each FP32 unit.</p></div></div>
+    <div class="fig-art"><div class="fig-bar"><div class="pick" role="group" aria-label="Operation"><button type="button" data-sum="add" aria-pressed="false">Add</button><button type="button" data-sum="sub" aria-pressed="true">Subtract</button></div></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Split sum figure"><svg id="f-sum" viewBox="0 0 860 312" role="img" aria-label="The operands split at bit 47. The low 47 bits are added in a DSP, the upper five in LUTs. Bit 47 of the DSP result is the carry or borrow."></svg></div>
+      <p class="note">One example in hexadecimal. The design subtracts the smaller magnitude from the larger one, so the difference is never negative. When the addend is larger, the two change places.</p></div>
+  </article>
+
+  <h3 class="sub-h lesson-h">Two lessons from earlier designs <span class="grade g1">not in this board build</span></h3>
+  <div class="lessons">
+    <article id="fig-root" aria-labelledby="pr-h">
+      <header class="fh"><span>Figure 11</span><h4 id="pr-h">Two root bits per clock, without undoing</h4></header>
+      <p>A restoring square root puts the remainder back when it turns negative. The newer unit keeps the negative value and corrects it in the next step. It finds two bits per clock and is smaller: 686 → 569 LUT6, 23 → 19 logic levels, in a generic mapping before placement.</p>
+      <p class="eqs">s ≥ 0: s′ = 4s + g − (4q + 1)<br>s &lt; 0: s′ = 4s + g + (4q + 3)<br>root bit = 1 if s′ ≥ 0<br>r = s, or s + 2q + 1 if s &lt; 0</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Square root example"><table class="data root" id="root-table"><caption>⌊√3000⌋ = 54, remainder 84</caption></table></div>
+      <p>Two such steps equal two restoring steps for every valid root, remainder and next four bits. The clock schedule, with stalls, resets and tags, was proved by property-directed reachability; root, remainder and held result passed a three-frame base and two-frame induction. A reversed sign is caught.</p>
+      <div class="bars"><div class="bar"><span>Restoring<span class="sub">27 clocks per FP32 root</span></span><span class="track"><i style="--w:100%"></i></span><b>551,068</b></div><div class="bar us"><span>Two signed bits<span class="sub">12 clocks per FP32 root</span></span><span class="track"><i style="--w:87.36%"></i></span><b>481,423</b></div></div>
+      <p class="note">Clock cycles for one ray traced image, in simulation of the complete earlier core with the same program. 4,643 roots × 15 clocks = 69,645 clocks saved. All 8,128 checked words match, 3,840 of them colour values. This is not the film on this page, and not its core.</p>
+    </article>
+    <article id="fig-frame" aria-labelledby="pf-h">
+      <header class="fh"><span>Figure 12</span><h4 id="pf-h">A buffer that no state can reach</h4></header>
+      <p>An earlier core with 4,096-bit registers, a 256-bit datapath and eight lanes kept an old operand buffer, the frame, for four execution states. With the standard instructions and no custom ones, newer units do all their work.</p>
+      <p class="eqs">state ∉ {ALU, LOAD, STORE, CUSTOM}<br>no frame read or write starts<br>true after reset; if true now, true in the next clock (with the decode guards it implies)</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Dispatch states"><svg id="f-frame" viewBox="0 0 610 240" role="img" aria-label="Dispatch states. Idle leads to issue, then to stream and eleven other units. Four legacy states and the operand frame are never reached."></svg></div>
+      <p>So the frame can be replaced by its idle outputs. A second proof showed that, with no requests, its outputs equal the idle ones after reset.</p>
+      <div class="scroll"><table class="data frame"><thead><tr><th scope="col">Frame alone, before mapping</th><th scope="col">General</th><th scope="col">Idle</th></tr></thead><tbody><tr><th scope="row">Register bits in the model</th><td>43,886</td><td>0</td></tr><tr><th scope="row">Word-level cells</th><td>3,502</td><td>2</td></tr></tbody></table></div>
+      <p>STREAM was reached, so the rule is not true by accident. Three edits to the dispatcher and one wrong ready signal were all caught.</p>
+      <p class="note">These are counts in an isolated model of the earlier core. They are not flip-flops removed from an FPGA, and the core on this board has no such frame.</p>
+    </article>
+  </div>
+
+  <h3 class="sub-h">What is proved, and what is not</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Scope of the proofs"><table class="data ledger bounds"><thead><tr><th scope="col">Figure</th><th scope="col">Compared</th><th scope="col">Result</th><th scope="col">Left out</th><th scope="col">Tool</th><th scope="col">RTL since the proof</th></tr></thead><tbody>
+    <tr><th scope="row"><a class="in" href="#fig-contract">7</a></th><td>Folded lane pair with two separate lanes</td><td>6 assertions; 4 on the multiplier inputs, proved first with free products</td><td>multiplier arithmetic, DSP48E1 primitive</td><td>in-house formal tool</td><td>slice, fold and DSP modules unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-shared">8</a></th><td>Inputs of one FP32 pair, shared and own registers</td><td>3 assertions; crossed wires fail in 4 cycles</td><td>FP32 arithmetic</td><td>in-house formal tool</td><td>slice unchanged since S980; the FP32 wrapper gained the option of figure 10</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-clmul">9</a></th><td>Scalar shifter and carry-less multiply with the old ones</td><td>10 assertions, 6 for shifts; two planted errors fail</td><td>the scalar pipeline around them</td><td>in-house formal tool</td><td>both modules unchanged since S980</td></tr>
+    <tr><th scope="row"><a class="in" href="#fig-sum">10</a></th><td>Split sum with the old 52-bit sum</td><td>1 assertion, and a borrow reached</td><td>DSP48E1 primitive</td><td>in-house formal tool</td><td>file unchanged since S984</td></tr>
+    <tr><th scope="row">—</th><td>Five stages of the FP32 multiply-add with those of the earlier core</td><td>5 of 5 equal; 5 of 5 planted errors found</td><td>pipeline control between the stages</td><td>in-house formal tool</td><td>rounding and pipeline files changed after S979</td></tr>
+  </tbody></table></div>
+  <div class="split proof-end">
+    <div class="prose"><p><b>Not proved:</b> issue and forwarding rules, register file, data memory, microcode, the scalar pipeline, the whole processor and any program. Those were checked by simulation and on the board (<a class="in" href="#verification">Verification</a>). No proof was run again on the board build, S1019; the last column says what changed since.</p></div>
+    <div class="prose" id="pair-proof"><p><b>Row pair, reported only:</b> forwarding compares one row number, the even one. The S990 notes report a formal run on the issue logic: with the rule “a pair cannot forward”, no store reads an odd row too early; without it, the tool found such a store at tick 21. The record keeps the harness and notes but not the tool logs, so this page does not count it as proved.</p></div>
+  </div>
+</section>
+
+<section id="rates" class="part" aria-labelledby="rates-h">
+  <header class="part-head"><h2 id="rates-h">Kernel rates, and where the clocks go</h2><p>One row can be written per clock, or one pair. A kernel is fast when almost every clock writes a product. All rows below were measured on the board, with the data already in on-chip memory.</p></header>
+  <div class="legend" aria-hidden="true"><span><i class="k-a"></i>multiply or multiply-add rows</span><span><i class="k-l"></i>load rows</span><span><i class="k-n"></i>other clocks</span></div>
+  <div id="kernels" class="krows"></div>
+  <div class="trio">
+    <div><h3>Keep state in registers</h3><p>The wave equation fits in 24 registers. Without a reload every two steps it drops from 43,192 to 37,281 cycles, and a multiply-add row issues in 98.9% of all clocks.</p></div>
+    <div><h3>Filter 16 bands per load</h3><p>Each input window is loaded once and feeds 16 filters: 64 vector loads instead of 1,024. FP32 falls from 24,755 to 9,545 cycles, Q15 fixed point in 32-bit elements from 18,184 to 5,294.</p></div>
+    <div><h3>What stays slow</h3><p>SAXPY moves two loads and a store per multiply-add, so it reaches a quarter of the peak. Scalar FP32 runs in microcode at about 220 to 250 cycles per operation. Ratios against it are not used here.</p></div>
+  </div>
+</section>
+
+<section id="fpga" class="part" aria-labelledby="fpga-h">
+  <header class="part-head"><h2 id="fpga-h">What it costs in the FPGA</h2><p>Routed build S1019: 94.2% of the LUTs and 95% of the block RAM of an XC7A35T. Every constrained path meets 100 and 200 MHz.</p></header>
+  <div class="split wide-left">
+    <div id="area"></div>
+    <div class="prose">
+      <p><b>Two blocks lead.</b> The scalar core takes 25% of the LUT cells, the four FP32 units 21%. The added INT32 lanes are almost all DSP: 24 of them with 128 LUTs.</p>
+      <p><b>Block RAM limits the next step.</b> 2.5 of 50 are left. The register file takes 24 for bandwidth, not for capacity: each 18 Kb half holds 128 rows of a possible 512.</p>
+      <p class="dim">Shares are counted from the 21,760 LUT cells of the routed netlist, which occupy 19,587 LUTs: 18,861 as logic, 726 as memory. The flip-flops by block add up to 18,178: the 18,156 in slices and 22 in the DDR3 output pins. The DDR3, radio and bridge logic is present but was not used in any measurement on this page.</p>
+      <details open><summary>Cells per block</summary><div class="scroll" tabindex="0" role="region" aria-label="Cells per block"><table class="data" id="area-table"></table></div></details>
+    </div>
+  </div>
+  <h3 class="sub-h">Changes, before and after</h3>
+  <div class="scroll" tabindex="0" role="region" aria-label="Design changes"><table class="data ledger changes"><thead><tr><th scope="col">Change</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Paid with</th><th scope="col">Measured by</th><th scope="col">Same results shown by</th></tr></thead><tbody>
+    <tr><th scope="row">Fold the integer lanes at 200 MHz</th><td>36 DSP</td><td>20 DSP</td><td>second clock domain</td><td>two routes; serial engine also changed</td><td><a class="in" href="#fig-contract">proof, figure 7</a></td></tr>
+    <tr><th scope="row">Register in front of the folded DSPs</th><td>−0.076 ns</td><td>+0.104 ns</td><td>no extra cycles</td><td>two routes; one FP32 move also corrected</td><td><a class="in" href="#fig-contract">proof, figure 7</a></td></tr>
+    <tr><th scope="row">Shared operand registers, smaller shifter and carry-less multiply, one more FP32 stage</th><td>19,447 LUT</td><td>18,820 LUT</td><td>no extra cycles</td><td>two routes; tool settings also changed</td><td><a class="in" href="#fig-shared">proofs, figures 8 and 9</a>; FP32 stage by simulation</td></tr>
+    <tr><th scope="row">FP32 sum in a DSP</th><td>20,534 LUT</td><td>19,854 LUT</td><td>4 DSP; SAXPY 591 → 607 cycles</td><td>synthesis, simulation</td><td><a class="in" href="#fig-sum">proof, figure 10</a></td></tr>
+    <tr><th scope="row">Second issue slot and port 2 forwarding</th><td>607 cycles</td><td>463 cycles</td><td>800 LUT</td><td>simulation, synthesis</td><td>simulation</td></tr>
+    <tr><th scope="row">INT32 row pair</th><td>9,663 cycles</td><td>5,567 cycles</td><td>24 DSP</td><td>simulation</td><td>simulation</td></tr>
+    <tr><th scope="row">Pack the microcode ROM in three banks</th><td>16 RAMB36</td><td>11 RAMB36</td><td>no extra cycles</td><td>route</td><td>simulation</td></tr>
+    <tr><th scope="row">Read data memory from the decode stage</th><td>3,549,638 cycles</td><td>3,446,426 cycles</td><td>204 LUT, routed</td><td>simulation, CoreMark code, not a score</td><td>simulation</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="film" class="part" aria-labelledby="film-h">
+  <header class="part-head"><h2 id="film-h">Ray tracing on the board</h2><p>Four mirrored spheres, 128 × 112 pixels, four rays per pixel, up to five hits per ray. FP32 vector code in assembly, scene control in C. The pixels are those the board sent over USB in run S1021. The speeds are from run S1023, which sent the same pixels with a faster program.</p></header>
+  <div class="film">
+    <div class="screen">
+      <div class="glass"><img src="assets/card.png" alt="" width="128" height="112"><canvas id="view" width="128" height="112" tabindex="0" role="img" aria-label="Recorded frame. Select a pixel with the pointer or the arrow keys."></canvas><i id="mark" aria-hidden="true" hidden></i></div>
+      <div class="controls"><button type="button" id="prev" aria-label="Previous frame" disabled>◂</button><button type="button" id="play" class="primary" disabled>Play</button><button type="button" id="next" aria-label="Next frame" disabled>▸</button><label class="sr" for="scrub">Frame</label><input type="range" id="scrub" min="0" max="255" value="0" disabled><output id="frame" for="scrub">0 / 255</output></div>
+      <div class="controls two"><div class="pick" role="group" aria-label="Speed"><button type="button" data-speed="0.1" aria-pressed="false">1/10</button><button type="button" data-speed="0.25" aria-pressed="true">1/4</button><button type="button" data-speed="1" aria-pressed="false">As rendered</button></div><div class="pick" role="group" aria-label="View"><button type="button" data-layer="0" aria-pressed="true">Image</button><button type="button" data-layer="1" aria-pressed="false">Coatings</button></div></div>
+      <div class="probe"><i id="px-color" aria-hidden="true"></i><p id="px-at">Select a pixel in the image.</p><div id="coats"></div></div>
+    </div>
+    <div class="film-side">
+      <dl class="rates3">
+        <div><dt>Rendered by the core</dt><dd><b>141.58</b> frames/s</dd><dd class="dim">cycle counter, 1,024 frames, 7.063 ms mean</dd></div>
+        <div><dt>Received over USB</dt><dd><b>125.80</b> frames/s</dd><dd class="dim">host clock, 1,023 intervals, worst 23.3 ms</dd></div>
+        <div><dt>Drawn on this page</dt><dd><b id="here">—</b> frames/s</dd><dd class="dim" id="speed-note">replay</dd></div>
+      </dl>
+      <h3 class="sub-h">Render time of each pose, first orbit <span id="p-ms"></span></h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Render time by pose"><svg id="c-pose" viewBox="0 0 620 312" role="img" aria-label="Render time of each of 256 camera poses in milliseconds, runs S1021 and S1023"></svg></div>
+      <p class="note">Same 256 poses and the same pixels, two versions of the program. Drag to move through the film.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Film runs"><table class="data" id="film-table"></table></div>
+      <p class="note" id="hash"></p>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="part" aria-labelledby="evidence-h">
+  <header class="part-head"><h2 id="evidence-h">Evidence and limits</h2><p>Run numbers, such as S1021, name board runs and builds in the project’s records.</p></header>
+  <div class="split">
+    <div class="prose">
+      <h3 class="sub-h">Not shown by these results</h3>
+      <ul class="plain">
+        <li>The <a class="in" href="#proofs">formal proofs</a> cover single units. They are no proof of the complete processor, of the instruction set or of any program.</li>
+        <li>No measurement uses the DDR3 memory. Larger problems would have to go through it.</li>
+        <li>TinyRVV was routed at 45.45 MHz with 0.538 ns of slack. A faster build may exist.</li>
+        <li>For TinyRVV, 41 multiply instructions and 4 counter reads in the shared program were changed to forms it accepts.</li>
+        <li>Every constrained path inside the FPGA meets timing. 16 internal DDR3 endpoints, the DDR3 strobes and the external pins are not fully constrained.</li>
+        <li>Power was not measured.</li>
+        <li>Instructions outside the pipelined paths run in serial hardware or microcode. The kernel rates do not apply to them.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub-h">Where each result comes from</h3>
+      <div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table class="data src ev"><thead><tr><th scope="col">On this page</th><th scope="col">Evidence</th></tr></thead><tbody>
+        <tr><th scope="row">TinyRVV, 11 workloads</th><td>Both bitstreams on one Arty A7-35T, run S1001. 27 result frames from each core, all equal.</td></tr>
+        <tr><th scope="row">57-sphere scene</th><td>Runs S1009 to S1011, six poses on each core, with equal pixels in the saved records. The film is the Arty capture.</td></tr>
+        <tr><th scope="row">RVV-lite</th><td>Arty runs S998 and S1007, against RTL simulations of the peer.</td></tr>
+        <tr><th scope="row">Vicuna, X-Fusion</th><td>Arty runs S997 and S1006. Peer figures from the linked publications.</td></tr>
+        <tr><th scope="row">Kernel rates, busy lanes</th><td>Runs S997, S1000, S1005 and S1021, timed by the core’s cycle counter.</td></tr>
+        <tr><th scope="row">Scenes and film</th><td>Runs S1004 to S1023. The film’s pixels are checked against their SHA-256 as they load.</td></tr>
+        <tr><th scope="row">FPGA use</th><td>Routed build S1019; every constrained path meets 100 and 200 MHz.</td></tr>
+        <tr><th scope="row">Formal proofs</th><td>in-house formal tool. Four proof groups, and five FP32 stages proved equal to the earlier core. <a class="in" href="#verification">Verification</a>.</td></tr>
+        <tr><th scope="row">Instructions</th><td>1,440 random-program runs against Spike at route 11, smaller sets through S993, 48 test programs on each full regression, and board runs against exact oracles.</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap foot"><div><a href="../../">DemoHall</a><a href="#title">Top</a></div></footer>
+<noscript><p class="wrap">The charts and figures on this page need JavaScript. They load no external code.</p></noscript>
+</body>
+</html>

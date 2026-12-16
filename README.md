@@ -17,3 +17,11 @@ ATmega328P · Linux 6.12 · X11
 [![The X11 window drawn by the AVR on its virtual display](atmega328p/ignition/assets/card.png)](https://dh73.github.io/DemoHall/atmega328p/ignition/)
 
 [Open exhibit](https://dh73.github.io/DemoHall/atmega328p/ignition/) · [Exhibit files](atmega328p/ignition/)
+
+### Arty RVV
+
+RISC-V · Arty A7-35T · 2048-bit vectors · 100 MHz
+
+[![Four mirrored spheres in steel, gold, cyan and coral, recorded from the board](riscv/arty-rvv/assets/card.webp)](https://dh73.github.io/DemoHall/riscv/arty-rvv/)
+
+[Open exhibit](https://dh73.github.io/DemoHall/riscv/arty-rvv/) · [Exhibit files](riscv/arty-rvv/)
