@@ -66,6 +66,13 @@ main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end
 <div class="frame rvv"><a class="photo-link" href="riscv/arty-rvv/" aria-label="Open the Arty RVV exhibit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="riscv/arty-rvv/assets/card.png"><img class="rvv" id="orbit" src="riscv/arty-rvv/assets/card.webp" alt="Four mirrored spheres in steel, gold, cyan and coral, recorded from the board" width="128" height="112" loading="lazy"></picture></a><span class="rail" aria-hidden="true"><i></i></span></div>
 <figcaption class="caption">USB capture, from the board <button class="motion" id="orbit-motion" type="button" aria-label="Show still frame" hidden><span aria-hidden="true" id="orbit-icon" class="pause"></span></button></figcaption></figure>
 <dl class="metrics"><div><dt>Core clock</dt><dd>100 MHz</dd></div><div><dt>Vector code vs TinyRVV</dt><dd>12.6× as fast</dd></div><div><dt>Ray tracing</dt><dd>141.58 frames/s</dd></div></dl>
+</article>
+<article class="feature" aria-labelledby="arria10-platform" style="grid-template-rows:1fr auto">
+<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Arria 10 GX · SYCL</div><h2 id="arria10-platform">Arria 10</h2><p>SYCL on an early Arria 10 board</p><a class="open" href="arria10/platform/">Open exhibit <b aria-hidden="true">→</b></a></div>
+<figure class="gallery">
+<div class="frame"><a class="photo-link" href="arria10/platform/" aria-label="Open the Arria 10 exhibit"><img src="arria10/platform/media/card.jpg" alt="Two blended copies of a twisted leaf in coral, mint and cream, recorded from the board" width="672" height="378" style="aspect-ratio:16/9;image-rendering:auto" loading="lazy"></a><span class="rail" aria-hidden="true"><i></i></span></div>
+<figcaption class="caption">PCIe capture, from the board</figcaption></figure>
+<dl class="metrics"><div><dt>Toolchain</dt><dd>oneAPI 2025.0</dd></div><div><dt>Host to card</dt><dd>6.5 GB/s</dd></div><div><dt>1080p render</dt><dd>241 frames/s</dd></div></dl>
 </article></main>
 <script>
 const oldAnchor = { '#trace': '#instruments', '#architecture': '#architecture' }[location.hash];

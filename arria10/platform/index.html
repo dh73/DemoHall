@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SYCL programs on an early Arria 10 FPGA board: timeline, animated block diagram, SYCL and OpenCL build flow, benchmarks, formal verification and five renders recorded from the board.">
+<title>Arria 10 / DemoHall</title>
+<link rel="stylesheet" href="../../assets/cockpit.css">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="data.js"></script>
+<script defer src="exhibit.js"></script>
+<script defer src="diagram.js"></script>
+<script defer src="platform.js"></script>
+<script defer src="proofs.js"></script>
+<script defer src="defects.js"></script>
+<script defer src="renders.js"></script>
+<script defer src="record.js"></script>
+<script defer src="frame.js"></script>
+<script defer src="evidence.js"></script>
+<script defer src="view.js"></script>
+</head>
+<body>
+<a class="skip" href="#timeline">Skip to the timeline</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../../" aria-label="DemoHall home"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M1 20.5 11 3h6L7 20.5zm11 0L22 3h6L18 20.5zm11 0L33 3h3L26 20.5z"/></svg>DemoHall</a>
+  <nav aria-label="Exhibit"><a href="#support">Tools</a><a href="#platform">Platform</a><a href="#flow">Build flow</a><a href="#tests-part">Tests</a><a href="#proofs">Proofs</a><a href="#defects">Defects</a><a href="#renders">Renders</a><a href="#inside">Chip</a><a href="#evidence">Evidence</a><a href="#kernels">Kernels</a><a href="#view">Our view</a><a href="#method">Methods</a><a href="#open">Open items</a></nav>
+</div></header>
+<main class="wrap">
+
+<section class="lead" aria-labelledby="title">
+  <div>
+    <p class="eyebrow"><i aria-hidden="true"></i> FPGA CARD <span>/</span> PCIE GEN3 X8 <span>/</span> SYCL</p>
+    <h1 id="title">Arria 10<span>.</span></h1>
+    <p class="claim">SYCL programs running on an early Arria 10 board.</p>
+    <p class="sub">The board carries an engineering sample, a chip made before the production version. Altera’s board design covers the production chip, so three parts were written or adapted for this one: the shell, the driver and the board library.</p>
+    <dl class="facts">
+      <div><dt>From first commit to final demos</dt><dd>43 days</dd></div>
+      <div><dt>Recorded frames checked</dt><dd>5,880</dd><small>0 wrong pixels</small></div>
+      <div><dt>Proofs on record</dt><dd>139</dd><small>of 192 entries</small></div>
+    </dl>
+  </div>
+  <figure class="stack" id="stack">
+    <div class="pick" role="group" aria-label="State of the card"><button type="button" data-s="0" aria-pressed="false">November 3</button><button type="button" data-s="1" aria-pressed="true">December 16</button></div>
+    <ol></ol>
+  </figure>
+</section>
+
+<section class="part" id="support">
+  <div class="part-head"><h2>Tools over the years</h2><p>An FPGA is a chip whose logic can be rewired. Two languages, <b>OpenCL</b> and later <b>SYCL</b>, let software developers program it in C or C++. To run on a card in a PC, both need a board design, a driver and a library that fit the card.</p></div>
+  <ol class="vendor" aria-label="Tools over the years">
+    <li><b>2012</b><span>Altera announces its OpenCL SDK for FPGAs</span></li>
+    <li><b>2015</b><span>Board design for Arria 10. Intel buys Altera</span></li>
+    <li><b>2016</b><span>The board design keeps the production chip and leaves out the variants for early samples. This card has one, revision ES3</span></li>
+    <li><b>2022</b><span>Intel announces last orders for several accelerator cards, including Arria 10 models, and for OpenCL SDK products. It names oneAPI, which uses SYCL, as their replacement</span></li>
+    <li><b>2025</b><span>oneAPI 2025.0 is the last version with built-in FPGA support and stays available to existing customers. Altera continues with its own tools</span></li>
+    <li class="us"><b>Nov 2026</b><span>This project starts, on oneAPI 2025.0 and Quartus Pro 26.1, which supports Arria 10</span></li>
+  </ol>
+  <figure><h3>The project: 1,253 commits on 29 days</h3><div id="days" class="chart"></div><figcaption>Bars: commits per day, November 3 to December 16, 2026. Dots: events. The open dot is a setback.</figcaption></figure>
+  <p class="note src">Sources: Intel notices <a href="https://docs.altera.com/api/khub/documents/FrXpKuGUoARJEtnI9vxg5A/content">PDN2211</a> and <a href="https://docs.altera.com/api/khub/documents/nK4Fp4FTnpvTAwQKATIw5g/content">PDN2219</a>, the <a href="https://web.archive.org/web/20230324173831/https://www.intel.com/content/www/us/en/docs/programmable/683267/19-1/document-revision-history-for-the-intel.html">revision history of the Arria 10 board design</a> and the <a href="https://www.intel.com/content/www/us/en/developer/articles/system-requirements/oneapi-dpcpp/2025.html">oneAPI 2025 requirements</a>.</p>
+</section>
+
+<section class="part" id="platform">
+  <div class="part-head"><h2>Platform</h2><p>The FPGA holds two parts. The <b>shell</b> is fixed hardware that connects PCIe, memory and control. The <b>kernel</b> is the part of a program that was compiled to hardware. It sits in its own region, which can be replaced while the shell keeps running.</p></div>
+  <figure class="shellfig">
+    <div class="pick" id="modes" role="group" aria-label="What the platform is doing"></div>
+    <p id="modetext" class="modetext"></p>
+    <div id="origins" class="origins"></div>
+    <div id="diagram" class="sheet"></div>
+    <div id="blockinfo" class="blockinfo" aria-live="polite"></div>
+
+    <figcaption>The blocks and connections of the shell as built. Numbers are logic modules, the basic cells of the chip, from the build report. Small reset and monitoring blocks are left out.</figcaption>
+  </figure>
+  <div class="grid2 bars2"><figure><h3>Logic of the chip</h3><div id="chip"></div></figure><figure><h3>Logic of the shell, by source</h3><div id="origin"></div></figure></div>
+</section>
+
+<section class="part" id="flow">
+  <div class="part-head"><h2>Build flow</h2><p>From C++ or OpenCL C to a running kernel. Quartus places each kernel into the region of the finished shell. The shell stays in place, and the timing of the whole chip is checked again for every kernel.</p></div>
+  <div class="pick" id="lang" role="group" aria-label="Language"><button type="button" aria-pressed="true" data-l="sycl">SYCL</button><button type="button" aria-pressed="false" data-l="opencl">OpenCL</button></div>
+  <ol class="steps" id="steps"></ol>
+  <figure class="buildtime"><h3>Time to build the hardware of one kernel</h3><div id="buildtime"></div><figcaption>Order of the Ink. The five kernels on this page took 84 to 170 minutes each.</figcaption></figure>
+</section>
+
+<section class="part" id="tests-part">
+  <div class="part-head"><h2>Tests and results</h2><p>Five tests measure how fast the platform moves data and swaps kernels, and how much processor time it takes to wait for a kernel. They ran on the card on December 15 with the final shell. Separate tests in the same sessions compared copied data and kernel results with the expected values.</p></div>
+  <ol class="tests" id="tests"></ol>
+  <p class="note">PCIe limit: 8 lanes at 8 GT/s carry 7.88 GB/s. Packets of 256 bytes with their headers leave 7.2 GB/s to the host and 7.3 GB/s to the card. Memory limit: 2,133 million transfers per second of 8 bytes, 17.07 GB/s.</p>
+</section>
+
+<section class="part" id="proofs">
+  <div class="part-head"><h2>Proofs</h2><p>A <b>proof</b> shows that a rule holds in every state that the model of a block can reach, under stated assumptions. <b>Simulation</b> runs chosen cases. <b>Board tests</b> check the finished system.</p></div>
+  <ol class="layers">
+    <li><b>139</b><span>entries proven</span><small>formal, of 192 in the proof record</small></li>
+    <li><b>2,394</b><span>acceptance checks passed</span><small>simulation, 19 regression steps</small></li>
+    <li><b>21</b><span>checks passed</span><small>board, three sessions</small></li>
+    <li><b>13 ps</b><span>smallest timing margin</span><small>worst case over temperature and voltage</small></li>
+  </ol>
+
+  <div class="grid2 modelgrid">
+    <figure><h3>The model</h3><dl class="model">
+      <div><dt>S</dt><dd><b>States.</b> Every value that the registers, queues and counters of a block can hold.</dd></div>
+      <div><dt>S₀ ⊆ S</dt><dd><b>Start.</b> The states a proof begins from, usually after the power-up reset.</dd></div>
+      <div><dt>T ⊆ S × S</dt><dd><b>Steps.</b> One or more clocks tick. With several clocks, any order is allowed. Inputs take any value.</dd></div>
+      <div><dt>A</dt><dd><b>Assumptions.</b> Rules the surroundings keep. Each proof has its own set, with examples below.</dd></div>
+      <div class="goal"><dt>A ⊨ G p</dt><dd><b>Claim.</b> In every run that keeps A, property p holds in every reachable state.</dd></div>
+    </dl></figure>
+    <figure><h3>How a claim is proven</h3><div id="induct"></div><figcaption>An invariant I is a set of states that no step can leave. If it contains the start and lies inside p, then p holds forever. One that was checked here has 7,384 clauses.</figcaption></figure>
+  </div>
+
+  <figure class="shellfig"><h3>What the proofs cover</h3>
+    <div id="coverkey" class="origins"></div>
+    <div id="cover" class="sheet"></div>
+    <div id="coverinfo" class="blockinfo" aria-live="polite"></div>
+    <figcaption>G p: p holds always. X p: p holds in the next step. F<sub>≤n</sub> p: p holds within n steps. p W q: p holds until q happens, or forever if it never does. a ⊑ b: list a is the beginning of list b. sent(x, t): x is sent in step t.</figcaption>
+  </figure>
+
+  <figure class="shellfig"><h3>Main properties</h3><ul class="props" id="props"></ul></figure>
+
+  <div class="grid2 three">
+    <figure><h3>Examples of assumptions</h3><ul class="plain" id="assume"></ul></figure>
+    <figure><h3>Outside the proofs</h3><ul class="plain" id="outside"></ul></figure>
+    <figure><h3>The 192 entries of the proof record</h3><div id="claims"></div></figure>
+  </div>
+
+  <figure class="trace"><h3>A counterexample: the queue of finished reads</h3>
+    <div class="tracegrid"><div id="queue"></div>
+    <div><p class="eq" id="qprop"></p><p id="qtext" aria-live="polite"></p>
+    <div class="player"><button type="button" id="qplay" aria-pressed="false">Play</button><button type="button" id="qstep">Next step</button><div class="pick" id="qfix" role="group" aria-label="Design"><button type="button" data-f="0" aria-pressed="true">Before the fix</button><button type="button" data-f="1" aria-pressed="false">After</button></div></div>
+    <p class="note">The proof search found this run of 89 clock cycles by itself. It needs a memory that stalls at the wrong moments, for example under a busy kernel. After the fix, the property is proven.</p></div></div>
+  </figure>
+
+</section>
+
+<section class="part" id="defects">
+  <div class="part-head"><h2>Defects</h2><p>The project records list 92 defects in the shell, the driver, the library, the supplied blocks and our own changes. A defect is one entry in these records, found at any time from the first simulation to the last board run. Of these, 88 are fixed, 3 are avoided by a rule and one is open.</p></div>
+  <figure><h3>Seven kinds of fault</h3><ul class="kinds" id="kinds"></ul></figure>
+  <figure class="shellfig"><h3>92 defects, by origin and by what found them</h3>
+    <div id="threads"></div>
+    <div id="picked" class="picked" aria-live="polite"></div>
+    <ul id="buglist" tabindex="0" aria-label="Defects with explanation"></ul>
+    <figcaption>Origin and finder come from the project records. We assigned the kind of fault and the effect from the same records. DMA: the card copies data by itself. Descriptor: one copy command. Reconfiguration: loading another kernel.</figcaption>
+  </figure>
+  <div class="grid2 shellfig saysgrid">
+    <figure><h3>Effect and finder</h3><div id="matrix"></div><figcaption>Number of defects. One more, a program that stops, was found by a driver test.</figcaption></figure>
+    <figure><h3>What the record shows</h3><ul class="says" id="says"></ul><figcaption>Counts from one project, on an early chip. They describe this design and these tests. Supplied blocks run here with settings of our own, and some cases need a full queue or a memory error injected on purpose. The methods were used at different times and for different parts.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part" id="renders">
+  <div class="part-head"><h2>Renders</h2><p><b>Recorded from the actual board.</b> Five SYCL kernels draw animations in real time. The card computed every frame and the host read it back over PCIe. Every pixel of the recorded frames was compared with a reference computed on the host. Speed was measured in separate runs and is printed beside each video. The videos play at 60 frames per second.</p></div>
+  <div id="films"></div>
+</section>
+
+<section class="part" id="inside">
+  <div class="part-head"><h2>Inside the chip</h2><p>Quartus, Altera’s build tool, places every kernel into the same region. All 164,047 cells of the shell sit at exactly the same place in the five builds. Only the kernel region changes.</p></div>
+  <div class="pick" id="chippick" role="group" aria-label="Kernel"></div>
+  <figure class="qview"><h3>Screenshots of Quartus, opened on the finished build</h3>
+    <div class="pick" id="qpick" role="group" aria-label="Quartus window"></div>
+    <a id="q-shot" target="_blank" rel="noopener"><img alt="" loading="lazy" width="1460" height="1140"></a>
+    <figcaption id="qcap" aria-live="polite"></figcaption>
+  </figure>
+  <div class="chips3 shellfig">
+    <figure><h3>Placed cells, drawn from the build</h3><canvas id="chipmap" role="img" aria-label="Map of all placed cells"></canvas><div id="chipkey" class="chipkey"></div><figcaption id="chipcap"></figcaption></figure>
+    <figure><h3>The same place in Quartus</h3><a id="q-floor" target="_blank" rel="noopener"><img alt="" loading="lazy" width="775" height="1270"></a><figcaption>The floorplan from the screenshot above, enlarged.</figcaption></figure>
+    <figure><h3>Use of wires in Quartus</h3><a id="q-wires" target="_blank" rel="noopener"><img alt="" loading="lazy" width="775" height="1270"></a><figcaption>Blue is little, green is more, magenta marks places that use more than 46% of the wires.</figcaption></figure>
+  </div>
+  <figure class="shellfig"><h3>Timing margin of 82 builds</h3><div id="builds" class="chart"></div><figcaption>Each dot is one finished place and route run whose report was kept. Height: smallest setup margin, the time left before the next clock edge, on a square root scale. Below zero the design is too slow for its clock. Size: logic used. 33 of them missed the limit. All builds of the final shell on this page meet it.</figcaption></figure>
+</section>
+
+<section class="part" id="evidence">
+  <div class="part-head"><h2>Evidence from the board</h2><p>Records of the runs on December 15 and 16: frame times at 1080p, fingerprints of one recording and extracts from the session logs.</p></div>
+  <figure><h3>14,236 frames, one line each</h3><canvas id="frames" role="img" aria-label="Time of every frame in five real-time runs"></canvas><figcaption>Time from one finished frame to the next at 1080p, over the whole run. Dashed line: 16.7 ms, the limit for 60 frames per second. Time Reversal usually takes a little longer. The other four stay below the line.</figcaption></figure>
+  <figure class="shellfig check"><h3>Compute a frame of the card yourself</h3>
+    <div class="ckgrid"><canvas id="ckpic" role="img" aria-label="The frame, computed in your browser"></canvas>
+    <div><p>The kernel of Order of the Ink uses whole numbers only. Your browser repeats the same calculation for one of the 600 recorded frames. A hash is a short fingerprint of a file. A single changed pixel would almost certainly change it.</p>
+      <label for="ckframe">Frame <b id="ckn">300</b></label><input id="ckframe" type="range" min="0" max="599" value="300">
+      <button type="button" id="ckgo">Compute this frame</button>
+      <dl><div><dt>SHA-256 of the card’s frame</dt><dd id="ckcard"></dd></div><div><dt>SHA-256 from your browser</dt><dd id="ckyou"></dd></div></dl><p id="ckout" class="ckout" aria-live="polite"></p><p class="note">The first 16 digits are shown, all 64 are compared. The file holds 1920 × 1080 pixels of 3 bytes.</p></div></div>
+  </figure>
+  <figure class="shellfig"><h3>Session logs</h3><div class="pick" id="logpick" role="group" aria-label="Kernel"></div><pre id="log" tabindex="0"></pre><figcaption>Lines from the log of each run, as written on the host. “rt” is a real-time run, “capture” is the checked recording, “stream after” tests the memory after the render, and the last line counts error messages of PCIe and the driver.</figcaption></figure>
+</section>
+
+<section class="part" id="kernels">
+  <div class="part-head"><h2>Changes to compiled kernels</h2><p>The SYCL compiler writes the hardware of a kernel. Four changes fit the kernels to this shell and this chip: two in the generated hardware, one in a block in front of the kernel and one in our own C++ code.</p></div>
+  <ol class="fixes" id="fixes"></ol>
+</section>
+
+<section class="part" id="view">
+  <div class="part-head"><h2>Does SYCL on an FPGA make sense today?</h2><p>For some work. Start with a tuned CPU or GPU. Try an FPGA when answers must come at steady times, when energy or free CPU cores matter, and when somebody will maintain the card and its software.</p></div>
+  <figure><h3>What lies between a program and the chip</h3><div id="under" class="under"></div><figcaption>Between a program and the chip sit a library, a driver and the fixed hardware around the kernel. Under “This card”, the number and the height show the recorded defects. Small blocks have a minimum height. <b id="undersum"></b> were in this middle part. 1,132 of 1,197 commits, merges left out, touched it, its tests or its tools, and 46 touched the programs. Some touched both.</figcaption></figure>
+  <div class="grid2 viewgrid shellfig">
+    <figure><h3>The same animation on the card and on a CPU</h3><div id="same"></div><figcaption>Order of the Ink, 2,160 frames at 1080p. The card was timed from start to end, with the copy back to the PC. The CPU is an 8-core desktop model from 2023 that was also running other jobs. Its rates are estimates from <b>processor time</b>, the time a core spent on our program alone. “Tuned by hand” uses instructions that work on 16 pixels at once. <a href="#method">How this was measured</a></figcaption></figure>
+    <figure><h3>State in December 2026</h3><dl class="state">
+      <div><dt>Intel</dt><dd>oneAPI <a href="https://www.intel.com/content/www/us/en/developer/articles/system-requirements/oneapi-dpcpp/2025.html">2025.0</a> is its last SYCL compiler with built-in FPGA support. Existing customers can keep using it.</dd></div>
+      <div><dt>Altera</dt><dd>Develops the <a href="https://web.archive.org/web/20260817135558/https://docs.altera.com/v/u/XfXEdUiHz~V6kDn9jqrhPg">successor, HLS IP Gen</a>, now in beta. It turns SYCL code into blocks for hardware designs.</dd></div>
+      <div><dt>AMD</dt><dd><a href="https://docs.amd.com/r/2026.1-English/ug1700-vitis-accelerated-data-center/OpenCL-Host-Application">Documents</a> kernels in C++ for its accelerator cards. Programs start them through its own library or OpenCL.</dd></div></dl></figure>
+  </div>
+  <figure class="shellfig"><h3>Compiled FPGA programs against the alternative</h3><div id="scale"></div><figcaption>Right of the line the compiled FPGA program is ahead. Each step of the scale is a factor of four. Sources: vector search <a href="https://arxiv.org/pdf/2306.11182">SC 2023</a>, kernels in C++, eight cards on a network; on a single card the GPU also answered sooner. Image filter <a href="https://doi.org/10.1109/HPEC55821.2022.9926404">HPEC 2022</a>, on Arria 10; at 4K the factor is 0.65 and at 1280 × 720 it is 0.53. Time series <a href="https://doi.org/10.1002/cpe.70142">CCPE 2025</a>, Stratix 10 against an 8-core CPU; the FPGA used the least energy there.</figcaption></figure>
+  <figure class="shellfig"><h3>What we would choose</h3><div class="choose"><table><thead><tr><th>Situation</th><th>Choice</th><th>Why</th></tr></thead><tbody>
+    <tr><td>The result goes back into a PC, as in our renders</td><td>A tuned CPU or GPU first</td><td>Order of the Ink: about 320 frames per second on eight CPU cores (estimate), 241 on the card (measured)</td></tr>
+    <tr><td>A supported card is there, and the work runs as a fixed pipeline</td><td>OpenCL, SYCL or C++ kernels</td><td>The image filter took 50 hours of design in OpenCL and 305 in Verilog, for 83% of the speed at 8K</td></tr>
+    <tr><td>Many machines answer together, and the slowest one decides</td><td>An FPGA, tested next to a GPU</td><td>Vector search on eight devices: the time for 95% of answers was 7.6 times as long with GPUs as with FPGAs</td></tr>
+    <tr><td>You build hardware and need one block</td><td>A compiled block first, measured against your target</td><td>The same filter at 8K: 24.2 frames per second in OpenCL, 29.0 in Verilog</td></tr>
+    <tr><td>No ready board package fits your card</td><td>Plan the board support as a project of its own</td><td>Here: 43 days, 92 defects, 89 of them outside the compiled kernels</td></tr>
+  </tbody></table></div></figure>
+  <p class="conclude">The compiler turned five programs into circuits, and every recorded pixel matched its reference. Most commits of this project went into the parts around these circuits, their checks and their tools. A compiled FPGA program is worth it when a measured gain pays for fitting these parts together and keeping them working.</p>
+</section>
+
+<section class="part" id="method">
+  <div class="part-head"><h2>How the numbers were obtained</h2><p>What each number on this page includes, what it leaves out, and how sure it is.</p></div>
+  <div class="methods">
+    <details open><summary>The CPU comparison</summary><dl>
+      <dt>Processor time</dt><dd>The time a core spends on one program. Pauses in which the core serves other programs are not counted.</dd>
+      <dt>Busy machine</dt><dd>The computer ran other jobs. Just before the test it reported a load of 63 on 16 hardware threads. Load is the one-minute average of tasks that run, are ready to run, or wait for something like a disk and cannot be interrupted. Such tasks share caches, memory and parts of each core with our program and can slow it. How much is not known.</dd>
+      <dt>The estimate</dt><dd>Eight copies of the program ran at once, one per core, and shared the 2,160 frames. The rate is 2,160 divided by the processor time of the slowest copy: 6.6 seconds tuned, 25.3 seconds plain. It assumes cores that run without pauses at the same speed. A run on an idle machine, timed with the clock, is still to be done.</dd>
+      <dt>Plain and tuned</dt><dd>Both use the arithmetic of the kernel. Plain is a C++ loop that asks the compiler to work on several pixels at once. Tuned was written by hand with such instructions (AVX-512) and skips steps that would not change a pixel.</dd>
+      <dt>Same result</dt><dd>Eleven of the 2,160 frames were compared, four with the recording of the card and seven with the browser version on this page. The CPU stores 3 bytes per pixel, the card 4.</dd>
+      <dt>Not measured</dt><dd>Power on either side, and a GPU.</dd>
+    </dl></details>
+    <details><summary>Speed of the card</summary><dl>
+      <dt>Frames per second</dt><dd>Frames divided by the time on the clock of the PC, from the first frame after a warm-up to the last picture in the PC’s memory. Loading the kernel is left out. Up to two frames are in work at a time.</dd>
+      <dt>Frame times</dt><dd>The time between two finished frames, for all 14,236 frames of five runs, rounded to 0.02 ms. The first value of each run counts from the start of the timer.</dd>
+      <dt>Kernel and copy time</dt><dd>The middle value of each over a run. Both can overlap, so they do not add up to the frame time.</dd>
+      <dt>Operations per second</dt><dd>Calculated from the source code of the kernel and the measured frame rate.</dd>
+      <dt>Copy over PCIe</dt><dd>The ninth fastest of 16 copies of 64 MiB. Other sizes and other PCs give other values.</dd>
+      <dt>Copy and triad on the card</dt><dd>Bytes read plus bytes written, divided by the median time of five runs after a warm-up, with 512 MiB per array. The time runs from the request to the end of the kernel.</dd>
+      <dt>Load another kernel</dt><dd>Mean of three loads per route, with an image of 130 MB.</dd>
+      <dt>Wait for a kernel</dt><dd>Processor time charged to the test program, in its own code and in the operating system, added.</dd>
+      <dt>Limits</dt><dd>Calculated from the standards. PCIe: 8 lanes, 130 bits sent for every 128, and packets of 256 bytes with 24 more bytes towards the host or 20 towards the card. DDR4: 8 bytes per transfer. Real systems stay below.</dd>
+      <dt>Units</dt><dd>MB and GB count in powers of 1,000. MiB and GiB count in powers of 1,024.</dd>
+    </dl></details>
+    <details><summary>Checks and proofs</summary><dl>
+      <dt>0 wrong pixels</dt><dd>Covers the 5,880 recorded frames: 3,180 at 1920 × 1080 and 2,700 at 3840 × 2160. Each was compared with a reference computed on the host, before the video was compressed. Speed was measured in other runs.</dd>
+      <dt>Proven</dt><dd>Holds in every state that the model of a block can reach, under the assumptions of that proof.</dd>
+      <dt>Proof record</dt><dd>192 entries. One entry can group several properties. A counterexample can also come from a rule that was wrong on purpose, as a test of the method.</dd>
+      <dt>Conditions</dt><dd>Two entries on first memory access use a simplified model. For Order of the Ink it separates the request and stall signals of one arbiter. For Time Reversal it assumes that a queue reports empty after a clear.</dd>
+      <dt>Clause</dt><dd>One small condition on the registers. An invariant joins many of them.</dd>
+      <dt>Simulation</dt><dd>2,394 checks in 19 regression steps, all passed on the final design.</dd>
+      <dt>Board</dt><dd>21 checks in three completed sessions. Two earlier starts stopped early on faults in our software, which were corrected. Tests that inject memory errors that cannot be corrected were left out.</dd>
+      <dt>Timing margin</dt><dd>Calculated by Quartus for the slowest and fastest conditions of the chip, not measured on the card. Data must arrive before the clock edge (setup) and stay after it (hold). The 13 ps are the smallest of both over the five kernels. The chart of all builds shows setup only.</dd>
+    </dl></details>
+    <details><summary>Counts</summary><dl>
+      <dt>Defect</dt><dd>One entry in the project records. It is neither a failure rate nor a measure of quality. Parts were tested to different depths.</dd>
+      <dt>Found by</dt><dd>Taken from the records, or from the earliest dated evidence. For 20 of 92 it is not recorded.</dd>
+      <dt>Fixed</dt><dd>The fault can no longer occur in the final design, through a correction or through a guard around it. Avoided means that a rule for using the card prevents it.</dd>
+      <dt>Commit</dt><dd>One saved change. A commit can touch several parts and says nothing about hours. The total of 1,253 includes merges, which join two lines of work. 1,197 remain without them.</dd>
+      <dt>Source of the shell logic</dt><dd>Groups of the build report. Everything that could not be assigned to a supplied block counts as written for this project.</dd>
+      <dt>Build time</dt><dd>Time on the clock for all steps in Quartus, on a computer that ran other jobs.</dd>
+    </dl></details>
+    <details><summary>Tests by other teams</summary><dl>
+      <dt>One scale</dt><dd>Each row compares two systems within one study. Chips, years, tools and programs differ between rows, so rows should not be compared with each other.</dd>
+      <dt>Time for 95% of answers</dt><dd>95 of 100 answers arrive within this time. The study names it P95. Both sides were set to find 80% of the ten best matches.</dd>
+      <dt>Searches per second</dt><dd>Measured by the authors on one device of each kind, with 10,000 questions per data set.</dd>
+      <dt>Design hours</dt><dd>Reported by the authors for one image filter, with tests and tuning. Both versions could build on existing parts.</dd>
+    </dl></details>
+    <details><summary>Tools</summary><dl>
+      <dt>Versions</dt><dd>oneAPI 2025.0.4 with Quartus Prime Pro 26.1. Intel lists Quartus 22.3 to 24.2 for this compiler, so the combination is our own choice.</dd>
+      <dt>OpenCL</dt><dd>Test programs ran on the CPU, and one test image met its timing on an earlier version of the shell. No OpenCL program has run on the card yet.</dd>
+    </dl></details>
+  </div>
+</section>
+
+<section class="part" id="open">
+  <div class="part-head"><h2>Open items</h2></div>
+  <ul class="open" id="openlist"></ul>
+</section>
+
+<footer class="foot"><p>Arria 10 GX 10AX115, engineering sample 3, 2 GiB DDR4-2133. Quartus Prime Pro 26.1, oneAPI 2025.0.4. Results of December 15 and 16, 2026.</p><a href="../../">DemoHall</a></footer>
+</main>
+<dialog id="cinema" aria-label="Full screen render"><video playsinline loop controls></video><p></p><button type="button" aria-label="Close">Close</button></dialog>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>

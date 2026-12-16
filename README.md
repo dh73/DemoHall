@@ -35,3 +35,11 @@ RISC-V · Arty A7-35T · 2048-bit vectors · 100 MHz
 [![Four mirrored spheres in steel, gold, cyan and coral, recorded from the board](riscv/arty-rvv/assets/card.webp)](https://dh73.github.io/DemoHall/riscv/arty-rvv/)
 
 [Open exhibit](https://dh73.github.io/DemoHall/riscv/arty-rvv/) · [Exhibit files](riscv/arty-rvv/)
+
+### Arria 10
+
+Arria 10 GX · oneAPI 2025.0 · SYCL · Quartus Prime Pro 26.1
+
+[![Two blended copies of a twisted leaf in coral, mint and cream, recorded from the board](arria10/platform/media/card.jpg)](https://dh73.github.io/DemoHall/arria10/platform/)
+
+[Open exhibit](https://dh73.github.io/DemoHall/arria10/platform/) · [Exhibit files](arria10/platform/)
