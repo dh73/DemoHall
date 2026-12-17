@@ -6,7 +6,7 @@
 {
   const draw = () => {
     const dot = (x, y, c = 'st') => `<circle class="${c}" cx="${x}" cy="${y}" r="6"/>`;
-    $('#induct').innerHTML = svg(560, 300, `<defs><marker id="ia" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4 0 8z" fill="#fff"/></marker></defs>
+    $('#induct').innerHTML = svg(560, 300, `<defs><marker id="ia" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4 0 8z" fill="var(--paper)"/></marker></defs>
       <rect class="all" x="2" y="2" width="556" height="296" rx="18"/>${T(20, 28, 'all states S', 'lb')}
       <rect class="safe" x="66" y="40" width="430" height="244" rx="60"/>${T(112, 68, 'p holds', 'lb')}
       <ellipse class="inv" cx="282" cy="172" rx="180" ry="92"/>${T(282, 104, 'invariant I', 'lb w', 'middle')}
@@ -70,7 +70,7 @@ $('#props').innerHTML = [['Transfer lists', 'G (write(d) ⇒ count(d) = 0)', 'Th
     s += [0, 1, 2, 3].map(i => tag(p ? 224 - i * 74 : 468 - i * 74, 52 + qy, i < n ? 'full' : '', i < n ? 'tag' : '')).join('');
     const ex = p ? 302 : 560; s += `<rect class="gate${open ? '' : ' shut'}" x="${ex}" y="${(open ? 36 : 52) + qy}" width="18" height="${open ? 12 : 84}" rx="4"/>` + T(ex + 9, 156 + qy, open ? 'pop' : 'no pop', 's', 'middle');
     if (n > 4) s += p ? tag(0, 52, 'over', 'fifth') : tag(166, 52, 'over', 'fifth');
-    if (wait && n < 5) s += held ? (p ? '<rect class="gate shut" x="0" y="144" width="140" height="10" rx="4"/>' + T(150, 154, 'held back', 's') : '<rect class="gate shut" x="186" y="52" width="18" height="84" rx="4"/>' + T(195, 156, 'held back', 's', 'middle')) : (p ? '<path d="M33 143v18m-8-8l8 9 8-9" fill="none" stroke="#142323" stroke-width="2.4"/>' : '<path d="M160 94h66m-9-8l9 8-9 8" fill="none" stroke="#142323" stroke-width="2.4"/>');
+    if (wait && n < 5) s += held ? (p ? '<rect class="gate shut" x="0" y="144" width="140" height="10" rx="4"/>' + T(150, 154, 'held back', 's') : '<rect class="gate shut" x="186" y="52" width="18" height="84" rx="4"/>' + T(195, 156, 'held back', 's', 'middle')) : (p ? '<path d="M33 143v18m-8-8l8 9 8-9" fill="none" stroke="var(--ink)" stroke-width="2.4"/>' : '<path d="M160 94h66m-9-8l9 8-9 8" fill="none" stroke="var(--ink)" stroke-width="2.4"/>');
     $('#queue').innerHTML = p ? svg(345, 332, s, t) : svg(610, 166, s, t); $('#qtext').textContent = t;
   };
   const halt = () => { clearInterval(tm); tm = 0; $('#qplay').textContent = 'Play'; $('#qplay').setAttribute('aria-pressed', false); };

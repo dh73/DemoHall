@@ -92,7 +92,7 @@
 
   // ------------------------------------------------------------------ area
   (function area() {
-    const A = D.area, C = ['#142323', '#007768', '#00a58f', '#3f5f5a', '#7ccfc0', '#5d7c76', '#a9c9c2', '#00ba9c', '#c4d5d1', '#8aa39e', '#dbe6e3'];
+    const A = D.area, C = ['var(--ink)', 'var(--accent)', 'var(--accent-6)', 'var(--grey-14)', 'var(--accent-4)', 'var(--grey-12)', 'var(--grey-7)', 'var(--accent-3)', 'var(--grey-6)', 'var(--grey-8)', 'var(--line)'];
     const dark = [0, 1, 2, 3, 5], names = ['LUT', 'Flip-flop', 'Block RAM, 36 Kb', 'DSP48E1'];
     names.forEach((name, i) => {
       const used = A.total[i], cap = A.device[i];
@@ -104,7 +104,7 @@
       const t = node('div', 'track', box);
       A.blocks.map((b, j) => [b, j]).filter(([b]) => b[i + 1]).sort((p, q) => q[0][i + 1] - p[0][i + 1]).forEach(([b, j]) => {
         const w = 100 * own(b) / cells * used / cap, s = node('i', '', t, w / 100 * (t.clientWidth || 760) > b[0].length * 5.7 + 10 ? b[0] : '');
-        s.style.setProperty('--w', w + '%'); s.style.setProperty('--c', C[j]); s.style.setProperty('--f', dark.includes(j) ? '#fff' : '#142323');
+        s.style.setProperty('--w', w + '%'); s.style.setProperty('--c', C[j]); s.style.setProperty('--f', dark.includes(j) ? 'var(--paper)' : 'var(--ink)');
         s.title = `${b[0]}: ${num(b[i + 1] * 2) === num(Math.round(b[i + 1]) * 2) ? num(b[i + 1]) : b[i + 1]}` + (i ? '' : ' LUT cells');
       });
       node('div', 'peer', box).style.setProperty('--w', 100 * P.tiny[i] / cap + '%');

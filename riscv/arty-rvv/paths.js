@@ -27,7 +27,7 @@
     {f: 'fit', id: 'S987', d: '12-08', lut: 17373, s: -0.316, r: true}, {f: 'fit', id: 'S991', d: '12-08', lut: 19216, s: -0.307, r: true},
     {f: 'fit', id: 'S992', d: '12-08', lut: 19420, s: -0.111, r: true}, {f: 'fit', id: 'S993', d: '12-08', lut: 19727, s: -0.026, r: true},
     {f: 'fit', id: 'S1019', d: '12-14', lut: 19587, s: 0.019, r: true}];
-  const COL = {full: '#142323', worker: '#4d6763', bank: '#8aa39e', fit: '#007768'};
+  const COL = {full: 'var(--ink)', worker: 'var(--ink-2)', bank: 'var(--ink-3)', fit: 'var(--accent)'};
   const NAME = {full: 'Everything in hardware', worker: 'Fast workers, slow CPU', bank: 'Eight register banks', fit: 'Fit first'};
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const pct = l => { const v = 100 * l / CHIP; return (v < 200 ? v.toFixed(1) : num(Math.round(v))) + '%'; };
@@ -41,7 +41,7 @@
       : b.f === 'bank' ? el('path', {d: `M${px} ${py - 7 * k}L${px + 6.5 * k} ${py + 5 * k}H${px - 6.5 * k}Z`}, G)
       : b.f === 'full' ? el('path', {d: `M${px} ${py - 7 * k}L${px + 7 * k} ${py}L${px} ${py + 7 * k}L${px - 7 * k} ${py}Z`}, G)
       : el('circle', {cx: px, cy: py, r: 5.5 * k}, G);
-    m.setAttribute('fill', b.r ? c : '#fff'); m.setAttribute('stroke', c); m.setAttribute('stroke-width', 1.8);
+    m.setAttribute('fill', b.r ? c : 'var(--paper)'); m.setAttribute('stroke', c); m.setAttribute('stroke-width', 1.8);
     return m;
   };
 
@@ -50,9 +50,9 @@
   const g = s => Math.sign(s) * Math.sqrt(Math.abs(s)), YT = g(1), YB = g(-21);
   const x = l => L + (R - L) * (100 * l / CHIP - 65) / 80, y = s => T + (BOT - T) * (YT - g(s)) / (YT - YB);
   const mk = el('marker', {id: 'pa', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 8, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'}, el('defs', {}, svg));
-  el('path', {d: 'M0 .6 7.6 4 0 7.4z', fill: '#142323'}, mk);
-  el('rect', {x: L, y: T, width: x(CHIP) - L, height: y(0) - T, fill: '#dff3ee'}, svg);
-  el('text', {x: L + 10, y: T + 20, class: 't halo', style: 'fill:#007768;stroke:#dff3ee'}, svg, 'Within the LUTs, setup slack ≥ 0');
+  el('path', {d: 'M0 .6 7.6 4 0 7.4z', fill: 'var(--ink)'}, mk);
+  el('rect', {x: L, y: T, width: x(CHIP) - L, height: y(0) - T, fill: 'var(--wash-2)'}, svg);
+  el('text', {x: L + 10, y: T + 20, class: 't halo', style: 'fill:var(--accent);stroke:var(--wash-2)'}, svg, 'Within the LUTs, setup slack ≥ 0');
   [70, 80, 90, 100, 110, 120, 130, 140].forEach(p => {
     const px = L + (R - L) * (p - 65) / 80;
     el('path', {d: `M${px} ${T}V${BOT}`, class: 'grid'}, svg);
@@ -62,9 +62,9 @@
     el('path', {d: `M${L} ${y(s)}H${R}`, class: 'grid'}, svg);
     el('text', {x: L - 8, y: y(s) + 4, class: 's g end'}, svg, s > 0 ? '+' + s : String(s).replace('-', '−'));
   });
-  el('path', {d: `M${x(CHIP)} ${T}V${BOT}`, stroke: '#142323', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg);
+  el('path', {d: `M${x(CHIP)} ${T}V${BOT}`, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'}, svg);
   el('text', {x: x(CHIP) + 6, y: BOT - 8, class: 's'}, svg, '20,800 LUTs, the whole chip');
-  el('path', {d: `M${L} ${y(0)}H${R}`, stroke: '#142323', 'stroke-width': 1.5}, svg);
+  el('path', {d: `M${L} ${y(0)}H${R}`, stroke: 'var(--ink)', 'stroke-width': 1.5}, svg);
   el('text', {x: R - 4, y: y(0) - 7, class: 's end'}, svg, 'setup slack ≥ 0 above this line');
   el('text', {x: L, y: BOT + 40, class: 's g'}, svg, 'LUTs, share of the chip →');
   el('text', {x: 12, y: 14, class: 's g'}, svg, 'worst setup slack, ns');
@@ -111,22 +111,22 @@
   }
   Object.entries(C).forEach(([md, n]) => {
     const h = Math.max(2, BH * n / CMAX), w = (TR - TL) / DAYS - 3;
-    el('title', {}, el('rect', {x: dx(day(md)) - w / 2, y: BASE - h, width: w, height: h, rx: 1.5, fill: '#b9ccc8'}, tv), `${dstr(md)}: ${n} commits`);
+    el('title', {}, el('rect', {x: dx(day(md)) - w / 2, y: BASE - h, width: w, height: h, rx: 1.5, fill: 'var(--grey-7)'}, tv), `${dstr(md)}: ${n} commits`);
   });
-  el('path', {d: `M${TL} ${BASE}H${TR}`, stroke: '#142323', 'stroke-width': 1}, tv);
+  el('path', {d: `M${TL} ${BASE}H${TR}`, stroke: 'var(--ink)', 'stroke-width': 1}, tv);
   el('text', {x: TL - 12, y: BASE - 52, class: 's end'}, tv, 'Commits');
   el('text', {x: TL - 12, y: BASE - 36, class: 's g end'}, tv, 'per day');
   el('text', {x: dx(day('10-25')) + 10, y: BASE - BH + 10, class: 's'}, tv, '412 on 25 Oct');
   el('text', {x: (dx(day('11-20')) + dx(day('12-06'))) / 2, y: BASE - 8, class: 's g mid'}, tv, 'no commits, 20 Nov to 6 Dec');
-  el('path', {d: `M${dx(0)} ${BASE}V${BASE + 4}`, stroke: '#142323'}, tv); el('text', {x: dx(0) - 6, y: BASE + 17, class: 's g'}, tv, 'first RTL files, 8 Oct');
+  el('path', {d: `M${dx(0)} ${BASE}V${BASE + 4}`, stroke: 'var(--ink)'}, tv); el('text', {x: dx(0) - 6, y: BASE + 17, class: 's g'}, tv, 'first RTL files, 8 Oct');
   const today = dx(day('12-15'));
-  el('path', {d: `M${today} 22V${RY.fit + 18}`, stroke: '#142323', 'stroke-dasharray': '3 3'}, tv);
+  el('path', {d: `M${today} 22V${RY.fit + 18}`, stroke: 'var(--ink)', 'stroke-dasharray': '3 3'}, tv);
   el('text', {x: today - 4, y: 16, class: 's end'}, tv, '15 Dec 2026');
 
   const tgroups = {};
   ROWS.forEach(f => {
     const G = tgroups[f] = el('g', {'data-f': f, class: 'pf'}, tv), Y = RY[f], bs = B.filter(b => b.f === f);
-    el('path', {d: `M${TL} ${Y}H${TR}`, stroke: '#e3eceb'}, G);
+    el('path', {d: `M${TL} ${Y}H${TR}`, stroke: 'var(--grey-4)'}, G);
     el('text', {x: TL - 12, y: Y + 4, class: 't end', style: `fill:${COL[f]}`}, G, NAME[f]);
     const days = [...new Set(bs.map(b => b.d))];
     days.forEach(md => {
@@ -135,13 +135,13 @@
       if (on.length > 1) el('text', {x: dx(day(md)), y: Y - 11, class: 's mid'}, G, on.length);
     });
   });
-  const tl = (f, md, s, end) => el('text', {x: dx(day(md)) + (end ? -14 : 14), y: RY[f] + 4, class: 's' + (end ? ' end' : ''), style: 'fill:#4d5c59'}, tgroups[f], s);
+  const tl = (f, md, s, end) => el('text', {x: dx(day(md)) + (end ? -14 : 14), y: RY[f] + 4, class: 's' + (end ? ' end' : ''), style: 'fill:var(--grey-14)'}, tgroups[f], s);
   tl('full', '11-17', '51× the chip');
   tl('full', '12-06', '14× at VLEN 512', true);
   tl('worker', '10-25', '7 whole-chip builds in 18 hours; the routed one misses timing by 4.49 ns');
   tl('bank', '10-29', '5 tile builds in 2 days, all larger than the chip');
   tl('fit', '12-07', '7 Dec: 14 builds, met timing at route 4', true);
-  el('text', {x: dx(day('12-14')) + 8, y: RY.fit + 22, class: 's end', style: 'fill:#4d5c59'}, tgroups.fit, 'S1019, on the board');
+  el('text', {x: dx(day('12-14')) + 8, y: RY.fit + 22, class: 's end', style: 'fill:var(--grey-14)'}, tgroups.fit, 'S1019, on the board');
 
   /* ---- cards ---- */
   const CARD = {

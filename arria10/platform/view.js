@@ -20,11 +20,11 @@
     ['Matching of time series', 'against a CPU, both in SYCL', 1 / 2.5, 1 / 2.5, '0.4 × the speed', 'CCPE 2025'], ['Vector search, searches per second', 'against one GPU', 1 / 22, 1 / 5.3, '0.05 to 0.19 × the speed', 'SC 2023']];
   const draw = () => {
     const p = phone(), W = p ? 390 : 1200, x0 = p ? 12 : 420, x1 = p ? 378 : 960, rh = p ? 74 : 54, lo = Math.log2(1 / 32), hi = Math.log2(16), X = v => x0 + (Math.log2(v) - lo) / (hi - lo) * (x1 - x0), H = 44 + C.length * rh + 8;
-    let s = [1 / 16, 1 / 4, 1, 4, 16].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="34" y2="${H - 6}" stroke="${v === 1 ? '#142323' : '#d6e1df'}" stroke-width="${v === 1 ? 1.5 : 1}"/>` + T(X(v), 22, v === 1 ? 'equal' : v < 1 ? `1/${1 / v}` : v + ' ×', 'bs', v === 16 ? 'end' : 'middle')).join('');
+    let s = [1 / 16, 1 / 4, 1, 4, 16].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="34" y2="${H - 6}" stroke="${v === 1 ? 'var(--ink)' : 'var(--line)'}" stroke-width="${v === 1 ? 1.5 : 1}"/>` + T(X(v), 22, v === 1 ? 'equal' : v < 1 ? `1/${1 / v}` : v + ' ×', 'bs', v === 16 ? 'end' : 'middle')).join('');
     C.forEach(([n, m, a, b, t, src], i) => { const y = 44 + i * rh, g = b >= 1, by = p ? y + 38 : y + 13, from = g ? 1 : b, to = g ? b : 1;
       s += (p ? T(0, y + 14, n, 'bt') + T(0, y + 30, m + ', ' + src, 'bs') : T(0, y + 20, n, 'bt') + T(0, y + 37, m, 'bs') + T(W, y + 20, t, 'bt', 'end') + T(W, y + 37, src, 'bs', 'end')) +
-        `<rect x="${X(from)}" y="${by}" width="${X(to) - X(from)}" height="18" fill="${g ? '#007768' : '#c9602a'}" data-tip="${n}, ${m}: ${t}"/>` + (a !== b ? `<rect x="${X(a)}" y="${by}" width="${X(b) - X(a)}" height="18" fill="#c9602a" opacity=".38" data-tip="${n}, ${m}: ${t}"/>` : '') +
-        (p ? T(g ? X(1) - 8 : X(1) + 8, by + 14, t, 'bs', g ? 'end' : 'start') : '') + (p ? '' : `<line x1="0" x2="${W}" y1="${y - 3}" y2="${y - 3}" stroke="#e4ecea"/>`); });
+        `<rect x="${X(from)}" y="${by}" width="${X(to) - X(from)}" height="18" fill="${g ? 'var(--accent)' : 'var(--warm)'}" data-tip="${n}, ${m}: ${t}"/>` + (a !== b ? `<rect x="${X(a)}" y="${by}" width="${X(b) - X(a)}" height="18" fill="var(--warm)" opacity=".38" data-tip="${n}, ${m}: ${t}"/>` : '') +
+        (p ? T(g ? X(1) - 8 : X(1) + 8, by + 14, t, 'bs', g ? 'end' : 'start') : '') + (p ? '' : `<line x1="0" x2="${W}" y1="${y - 3}" y2="${y - 3}" stroke="var(--grey-4)"/>`); });
     $('#scale').innerHTML = svg(W, H, s, 'FPGA compared with the alternative in six measurements');
   };
   draw(); let was = phone(); addEventListener('resize', () => { if (phone() !== was) { was = phone(); draw(); } });

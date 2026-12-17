@@ -1,0 +1,111 @@
+/* DemoHall themes. Each colour has one name here and one value per theme.
+
+   A demo links this file and themes/theme.js, gives its DemoHall link the class "brand", and uses these names:
+     --paper --card --panel          page, raised card, quiet area
+     --ink --ink-2 --ink-3 --line    text, secondary text, faint text, rules
+     --accent --warm                 the theme's colour, and orange for contrast
+     --grey-1..19 --wash-1..5 --accent-1..10 --dim-1..3 --glow-1..5 --warm-1..6 --amber-1..4 --violet
+   In every family number 1 is closest to the page and higher numbers stand out more.
+   A panel that keeps its light or dark in every theme: color-scheme:var(--keep). Glow colours are made for dark panels. */
+
+:root{
+  color-scheme:light; --scheme:light; --keep:light;
+  --card:#fff;
+  --paper:#ffffff;
+  --grey-1:#f6fafd; --grey-2:#f2f7fa; --grey-3:#ebf3f7; --grey-4:#e2eaf0; --grey-5:#d9dfe4; --grey-6:#c6d4dd; --grey-7:#b6c8d4; --grey-8:#a5b7c3; --grey-9:#9eafb9; --grey-10:#8ea4b1; --grey-11:#7b94a3; --grey-12:#667985; --grey-13:#526470; --grey-14:#3d5665; --grey-15:#263e4b; --grey-16:#23323b; --grey-17:#1b2c35; --grey-18:#14222a; --grey-19:#0d181f;
+  --wash-1:#f2faff; --wash-2:#e8f0f7; --wash-3:#e0ebf7; --wash-4:#d8e4f0; --wash-5:#bee2f9;
+  --accent-1:#cee6fe; --accent-2:#aed8ff; --accent-3:#99ceff; --accent-4:#73bdff; --accent-5:#48a6f4; --accent-6:#3094e2; --accent-7:#3280c0; --accent-8:#216aa4; --accent-9:#1c4a70; --accent-10:#1c3e5b;
+  --dim-1:#95bde2; --dim-2:#5d7f9e; --dim-3:#345776;
+  --glow-1:#e0effe; --glow-2:#b5dbff; --glow-3:#9ccffe; --glow-4:#69b8ff; --glow-5:#35a6ff;
+  --warm-1:#fdf1ea; --warm-2:#f9e3d7; --warm-3:#f2c9ae; --warm-4:#e39a6c; --warm-5:#ffb066; --warm-6:#c9602a;
+  --amber-1:#f8efd3; --amber-2:#f2dfae; --amber-3:#ffce81; --amber-4:#c8a028;
+  --violet:#6d5bb0;
+  --shadow-1:#1132430b; --shadow-2:#1132431a; --shadow-3:#1132432b; --shadow-4:#1132434f; --shadow-5:#11324380; --shine:#fff;
+  --mark:var(--mark-water); --beam:transparent 7%,#9fd8f2 32%,#4fb0e6 54%,transparent 76%;
+  --stage:linear-gradient(165deg,#c9ecf8,#8fd2ee); --stage-ink:#0b3a56; --stage-shadow:#0b4a7a52;
+  --frame:linear-gradient(140deg,#fff 22%,#f6fbfe 74%,#e6f1f8); --frame-edge:#fff;
+  --frame-shadow:inset 0 -2px 3px #7fb0cc3d,0 2px 1px #5f9fc07a,0 18px 26px -10px #0b4a7a59,0 34px 48px -26px #0b4a7a80;
+  --rail:linear-gradient(90deg,#a9d3e8,#5fb1dc 22%,#c8f1ff 48%,#4ea6d4 78%,#93bfd6);
+  --light:.62; --hue:"blue";
+}
+:root[data-theme=pearl]{
+  --paper:#ffffff;
+  --grey-1:#faf9fb; --grey-2:#f7f5f8; --grey-3:#f2f1f4; --grey-4:#eae8ec; --grey-5:#e3dcdf; --grey-6:#d3d0d6; --grey-7:#c7c3cb; --grey-8:#b6b2ba; --grey-9:#aeaab1; --grey-10:#a39ea7; --grey-11:#938d97; --grey-12:#78747c; --grey-13:#646067; --grey-14:#56505a; --grey-15:#3d3841; --grey-16:#312e34; --grey-17:#2b272e; --grey-18:#211e24; --grey-19:#18151a;
+  --wash-1:#faf7fc; --wash-2:#f6ecf0; --wash-3:#f4e5ec; --wash-4:#eddde5; --wash-5:#e1d8e8;
+  --accent-1:#fed6e9; --accent-2:#f7c1db; --accent-3:#f6b0d3; --accent-4:#f392c5; --accent-5:#de79af; --accent-6:#cb669d; --accent-7:#ae5b88; --accent-8:#934971; --accent-9:#65344e; --accent-10:#532d41;
+  --dim-1:#d9a8bf; --dim-2:#966d81; --dim-3:#6d455a;
+  --glow-1:#fee5f1; --glow-2:#ffc2e0; --glow-3:#feabd5; --glow-4:#ff7fc5; --glow-5:#e572b1;
+  --warm-1:#fdf1ea; --warm-2:#f9e3d7; --warm-3:#f2c9ae; --warm-4:#e39a6c; --warm-5:#ffb066; --warm-6:#c9602a;
+  --amber-1:#f8efd3; --amber-2:#f2dfae; --amber-3:#ffce81; --amber-4:#c8a028;
+  --violet:#6d5bb0;
+  --shadow-1:#312b370b; --shadow-2:#312b371a; --shadow-3:#312b372b; --shadow-4:#312b374f; --shadow-5:#312b3780;
+  --mark:var(--mark-pearl); --beam:transparent 4%,#bfe6f7 22%,#f3bfe8 42%,#f7dd8c 60%,#bfeadb 76%,transparent 94%;
+  --stage:linear-gradient(150deg,#e8f1f8,#f6eef6 45%,#f8f4e6); --stage-ink:#4f4556; --stage-shadow:#4a3a5240;
+  --frame:linear-gradient(140deg,#fff 25%,#fbfafc 70%,#efecf2);
+  --frame-shadow:inset 0 -2px 3px #a99bb03d,0 1px 1px #a99bb070,0 18px 28px -12px #4a3a5247,0 34px 50px -26px #4a3a5266;
+  --rail:linear-gradient(90deg,#bfe6f7,#f5c8ec 34%,#fbe9a8 66%,#bfe6f7);
+  --light:.85; --hue:"plum";
+}
+/* Silk is dark. The first colour of each pair is for panels that stay dark, the second for the rest of the page. */
+:root[data-theme=silk]{
+  color-scheme:dark; --scheme:dark;
+  --card:light-dark(#fff,#13151a);
+  --paper:light-dark(#ffffff,#0b0c10);
+  --grey-1:light-dark(#f8f9fc,#1c1d21); --grey-2:light-dark(#f5f6fa,#202125); --grey-3:light-dark(#f0f1f6,#24262a); --grey-4:light-dark(#e7e9ef,#2d2f34); --grey-5:light-dark(#dbdee5,#393b41); --grey-6:light-dark(#ced1db,#484a53); --grey-7:light-dark(#c1c5d2,#565965); --grey-8:light-dark(#b0b4c1,#6e727d); --grey-9:light-dark(#a8abb7,#7c808b); --grey-10:light-dark(#9ba0af,#8a8e9d); --grey-11:light-dark(#8a8fa0,#9398a9); --grey-12:light-dark(#717683,#a3a8b6); --grey-13:light-dark(#5d616e,#b1b4bc); --grey-14:light-dark(#4d5263,#bbbdc6); --grey-15:light-dark(#353a49,#c4c7cf); --grey-16:light-dark(#2c2f39,#cccfd7); --grey-17:light-dark(#252934,#d6d9e1); --grey-18:light-dark(#1d1f29,#e0e3eb); --grey-19:light-dark(#14161e,#e8ebf3);
+  --wash-1:light-dark(#f6f8fe,#1d1e24); --wash-2:light-dark(#ebeff8,#25282f); --wash-3:light-dark(#e4eaf7,#292e38); --wash-4:light-dark(#dce3f0,#323741); --wash-5:light-dark(#d3dbf5,#333c5c);
+  --accent-1:light-dark(#d7e3fe,#1e3364); --accent-2:light-dark(#bed3fe,#2b4586); --accent-3:light-dark(#aec8ff,#2d4fa7); --accent-4:light-dark(#93b5ff,#496bbb); --accent-5:light-dark(#759cf6,#658be4); --accent-6:light-dark(#638ae4,#6e96f1); --accent-7:light-dark(#5878c2,#80a3f0); --accent-8:light-dark(#4663a6,#90b1fa); --accent-9:light-dark(#324571,#abc3f8); --accent-10:light-dark(#2b3a5c,#b7caf3);
+  --dim-1:light-dark(#a4b8e3,#5a6c92); --dim-2:light-dark(#6a7b9f,#93a5cb); --dim-3:light-dark(#425376,#a9bde6);
+  --glow-1:light-dark(#e4edff,#051b75); --glow-2:light-dark(#c4d7fe,#9fbdfe); --glow-3:light-dark(#b0c9fe,#9ebdff); --glow-4:light-dark(#8cb0fe,#78a1fe); --glow-5:light-dark(#719cfe,#78a1ff);
+  --warm-1:light-dark(#fdf1ea,#2a221d); --warm-2:light-dark(#f9e3d7,#3c2c23); --warm-3:light-dark(#f2c9ae,#ac7046); --warm-4:light-dark(#e39a6c,#af6a3c); --warm-5:light-dark(#ffb066,#b86a02); --warm-6:light-dark(#c9602a,#eb7f4b);
+  --amber-1:light-dark(#f8efd3,#332700); --amber-2:light-dark(#f2dfae,#9a7c27); --amber-3:light-dark(#ffce81,#a87505); --amber-4:light-dark(#c8a028,#aa8506);
+  --violet:light-dark(#6d5bb0,#b0a0fb);
+  --shadow-1:#00000026; --shadow-2:#00000052; --shadow-3:#0000008a; --shadow-4:#000000d9; --shadow-5:#000000ff; --shine:#ffffff12;
+  --mark:var(--mark-silk); --beam:transparent 7%,#33415f 30%,#8fb1fd 48%,#e39a80 66%,transparent 90%;
+  --stage:linear-gradient(170deg,#12141a,#0c0d12); --stage-ink:#a9afbe; --stage-shadow:#000000b0;
+  --frame:linear-gradient(140deg,#2b2e38 10%,#1b1d24 55%,#14161c); --frame-edge:#3a3e4a;
+  --frame-shadow:inset 0 1px 0 #ffffff14,0 22px 40px -14px #000,0 0 0 1px #000;
+  --rail:linear-gradient(90deg,#33415f,#8fb1fd 45%,#f0a78c 80%,#5b4038);
+  --light:1;
+}
+:root{
+  --ink:var(--grey-18); --ink-2:var(--grey-13); --ink-3:var(--grey-10); --line:var(--grey-5); --panel:var(--grey-2); --accent:var(--accent-8); --warm:var(--warm-6);
+  --mark-water:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10.6' stroke='%23000' stroke-width='1.7'/%3E%3Cpath fill='%23000' d='M12 1.4L12.83 1.44L13.65 1.57L14.45 1.79L15.21 2.08L15.93 2.45L16.6 2.88L17.21 3.37L17.75 3.92L18.23 4.5L18.62 5.12L18.95 5.75L19.19 6.39L19.36 7.02L19.46 7.65L19.5 8.25L19.47 8.82L19.38 9.36L19.25 9.85L19.08 10.29L18.88 10.68L18.67 11.01L18.44 11.29L18.22 11.51L18 11.69L17.81 11.82L17.63 11.9L17.49 11.96L17.39 11.99L17.32 12L17.3 12L17.32 12L17.39 12.01L17.49 12.04L17.63 12.1L17.81 12.18L18 12.31L18.22 12.49L18.44 12.71L18.67 12.99L18.88 13.32L19.08 13.71L19.25 14.15L19.38 14.64L19.47 15.18L19.5 15.75L19.46 16.35L19.36 16.98L19.19 17.61L18.95 18.25L18.62 18.88L18.23 19.5L17.75 20.08L17.21 20.63L16.6 21.12L15.93 21.55L15.21 21.92L14.45 22.21L13.65 22.43L12.83 22.56L12 22.6A10.6 10.6 0 0 0 12 1.4Z'/%3E%3C/svg%3E");
+  --mark-pearl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Cpath stroke='%23000' stroke-width='1.7' stroke-linejoin='round' d='M16.13 6.53A8.42 8.42 0 1 0 16.13 17.47A5.56 5.56 0 1 0 16.13 6.53A16.35 16.35 0 0 0 16.13 17.47'/%3E%3C/svg%3E");
+  --mark-silk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none'%3E%3Cpath stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M18.67 11.72L19.15 11.33L19.59 10.92L19.99 10.49L20.34 10.04L20.64 9.58L20.9 9.11L21.1 8.64L21.25 8.16L21.34 7.69L21.39 7.22L21.38 6.76L21.32 6.32L21.21 5.9L21.05 5.5L20.85 5.12L20.59 4.77L20.29 4.45L19.95 4.17L19.57 3.92L19.16 3.71L18.71 3.54L18.23 3.42L17.73 3.34L17.2 3.31L16.66 3.33L16.1 3.39L15.53 3.5L14.95 3.66L14.37 3.87L13.79 4.12L13.22 4.42L12.66 4.77L12.11 5.16L11.57 5.59L11.06 6.06L10.57 6.56L10.11 7.1L9.67 7.67L9.27 8.26L8.91 8.88L8.58 9.52L8.29 10.18M7.51 15.5L7.61 16.11L7.74 16.7L7.92 17.26L8.13 17.79L8.38 18.28L8.66 18.74L8.97 19.15L9.31 19.51L9.67 19.84L10.05 20.11L10.45 20.33L10.86 20.5L11.28 20.62L11.71 20.68L12.14 20.69L12.57 20.64L13 20.54L13.41 20.39L13.82 20.19L14.21 19.93L14.57 19.63L14.92 19.27L15.24 18.88L15.53 18.44L15.79 17.96L16.01 17.44L16.2 16.89L16.35 16.31L16.46 15.71L16.53 15.08L16.56 14.43L16.54 13.77L16.48 13.1L16.37 12.42L16.22 11.74L16.03 11.07L15.8 10.4L15.52 9.74L15.2 9.09L14.85 8.47L14.46 7.86L14.04 7.29M9.82 3.95L9.24 3.72L8.66 3.55L8.09 3.42L7.53 3.34L6.98 3.31L6.44 3.33L5.93 3.39L5.44 3.5L4.99 3.65L4.56 3.84L4.17 4.08L3.82 4.35L3.5 4.66L3.23 5L3.01 5.37L2.83 5.76L2.71 6.18L2.63 6.62L2.61 7.07L2.63 7.53L2.71 8L2.85 8.48L3.03 8.95L3.27 9.42L3.55 9.89L3.89 10.34L4.27 10.78L4.7 11.2L5.17 11.6L5.67 11.97L6.22 12.32L6.8 12.63L7.41 12.91L8.05 13.16L8.72 13.37L9.4 13.54L10.1 13.67L10.8 13.77L11.52 13.81L12.24 13.82L12.96 13.79L13.67 13.71'/%3E%3C/svg%3E");
+}
+
+/* the name of the accent colour inside a sentence: <span class="hue"></span> */
+.hue::before{content:var(--hue)}
+
+/* the mark beside "DemoHall" */
+:where(.brand){display:inline-flex;align-items:center;gap:8px}
+.brand::before{content:"";flex:none;width:26px;height:26px;background:var(--mark-ink,currentColor);-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat}
+
+/* the theme button, added to the page header by theme.js */
+.dh-head{position:relative}.dh-head>nav{margin-left:auto}
+.dh-theme{position:relative;flex:none;margin:0 -9px 0 10px;font:600 14px/1 "DM Sans",Arial,sans-serif;letter-spacing:-.01em}.dh-theme.alone{position:fixed;z-index:30;right:20px;top:10px}.dh-theme.corner{position:absolute;right:0;top:0}
+.dh-theme button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+.dh-theme button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:12px}.dh-theme .dh-open:focus-visible{border-radius:50%}
+.dh-theme .dh-open{width:44px;height:44px;justify-content:center}
+.dh-open i,.dh-menu i{display:block;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--grey-7);transition:box-shadow .2s,transform .2s}
+.dh-open:hover i,.dh-open[aria-expanded=true] i{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--accent)}
+.dh-theme i[data-of=water]{background:radial-gradient(circle at 32% 26%,#fff,#d5f1fb 22%,#7cc8ea 62%,#2f8fc4)}
+.dh-theme i[data-of=pearl]{background:radial-gradient(circle at 32% 26%,#fff,#fdf3d6 22%,#f3c6e6 50%,#b9d8f3 78%,#a99ccf)}
+.dh-theme i[data-of=silk]{background:radial-gradient(circle at 70% 76%,#f0a78c,#8f6a78 24%,#3f5796 46%,#15171d 78%)}
+.dh-menu{position:absolute;z-index:40;right:4px;top:46px;min-width:164px;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 44px -18px var(--shadow-5);transform-origin:calc(100% - 18px) 0;animation:dh-in .16s ease-out}
+.dh-menu[hidden]{display:none}@keyframes dh-in{from{opacity:0;transform:scale(.96) translateY(-4px)}}
+.dh-theme .dh-menu button{width:100%;min-height:44px;gap:12px;padding:0 12px 0 10px;border-radius:11px}.dh-theme .dh-menu button:hover{background:var(--panel)}
+.dh-menu span{flex:1}.dh-menu b{width:20px;height:20px;background:currentColor;opacity:.42;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.dh-menu [aria-pressed=true] b{opacity:1;background:var(--accent)}.dh-menu [aria-pressed=true] i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--accent)}
+
+/* a new theme opens as a circle from the button */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* the moving light of light.js: behind elements with data-light, or behind the top of the page */
+html{background:none}body{background:var(--paper)}
+.dh-light{position:absolute;pointer-events:none;opacity:0;transition:opacity .7s}
+.dh-panel{inset:0;width:100%;height:100%;z-index:-2}.dh-panel.on{opacity:1}
+.dh-top{left:0;top:0;width:100%;height:min(760px,100vw);z-index:-1;-webkit-mask-image:linear-gradient(#0000,#000 90px,#000 22%,#0000 96%);mask-image:linear-gradient(#0000,#000 90px,#000 22%,#0000 96%)}.dh-top.on{opacity:var(--light)}
+@media(max-width:760px){:root[data-theme=silk] .dh-top.on{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.dh-light,.dh-theme *{transition:none;animation:none}}
+@media print{.dh-light,.dh-theme{display:none}}

@@ -43,3 +43,35 @@ Arria 10 GX · oneAPI 2025.0 · SYCL · Quartus Prime Pro 26.1
 [![Two blended copies of a twisted leaf in coral, mint and cream, recorded from the board](arria10/platform/media/card.jpg)](https://dh73.github.io/DemoHall/arria10/platform/)
 
 [Open exhibit](https://dh73.github.io/DemoHall/arria10/platform/) · [Exhibit files](arria10/platform/)
+
+## Themes
+
+Visitors choose Water, Pearl or Silk with the round button in the header. The site remembers the choice; on a first visit it opens in Water, or in Silk if the system is set to dark.
+
+### Add a demo
+
+1. Link the themes in the page's `<head>`, before its own stylesheet:
+
+   ```html
+   <link rel="stylesheet" href="../../themes/theme.css">
+   <script src="../../themes/theme.js"></script>
+   ```
+
+2. Use the class `brand` for the link back to DemoHall. Its logo and the theme button appear by themselves:
+
+   ```html
+   <header><a class="brand" href="../../">DemoHall</a><nav>…</nav></header>
+   ```
+
+3. Write colours by name, for example `color: var(--ink)` or `fill: var(--accent)`. The list is at the top of [theme.css](themes/theme.css).
+
+For a page that already has fixed colours, this command replaces them with the names:
+
+```sh
+python3 themes/adopt.py riscv/new-demo
+```
+
+Two special cases:
+
+- A canvas asks for a colour with `DemoHall.color('--accent')` and redraws on the window event `themechange`.
+- A panel that must stay dark, such as a terminal, gets `color-scheme: var(--keep)`.

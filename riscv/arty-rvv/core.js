@@ -89,7 +89,7 @@
     if (!svg) return;
     const defs = el('defs', {}, svg);
     const mk = el('marker', {id: 'mp', viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 8, markerHeight: 8, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse'}, defs);
-    el('path', {d: 'M0 .6 7.6 4 0 7.4z', fill: '#8fa6a1'}, mk);
+    el('path', {d: 'M0 .6 7.6 4 0 7.4z', fill: 'var(--ink-3)'}, mk);
     const G = {};
     const txt = (g, x, y, s, cls) => el('text', {x, y, class: cls}, g, s);
     const wire = (d, two, cls) => el('path', {d, class: 'wire' + (cls ? ' ' + cls : ''), 'marker-end': 'url(#mp)', 'marker-start': two ? 'url(#mp)' : undefined}, svg);

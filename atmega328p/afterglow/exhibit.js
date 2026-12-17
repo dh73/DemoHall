@@ -141,8 +141,8 @@
     const pts = xs.map((x, i) => X(x).toFixed(1) + ',' + Y(Math.min(ymax, ys[i])).toFixed(1));
     if (!line) el('path', {d: 'M' + X(xs[0]) + ',' + Y(0) + 'L' + pts.join('L') + 'L' + X(xs[xs.length - 1]) + ',' + Y(0) + 'Z', fill: 'url(#g-' + id + ')'}, svg);
     const g = el('linearGradient', {id: 'g-' + id, x1: 0, x2: 0, y1: 0, y2: 1}, el('defs', {}, svg));
-    el('stop', {offset: 0, 'stop-color': '#04beaa', 'stop-opacity': .28}, g);
-    el('stop', {offset: 1, 'stop-color': '#04beaa', 'stop-opacity': .02}, g);
+    el('stop', {offset: 0, 'stop-color': 'var(--glow-5)', 'stop-opacity': .28}, g);
+    el('stop', {offset: 1, 'stop-color': 'var(--glow-5)', 'stop-opacity': .02}, g);
     el('path', {d: 'M' + pts.join('L'), class: 'line'}, svg);
   }
   function charts(run) {
@@ -286,7 +286,7 @@
       d.append(s, b, m, i);
       $('fpga-meters').appendChild(d);
     }
-    const colors = ['#0f6f60', '#04beaa', '#5fd6c3', '#9fe6da', '#2f8f83', '#7cc9be', '#b9ece3', '#3fa597', '#d4f3ee', '#cfdad8'];
+    const colors = ['var(--accent)', 'var(--glow-5)', 'var(--accent-4)', 'var(--accent-2)', 'var(--accent-7)', 'var(--dim-1)', 'var(--accent-1)', 'var(--accent-6)', 'var(--wash-3)', 'var(--grey-6)'];
     const groups = F.groups.filter(g => g.alms > 0.5 || g.bits > 0);
     groups.forEach((g, i) => {
       const seg = document.createElement('div');

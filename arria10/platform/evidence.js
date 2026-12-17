@@ -7,12 +7,12 @@
   /* ---------- chip: placed cells, one mark per location ---------- */
   {
     const C = E.chip, cv = $('#chipmap'), g = cv.getContext('2d'), cw = 4, ch = 7, B = 'BCDFGHJKLMNPQRSTVWXYZbcdfghjklmnpqrstvwxyz0123456789-_.:';
-    const col = [null, '#5b93d6', '#a48ee6', '#7fa3aa', '#3fd0b4', '#ffa04d', '#fff08a'];
+    /* own colours */ const col = [null, '#5b93d6', '#a48ee6', '#7fa3aa', '#3fd0b4', '#ffa04d', '#fff08a'], ground = ['#0d1918', '#132523']; /* end */
     cv.width = C.w * cw; cv.height = C.h * ch;
     const open = (s, x0) => { const out = []; let k = 0; s = s.replace(/!(\d+)!/g, (m, n) => 'B'.repeat(+n)); for (let y = 0; y < C.h; y++) for (let x = x0; x < C.w; x++) { const v = B.indexOf(s[k++]); if (v) out.push([x, y, v >> 3, v & 7]); } return out; };
     const shell = open(C.shell, 0), kern = {}; let run = 0;
     const put = ([x, y, c, f]) => { g.globalAlpha = .5 + .5 * f / 7; g.fillStyle = col[c]; g.fillRect(x * cw, (C.h - 1 - y) * ch, cw - .6, ch - 1); };
-    const base = () => { g.globalAlpha = 1; g.fillStyle = '#0d1918'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#132523'; g.fillRect(C.kx * cw, 0, cv.width - C.kx * cw, cv.height); shell.forEach(put); };
+    const base = () => { g.globalAlpha = 1; g.fillStyle = ground[0]; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = ground[1]; g.fillRect(C.kx * cw, 0, cv.width - C.kx * cw, cv.height); shell.forEach(put); };
     const show = (s, move) => { const id = ++run, k = kern[s] || (kern[s] = open(C.kernels[s], C.kx)); base();
       $('#chipcap').textContent = `${fmt(C.shellcells)} cells of the shell and ${fmt(C.cells[s])} cells of the kernel.`;
       if (!move || calm) return k.forEach(put);
@@ -45,13 +45,14 @@
   {
     const F = E.frames, cv = $('#frames'), g = cv.getContext('2d'), data = {};
     names.forEach(([s]) => { const b = atob(F[s].d), v = new Float32Array(F[s].n); for (let i = 0; i < v.length; i++) v[i] = (b.charCodeAt(2 * i) | b.charCodeAt(2 * i + 1) << 8) / 50; data[s] = v; });
-    const colour = ['#007768', '#c9602a', '#35b79f', '#6d5bb0', '#26403d'];
+    const tone = n => DemoHall.color('--' + n);
     const draw = () => { const p = phone(), W = p ? 780 : 2296, rh = p ? 150 : 170, H = rh * 5 + 40, pad = p ? 4 : 400, max = 34; cv.width = W; cv.height = H; g.clearRect(0, 0, W, H); g.textBaseline = 'middle';
+      const colour = ['accent', 'warm', 'accent-5', 'violet', 'grey-15'].map(tone), ink = tone('ink'), ink2 = tone('ink-2'), line = tone('line'), limit = tone('grey-9');
       names.forEach(([s, n], r) => { const y0 = r * rh + rh - 14, k = (rh - (p ? 56 : 34)) / max, v = data[s], w = W - pad - 4, med = [...v].sort((a, b) => a - b)[v.length >> 1], Yl = y0 - 1000 / 60 * k;
-        g.globalAlpha = 1; g.strokeStyle = '#d6e1df'; g.lineWidth = 2; g.beginPath(); g.moveTo(pad, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([8, 8]); g.strokeStyle = '#9fb0ad'; g.beginPath(); g.moveTo(pad, Yl); g.lineTo(W, Yl); g.stroke(); g.setLineDash([]);
+        g.globalAlpha = 1; g.strokeStyle = line; g.lineWidth = 2; g.beginPath(); g.moveTo(pad, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([8, 8]); g.strokeStyle = limit; g.beginPath(); g.moveTo(pad, Yl); g.lineTo(W, Yl); g.stroke(); g.setLineDash([]);
         g.fillStyle = colour[r]; g.globalAlpha = p ? .3 : .5; for (let i = 0; i < v.length; i++) { const x = pad + i / v.length * w, h = v[i] * k; g.fillRect(x, y0 - h, 1.4, h); } g.globalAlpha = 1; for (let i = 0; i < v.length; i++) g.fillRect(pad + i / v.length * w, y0 - v[i] * k - 1.5, 2.4, 3);
-        g.fillStyle = '#142323'; g.font = '650 28px "DM Sans",Arial'; g.fillText(n, 0, p ? y0 - rh + 32 : y0 - 72); g.fillStyle = '#526666'; g.font = '25px "DM Sans",Arial'; const t = `${fmt(v.length)} frames, middle ${med.toFixed(1)} ms`; p ? (g.textAlign = 'right', g.fillText(t, W, y0 - rh + 32), g.textAlign = 'left') : (g.fillText(`${fmt(v.length)} frames`, 0, y0 - 38), g.fillText(`middle value ${med.toFixed(1)} ms`, 0, y0 - 6)); }); };
-    draw(); if (document.fonts) document.fonts.ready.then(draw); let was = phone(); addEventListener('resize', () => { if (phone() !== was) { was = phone(); draw(); } });
+        g.fillStyle = ink; g.font = '650 28px "DM Sans",Arial'; g.fillText(n, 0, p ? y0 - rh + 32 : y0 - 72); g.fillStyle = ink2; g.font = '25px "DM Sans",Arial'; const t = `${fmt(v.length)} frames, middle ${med.toFixed(1)} ms`; p ? (g.textAlign = 'right', g.fillText(t, W, y0 - rh + 32), g.textAlign = 'left') : (g.fillText(`${fmt(v.length)} frames`, 0, y0 - 38), g.fillText(`middle value ${med.toFixed(1)} ms`, 0, y0 - 6)); }); };
+    draw(); addEventListener('themechange', draw); if (document.fonts) document.fonts.ready.then(draw); let was = phone(); addEventListener('resize', () => { if (phone() !== was) { was = phone(); draw(); } });
   }
 
   /* ---------- recompute one recorded frame ---------- */
@@ -60,7 +61,7 @@
     cv.width = INK.W; cv.height = INK.H; const want = t => E.ink.substr(64 * t, 64), cut = s => s.slice(0, 16).match(/.{4}/g).join(' ');
     const idle = () => { job++; $('#ckn').textContent = r.value; card.textContent = cut(want(+r.value)); you.textContent = 'not computed yet'; you.className = ''; out.textContent = ''; b.disabled = false; b.textContent = 'Compute this frame'; };
     r.oninput = idle;
-    b.onclick = () => { const id = ++job, t = +r.value, head = new TextEncoder().encode(INK.head), buf = new Uint8Array(head.length + INK.W * INK.H * 3), rows = calm ? 120 : 24; buf.set(head); let y = 0, o = head.length; b.disabled = true; b.textContent = 'Computing'; g.fillStyle = '#eff4f3'; g.fillRect(0, 0, INK.W, INK.H);
+    b.onclick = () => { const id = ++job, t = +r.value, head = new TextEncoder().encode(INK.head), buf = new Uint8Array(head.length + INK.W * INK.H * 3), rows = calm ? 120 : 24; buf.set(head); let y = 0, o = head.length; b.disabled = true; b.textContent = 'Computing'; g.fillStyle = DemoHall.color('--grey-3'); g.fillRect(0, 0, INK.W, INK.H);
       const step = () => { if (id !== job) return; const y1 = Math.min(INK.H, y + rows), o0 = o; o = INK.rows(t, y, y1, buf, o); const im = g.createImageData(INK.W, y1 - y); for (let i = 0, j = o0; j < o; i += 4, j += 3) { im.data[i] = buf[j]; im.data[i + 1] = buf[j + 1]; im.data[i + 2] = buf[j + 2]; im.data[i + 3] = 255; } g.putImageData(im, 0, y); y = y1; you.textContent = Math.round(100 * y / INK.H) + '% of the picture';
         if (y < INK.H) return setTimeout(step, 0);
         if (!(window.crypto && crypto.subtle)) { you.textContent = 'this browser offers no SHA-256 here'; b.disabled = false; return; }

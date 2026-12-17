@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const {$, all, el, node, choose, table} = window.UI, {calm, txt, box, arrows, seen} = window.FIG;
-  const DEEP = '#007768', LIGHT = '#59cdb9', PALE = '#cfe9e3', FAINT = '#edf3f1', INK = '#142323', AMBER = '#f2dfae', SLATE = '#4d6763';
+  const DEEP = 'var(--accent)', LIGHT = 'var(--accent-4)', PALE = 'var(--wash-4)', FAINT = 'var(--grey-3)', INK = 'var(--ink)', AMBER = 'var(--amber-2)', SLATE = 'var(--ink-2)';
 
   // ================================================================== Figure 7
   (function contract() {
@@ -50,7 +50,7 @@
     link(`M${x(10)} ${REF[0] + 13}V${MID - 13}`, '3'); link(`M${x(10)} ${FOLD[1] + 13}V${MID + 13}`, '3');
     const marks = [];
     const mark = (f, w, s, steps) => {
-      const g = el('g', {}, svg); box(g, x(f) - w / 2, MID - 13, w, 26, '', {rx: 13, fill: INK}); txt(g, x(f), MID + 4.5, s, 'mid', {style: 'fill:#fff;font-size:12px;font-weight:650'});
+      const g = el('g', {}, svg); box(g, x(f) - w / 2, MID - 13, w, 26, '', {rx: 13, fill: INK}); txt(g, x(f), MID + 4.5, s, 'mid', {style: 'fill:var(--paper);font-size:12px;font-weight:650'});
       marks.push({g, steps});
     };
     mark(6, 96, 'operands =', '1'); mark(5, 118, 'same function', '2'); mark(4, 78, 'ALU =', '3'); mark(9.48, 92, 'products =', '3');
@@ -62,8 +62,8 @@
     function show(s) {
       parts.forEach(({r, t, odd, s: own, alu}) => {
         const on = own === s;
-        r.setAttribute('fill', on ? (alu ? SLATE : odd ? LIGHT : DEEP) : alu ? '#dfe7e5' : odd ? '#e4f3ef' : PALE);
-        if (t) t.style.fill = on && !odd ? '#fff' : INK;
+        r.setAttribute('fill', on ? (alu ? SLATE : odd ? LIGHT : DEEP) : alu ? 'var(--grey-4)' : odd ? 'var(--wash-2)' : PALE);
+        if (t) t.style.fill = on && !odd ? 'var(--paper)' : INK;
       });
       links.forEach(({p, s: own}) => { p.style.display = own === s ? '' : 'none'; p.setAttribute('stroke', INK); });
       marks.forEach(({g, steps}) => { g.style.display = steps === s ? '' : 'none'; });
@@ -90,7 +90,7 @@
     box(svg, 620, 228, 150, 120, 'blk', {rx: 3}); txt(svg, 695, 284, 'FP32 unit', 't mid'); txt(svg, 695, 302, '200 MHz', 's g mid');
     IN.forEach((s, k) => { txt(svg, 628, Y[k] + 18, s, 's'); txt(svg, 628, OY[k] + 18, s, 's'); });
     const g = el('g', {}, svg);
-    const wire = (d, on, bad) => el('path', {d, fill: 'none', stroke: bad ? INK : on ? DEEP : '#b2c3bf', 'stroke-width': on || bad ? 2.2 : 1.5, 'stroke-dasharray': bad ? '6 4' : undefined, 'marker-end': `url(#fs${bad ? '-ink' : on ? '-on' : ''})`}, g);
+    const wire = (d, on, bad) => el('path', {d, fill: 'none', stroke: bad ? INK : on ? DEEP : 'var(--grey-7)', 'stroke-width': on || bad ? 2.2 : 1.5, 'stroke-dasharray': bad ? '6 4' : undefined, 'marker-end': `url(#fs${bad ? '-ink' : on ? '-on' : ''})`}, g);
     const CASES = {
       own: ['Two captures of the same three operands', '384 register bits more. This is the reference.', 'The FP32 units’ own copy', '4 × 96 bits = 384 bits'],
       shared: ['Every FP32 input is equal at every fast edge', 'Proved for any operands in any clock, after two core clocks to fill.', 'No copy', 'the same registers drive both units'],
@@ -132,12 +132,12 @@
       rows.forEach((list, p) => list.forEach((r, j) => {
         const inc = p ? j >= 32 - k : j < k, now = k && j === (p ? 32 - k : k - 1), pos = p ? (inc ? j - 32 + k : 0) : j;
         r.setAttribute('x', PX[p] + (32 - pos) * B);
-        r.setAttribute('fill', inc ? (bit(j) ? now ? INK : DEEP : '#b9d5cf') : FAINT);
+        r.setAttribute('fill', inc ? (bit(j) ? now ? INK : DEEP : 'var(--grey-6)') : FAINT);
       }));
       val[0].textContent = hex(low(k)); val[1].textContent = hex(high(k));
       const same = low(k) === high(k);
       rel.textContent = same ? '=' : '≠';
-      foot.textContent = k === 32 ? 'After 32 steps both sums hold every row, each at its own place.' : `After ${k} step${k === 1 ? '' : 's'}: the old sum holds ${k ? (k === 1 ? 'row 0' : `rows 0 to ${k - 1}`) : 'nothing'}, the new one ${k ? (k === 1 ? 'row 31' : `rows ${32 - k} to 31`) : 'nothing'}. Dark: y has a 1 in that row.`;
+      foot.textContent = k === 32 ? 'After 32 steps both sums hold every row, each at its own place.' : `After ${k} step${k === 1 ? '' : 's'}: the old sum holds ${k ? (k === 1 ? 'row 0' : `rows 0 to ${k - 1}`) : 'nothing'}, the new one ${k ? (k === 1 ? 'row 31' : `rows ${32 - k} to 31`) : 'nothing'}. Coloured: y has a 1 in that row.`;
       $('clmul-k').value = k; $('clmul-now').textContent = 'step ' + k;
     }
     function stop() { clearInterval(timer); timer = 0; $('clmul-play').textContent = 'Play'; }
@@ -173,9 +173,9 @@
       txt(g, px(52), 122, '5 in LUTs', 's'); txt(g, px(0), 122, '47 bits in one DSP48E1, which has 48', 's end');
       const y = 134;
       txt(g, 0, y + 18, add ? 'Partial sums' : 'Differences', 't');
-      box(g, px(52), y, 5 * B - 2, 27, '', {rx: 2, fill: '#fff', stroke: LIGHT, 'stroke-width': 2}); txt(g, px(49.5), y + 18, h2(BigInt.asUintN(5, add ? (p >> 47n) + (a >> 47n) : (p >> 47n) - (a >> 47n))), 'm mid');
-      box(g, px(47), y, 47 * B, 27, '', {rx: 2, fill: '#fff', stroke: DEEP, 'stroke-width': 2}); txt(g, px(23.5), y + 18, h12(lo & M47), 'm mid');
-      box(g, px(47) + 4, y + 36, 178, 25, '', {rx: 12, fill: INK}); txt(g, px(47) + 93, y + 53, `bit 47 = ${carry}: a ${add ? 'carry' : 'borrow'}`, 'mid', {style: 'fill:#fff;font-size:12px;font-weight:620'});
+      box(g, px(52), y, 5 * B - 2, 27, '', {rx: 2, fill: 'var(--paper)', stroke: LIGHT, 'stroke-width': 2}); txt(g, px(49.5), y + 18, h2(BigInt.asUintN(5, add ? (p >> 47n) + (a >> 47n) : (p >> 47n) - (a >> 47n))), 'm mid');
+      box(g, px(47), y, 47 * B, 27, '', {rx: 2, fill: 'var(--paper)', stroke: DEEP, 'stroke-width': 2}); txt(g, px(23.5), y + 18, h12(lo & M47), 'm mid');
+      box(g, px(47) + 4, y + 36, 178, 25, '', {rx: 12, fill: INK}); txt(g, px(47) + 93, y + 53, `bit 47 = ${carry}: a ${add ? 'carry' : 'borrow'}`, 'mid', {style: 'fill:var(--paper);font-size:12px;font-weight:620'});
       el('path', {d: `M${px(47) + 4} ${y + 49}H${px(49.5)}V${y + 84}`, fill: 'none', stroke: INK, 'stroke-width': 1.8, 'marker-end': 'url(#fq-ink)'}, g);
       txt(g, 0, 238, 'Result', 't');
       box(g, px(52), 220, 5 * B - 2, 27, '', {rx: 2, fill: LIGHT}); txt(g, px(49.5), 238, h2(hi), 'm mid');
@@ -208,19 +208,19 @@
     const svg = $('f-frame');
     arrows(svg, 'fi');
     const st = (x, y, w, s, cls) => { const r = box(svg, x, y, w, 34, 'blk', {rx: 17}); if (cls) r.setAttribute('style', cls); return txt(svg, x + w / 2, y + 21.5, s, 't mid'); };
-    const go = (d, on) => el('path', {d, fill: 'none', stroke: on ? DEEP : '#b2c3bf', 'stroke-width': on ? 2.2 : 1.5, 'stroke-dasharray': on ? undefined : '4 4', 'marker-end': `url(#fi${on ? '-on' : ''})`}, svg);
+    const go = (d, on) => el('path', {d, fill: 'none', stroke: on ? DEEP : 'var(--grey-7)', 'stroke-width': on ? 2.2 : 1.5, 'stroke-dasharray': on ? undefined : '4 4', 'marker-end': `url(#fi${on ? '-on' : ''})`}, svg);
     st(0, 108, 84, 'IDLE', `fill:${PALE};stroke:${DEEP}`); st(138, 108, 88, 'ISSUE', `fill:${PALE};stroke:${DEEP}`);
     go('M84 125H136', true);
     st(300, 18, 110, 'STREAM', `fill:${PALE};stroke:${DEEP}`); txt(svg, 422, 40, 'reached, so the model moves', 's');
-    st(300, 62, 110, '11 others', `fill:#fff`); txt(svg, 422, 84, 'the newer execution units', 's');
+    st(300, 62, 110, '11 others', `fill:var(--paper)`); txt(svg, 422, 84, 'the newer execution units', 's');
     go('M226 120C262 120 262 35 298 35', true); go('M226 123C262 123 262 79 298 79', true);
     ['ALU', 'LOAD', 'STORE', 'CUSTOM'].forEach((s, i) => {
-      const x = 300 + 94 * (i % 2), y = 130 + 42 * (i >> 1), t = st(x, y, 84, s, 'fill:#f7faf9;stroke:#b2c3bf;stroke-dasharray:4 4');
-      t.style.fill = '#71857f'; el('path', {d: `M${x + 10} ${y + 28}L${x + 74} ${y + 6}`, stroke: INK, 'stroke-width': 1.6}, svg);
+      const x = 300 + 94 * (i % 2), y = 130 + 42 * (i >> 1), t = st(x, y, 84, s, 'fill:var(--grey-1);stroke:var(--grey-7);stroke-dasharray:4 4');
+      t.style.fill = 'var(--dim-2)'; el('path', {d: `M${x + 10} ${y + 28}L${x + 74} ${y + 6}`, stroke: INK, 'stroke-width': 1.6}, svg);
     });
     go('M226 128C262 128 262 168 292 168', false);
     txt(svg, 300, 230, 'never entered after reset', 's');
-    box(svg, 500, 130, 100, 76, 'blk', {rx: 3, style: 'fill:#f7faf9;stroke-dasharray:4 4'}); txt(svg, 550, 163, 'operand', 's g mid'); txt(svg, 550, 180, 'frame', 's g mid'); go('M480 168H498', false);
+    box(svg, 500, 130, 100, 76, 'blk', {rx: 3, style: 'fill:var(--grey-1);stroke-dasharray:4 4'}); txt(svg, 550, 163, 'operand', 's g mid'); txt(svg, 550, 180, 'frame', 's g mid'); go('M480 168H498', false);
     txt(svg, 500, 230, 'never started', 's');
   })();
 })();

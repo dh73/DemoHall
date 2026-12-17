@@ -8,7 +8,7 @@
   const box = (svg, x, y, w, h, cls, more) => el('rect', Object.assign({x, y, width: w, height: h, class: cls}, more), svg);
   function arrows(svg, id) {
     const d = el('defs', {}, svg);
-    [['', '#8fa6a1'], ['-on', '#007768'], ['-ink', '#142323']].forEach(([k, c]) => {
+    [['', 'var(--ink-3)'], ['-on', 'var(--accent)'], ['-ink', 'var(--ink)']].forEach(([k, c]) => {
       const m = el('marker', {id: id + k, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 8, markerHeight: 8, markerUnits: 'userSpaceOnUse', orient: 'auto'}, d);
       el('path', {d: 'M0 .6 7.6 4 0 7.4z', fill: c}, m);
     });
@@ -161,8 +161,8 @@
         txt(svg, x + 27, y0 + a * RH + 18, String(first / 2 + a), 'm g end');
         for (let k = 0; k < 2; k++) {
           const g = el('g', {}, svg), cx = x + 34 + k * 128, cy = y0 + a * RH;
-          const r = box(g, cx, cy, 116, 27, '', {rx: 2, fill: '#f3f7f6', stroke: '#c7d5d2'});
-          for (let w = 1; w < 8; w++) el('path', {d: `M${cx + 14.5 * w} ${cy + 20}V${cy + 27}`, stroke: '#c7d5d2'}, g);
+          const r = box(g, cx, cy, 116, 27, '', {rx: 2, fill: 'var(--panel)', stroke: 'var(--grey-6)'});
+          for (let w = 1; w < 8; w++) el('path', {d: `M${cx + 14.5 * w} ${cy + 20}V${cy + 27}`, stroke: 'var(--grey-6)'}, g);
           cells.push({r, t: txt(g, cx + 58, cy + 17, 'row ' + (first + 2 * a + k), 'm mid')});
         }
       }
@@ -197,17 +197,17 @@
     const rowsAt = (c) => { const n = on ? 4 : 8; return c < 0 || c >= n ? [] : on ? [2 * c, 2 * c + 1] : [c]; };
     function paint() {
       const rd = rowsAt(now), wr = rowsAt(now - LAT);
-      src.forEach((o, i) => { const hit = rd.includes(i); o.r.setAttribute('fill', hit ? (i & 1 ? '#59cdb9' : '#007768') : '#f3f7f6'); o.t.style.fill = hit && !(i & 1) ? '#fff' : ''; });
+      src.forEach((o, i) => { const hit = rd.includes(i); o.r.setAttribute('fill', hit ? (i & 1 ? 'var(--accent-4)' : 'var(--accent)') : 'var(--panel)'); o.t.style.fill = hit && !(i & 1) ? 'var(--paper)' : ''; });
       dst.forEach((o, i) => {
         const hit = wr.includes(i), done = !hit && i < (on ? 2 : 1) * Math.max(0, now - LAT);
-        o.r.setAttribute('fill', hit ? (i & 1 ? '#59cdb9' : '#007768') : done ? '#cfe9e3' : '#f3f7f6');
-        o.r.setAttribute('stroke', rd.includes(i) ? '#142323' : '#c7d5d2'); o.r.setAttribute('stroke-width', rd.includes(i) ? 2 : 1);
-        o.t.style.fill = hit && !(i & 1) ? '#fff' : '';
+        o.r.setAttribute('fill', hit ? (i & 1 ? 'var(--accent-4)' : 'var(--accent)') : done ? 'var(--wash-4)' : 'var(--panel)');
+        o.r.setAttribute('stroke', rd.includes(i) ? 'var(--ink)' : 'var(--grey-6)'); o.r.setAttribute('stroke-width', rd.includes(i) ? 2 : 1);
+        o.t.style.fill = hit && !(i & 1) ? 'var(--paper)' : '';
       });
       const lit = {even: rd.some(i => !(i & 1)), oddsingle: !on && rd.some(i => i & 1), oddpair: on && rd.length > 0, even2: wr.length > 0 && (on || !(wr[0] & 1)), oddpair2: on && wr.length > 0, oddsingle2: !on && wr.some(i => i & 1)};
       wires.forEach(([p, w]) => {
         const a = lit[w], odd = w.startsWith('odd');
-        p.setAttribute('stroke', a ? (odd ? '#2fb5a0' : '#007768') : '#c9d6d3'); p.setAttribute('marker-end', a ? 'url(#fp-on)' : 'url(#fp)');
+        p.setAttribute('stroke', a ? (odd ? 'var(--accent-5)' : 'var(--accent)') : 'var(--grey-6)'); p.setAttribute('marker-end', a ? 'url(#fp-on)' : 'url(#fp)');
         p.style.display = (w.startsWith('oddsingle') && on) || (w.startsWith('oddpair') && !on) ? 'none' : '';
       });
       const busy = now >= 0 && rowsAt(now).length > 0 || rowsAt(now - 2).length > 0;
@@ -215,9 +215,9 @@
       B.setAttribute('opacity', on ? 1 : .45);
       cellsT.forEach(o => {
         const r = rowsAt(o.k ? o.c - LAT : o.c), base = o.k ? 128 : 8;
-        o.r.style.fill = r.length ? (on || !(r[0] & 1) ? '#007768' : '#59cdb9') : '#f3f7f6';
+        o.r.style.fill = r.length ? (on || !(r[0] & 1) ? 'var(--accent)' : 'var(--accent-4)') : 'var(--panel)';
         o.t.textContent = r.map(i => base + i).join('–'); o.t.style.fontSize = o.t.textContent.length > 5 ? '9.5px' : '';   // three-digit pairs fit the 48-unit cell
-        o.t.style.fill = r.length && (on || !(r[0] & 1)) ? '#fff' : '#142323';
+        o.t.style.fill = r.length && (on || !(r[0] & 1)) ? 'var(--paper)' : 'var(--ink)';
       });
       cur.setAttribute('x', X + now * CW);
       total.textContent = on ? '64 products: 4 read clocks, last write at clock 10' : '64 products: 8 read clocks, last write at clock 14';
@@ -245,7 +245,7 @@
     const Y = [58, 92, 136, 174, 222, 264, 302, 350, 388], H = 25;
     for (let f = 0; f <= N; f++) el('path', {d: `M${x(f)} 40V424`, class: 'grid' + (f % 2 ? '' : ' core')}, svg);
     for (let f = 0; f <= N; f += 1) txt(svg, x(f), 34, 'F' + f, 'm g mid', {style: 'font-size:10px'});
-    [[0, 't + 2'], [4, 't + 4'], [10, 't + 7'], [20, 't + 12']].forEach(([f, s]) => { el('path', {d: `M${x(f)} 40V424`, stroke: '#007768', 'stroke-width': 1.6}, svg); txt(svg, x(f), 13, s, 'm mid', {style: 'fill:#007768;font-weight:700'}); });
+    [[0, 't + 2'], [4, 't + 4'], [10, 't + 7'], [20, 't + 12']].forEach(([f, s]) => { el('path', {d: `M${x(f)} 40V424`, stroke: 'var(--accent)', 'stroke-width': 1.6}, svg); txt(svg, x(f), 13, s, 'm mid', {style: 'fill:var(--accent);font-weight:700'}); });
     const label = (i, a, b) => { txt(svg, 0, Y[i] + (b ? 10 : 17), a, 't'); if (b) txt(svg, 0, Y[i] + 25, b, 's g'); };
     const clk = (y, half) => { let d = `M${x(0)} ${y}`, up = true; for (let f = 0; f < N; f += half) { d += `H${x(Math.min(N, f + half))}`; if (f + half < N) d += `V${up ? y + 18 : y}`; up = !up; } el('path', {d, class: 'ck'}, svg); };
     label(0, 'Core clock, 100 MHz'); label(1, 'Fast clock, 200 MHz');
@@ -327,7 +327,7 @@
         txt(g, 0, y - 4, r.name, 't');
         txt(g, 900, y - 4, `${num(r.real)} clocks in ${r.how === 'board' ? 'a board run' : 'RTL simulation'}, ${num(r.cycles)} in this model`, 's g end');
         box(g, 0, y + 5, 900 * r.cycles / max, 6, 'track-b', {rx: 1});
-        box(g, 900 * at / max, y + 2, Math.max(4, 900 * WIN / max), 12, 'win', {rx: 2, fill: '#fff'});
+        box(g, 900 * at / max, y + 2, Math.max(4, 900 * WIN / max), 12, 'win', {rx: 2, fill: 'var(--paper)'});
         for (let c = Math.ceil(at / (WIN / 8)) * (WIN / 8); c < at + WIN - WIN / 40; c += WIN / 8) { el('path', {d: `M${X + (c - at) * CW} ${y + 34}V${y + 128}`, class: 'grid core'}, g); txt(g, X + (c - at) * CW, y + 30, num(c), 'm g mid', {style: 'font-size:10px'}); }
         [['x', 'Arithmetic'], ['l', 'Memory'], ['w', 'Register write']].forEach(([lane, s], i) => {
           const ly = y + 38 + 31 * i;
@@ -361,7 +361,7 @@
   // ================================================================== Figure 5
   (function memory() {
     const svg = $('f-mem'), X = 122, CW = 24, g = el('g', {}, svg), cx = c => X + CW * c + CW / 2;
-    const mix = j => { const a = [0, 119, 104], b = [160, 226, 212], u = j / 31; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * u)).join()})`; };
+    const mix = j => `color-mix(in srgb,var(--accent-2) ${Math.round(j / .31)}%,var(--accent))`;
     function draw(a) {
       g.textContent = '';
       const r = a & 31, shift = (32 - r) & 31;
@@ -370,21 +370,21 @@
       ['Row n', 'Row n + 1'].forEach((s, k) => txt(g, 0, 50 + 34 * k, s, 't'));
       for (let k = 0; k < 2; k++) for (let c = 0; c < 32; c++) {
         const j = k * 32 + c - r, hit = j >= 0 && j < 32;
-        box(g, X + CW * c + 1, 34 + 34 * k, CW - 2, 26, '', {rx: 2, fill: hit ? mix(j) : '#f0f4f3'});
-        if (hit) txt(g, cx(c), 51 + 34 * k, String(j), 'mid', {style: `font-size:11px;font-weight:600;fill:${j < 16 ? '#fff' : '#142323'}`});
+        box(g, X + CW * c + 1, 34 + 34 * k, CW - 2, 26, '', {rx: 2, fill: hit ? mix(j) : 'var(--grey-3)'});
+        if (hit) txt(g, cx(c), 51 + 34 * k, String(j), 'mid', {style: `font-size:11px;font-weight:600;fill:${j < 16 ? 'var(--paper)' : 'var(--ink)'}`});
       }
       txt(g, 0, 122, 'Port', 's g');
       for (let b = 0; b < 16; b++) {
         const split = (r & 1) && (r >> 1) === b;
-        if (split) box(g, X + 48 * b + 4, 108, 40, 19, '', {rx: 9, fill: '#142323'});
-        txt(g, X + 48 * b + 24, 122, split ? 'A + B' : 'A', 'm mid', split ? {style: 'fill:#fff;font-size:10.5px'} : {});
+        if (split) box(g, X + 48 * b + 4, 108, 40, 19, '', {rx: 9, fill: 'var(--ink)'});
+        txt(g, X + 48 * b + 24, 122, split ? 'A + B' : 'A', 'm mid', split ? {style: 'fill:var(--paper);font-size:10.5px'} : {});
       }
       // five stages, each a left rotation by 2^i when its bit of (32 - r) is set
       const Y0 = 142, SH = 42;
       let pos = Array.from({length: 32}, (_, j) => (j + r) % 32);
       for (let i = 0; i < 5; i++) {
         const on = shift >> i & 1, y = Y0 + SH * i, next = pos.map(p => on ? (p + (1 << i)) % 32 : p);
-        txt(g, 0, y + 26, `Rotate by ${1 << i}`, on ? 't' : 's g'); txt(g, 104, y + 26, on ? 'on' : 'off', 'm end' + (on ? '' : ' g'), on ? {style: 'fill:#007768;font-weight:700'} : {});
+        txt(g, 0, y + 26, `Rotate by ${1 << i}`, on ? 't' : 's g'); txt(g, 104, y + 26, on ? 'on' : 'off', 'm end' + (on ? '' : ' g'), on ? {style: 'fill:var(--accent);font-weight:700'} : {});
         if (i) el('path', {d: `M${X} ${y}H${X + 768}`, class: 'grid core'}, g);
         for (let j = 0; j < 32; j++) {
           const p = pos[j], q = next[j], wrap = q < p;
@@ -393,7 +393,7 @@
         pos = next;
       }
       txt(g, 0, Y0 + 5 * SH + 24, 'Register row', 't');
-      for (let c = 0; c < 32; c++) { const j = pos.indexOf(c); box(g, X + CW * c + 1, Y0 + 5 * SH + 6, CW - 2, 26, '', {rx: 2, fill: mix(j)}); txt(g, cx(c), Y0 + 5 * SH + 23, String(j), 'mid', {style: `font-size:11px;font-weight:600;fill:${j < 16 ? '#fff' : '#142323'}`}); }
+      for (let c = 0; c < 32; c++) { const j = pos.indexOf(c); box(g, X + CW * c + 1, Y0 + 5 * SH + 6, CW - 2, 26, '', {rx: 2, fill: mix(j)}); txt(g, cx(c), Y0 + 5 * SH + 23, String(j), 'mid', {style: `font-size:11px;font-weight:600;fill:${j < 16 ? 'var(--paper)' : 'var(--ink)'}`}); }
       txt(g, X, Y0 + 5 * SH + 52, 'byte 0', 's g'); txt(g, X + 768, Y0 + 5 * SH + 52, 'byte 31', 's g end');
       $('addr-now').textContent = '32n + ' + r;
       $('addr-note').textContent = r === 0 ? 'Aligned: one row, no rotation.' : `Bytes 0 to ${31 - r} come from row n, bytes ${32 - r} to 31 from row n + 1.` + (r & 1 ? ` Bank ${r >> 1} holds bytes from both rows, so it uses both ports.` : ' Every bank reads one row, so port A is enough.');
@@ -405,7 +405,7 @@
   // ================================================================== Figure 6
   (function multiply() {
     const svg = $('f-mul'), g = el('g', {}, svg), X = 150, BW = 11.2, bit = b => X + BW * (64 - b);
-    const C = ['#007768', '#2fb5a0', '#4d6763', '#8fdccd'];
+    const C = ['var(--accent)', 'var(--accent-5)', 'var(--ink-2)', 'var(--accent-3)'];
     const CASE = {
       8: {parts: ['b3', 'b2', 'b1', 'b0'], title: 'Four INT8 products per slice and fast clock', rows: [['DSP 0', 'a0 × b0', 16, 0], ['DSP 1', 'a1 × b1', 32, 16], ['DSP 2', 'a2 × b2', 48, 32], ['DSP 3', 'a3 × b3', 64, 48]], out: [['product 3', 64, 48], ['product 2', 48, 32], ['product 1', 32, 16], ['product 0', 16, 0]],
         foot: 'Four slices, two fast clocks: 4 × 4 × 2 = 32 products per core clock.'},
@@ -418,18 +418,18 @@
       const c = CASE[w]; g.textContent = '';
       txt(g, 0, 18, c.title, 't');
       const n = c.parts.length, span = 64 * BW / 2 - 12;
-      ['a', 'b'].forEach((op, k) => { txt(g, X + k * (span + 24) - 8, 54, op, 't end'); c.parts.forEach((s, i) => { box(g, X + k * (span + 24) + i * span / n, 36, span / n - 2, 27, '', {rx: 2, fill: '#e6eeec'}); txt(g, X + k * (span + 24) + (i + .5) * span / n, 54, w === 32 || w === 16 ? (w === 16 ? op + (n - 1 - i) : s) : op + (n - 1 - i), 's mid'); }); });
+      ['a', 'b'].forEach((op, k) => { txt(g, X + k * (span + 24) - 8, 54, op, 't end'); c.parts.forEach((s, i) => { box(g, X + k * (span + 24) + i * span / n, 36, span / n - 2, 27, '', {rx: 2, fill: 'var(--grey-4)'}); txt(g, X + k * (span + 24) + (i + .5) * span / n, 54, w === 32 || w === 16 ? (w === 16 ? op + (n - 1 - i) : s) : op + (n - 1 - i), 's mid'); }); });
       [64, 48, 32, 16, 0].forEach(b => { el('path', {d: `M${bit(b)} 98V318`, class: 'grid core'}, g); txt(g, bit(b), 92, 'bit ' + (b === 64 ? 63 : b), 'm g ' + (b === 64 ? '' : b === 0 ? 'end' : 'mid')); });
       c.rows.forEach(([d, s, hi, lo, feed], i) => {
         const y = 106 + 38 * i;
         txt(g, 0, y + 19, d, 't');
         if (!hi) { box(g, X, y, 64 * BW, 28, 'lane', {rx: 2}); txt(g, X + 32 * BW, y + 19, 'idle', 's g mid'); return; }
-        box(g, bit(hi), y, BW * (hi - lo) - 1.5, 28, '', feed ? {rx: 2, fill: '#fff', stroke: C[i], 'stroke-width': 1.5, 'stroke-dasharray': '4 3'} : {rx: 2, fill: C[i]});
+        box(g, bit(hi), y, BW * (hi - lo) - 1.5, 28, '', feed ? {rx: 2, fill: 'var(--paper)', stroke: C[i], 'stroke-width': 1.5, 'stroke-dasharray': '4 3'} : {rx: 2, fill: C[i]});
         txt(g, bit((hi + lo) / 2), y + 19, s, 's mid' + (feed || i === 1 || i === 3 ? '' : ' wt'));
       });
       el('path', {d: `M${X} 264H${X + 64 * BW}`, class: 'axis'}, g);
       txt(g, 0, 290, w === 32 ? 'Sum' : 'Result', 't');
-      c.out.forEach(([s, hi, lo]) => { box(g, bit(hi), 272, BW * (hi - lo) - 1.5, 28, '', {rx: 2, fill: '#fff', stroke: '#142323', 'stroke-width': 1.3}); txt(g, bit((hi + lo) / 2), 291, s, 's mid'); });
+      c.out.forEach(([s, hi, lo]) => { box(g, bit(hi), 272, BW * (hi - lo) - 1.5, 28, '', {rx: 2, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 1.3}); txt(g, bit((hi + lo) / 2), 291, s, 's mid'); });
       c.foot.split('\n').forEach((l, k) => txt(g, 0, 350 + 17 * k, l, 's'));
     }
     choose(all('[data-sew]'), b => draw(+b.dataset.sew));

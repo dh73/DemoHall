@@ -39,7 +39,7 @@ document.addEventListener('focusin', e => { const t = e.target.closest('[data-ti
   const name = s => { const [m, d] = s.slice(-5).split('-').map(Number); return (m === 11 ? 'Nov ' : 'Dec ') + d; };
   const draw = () => {
     const p = phone(), W = p ? 390 : 1200, H = p ? 150 : 400, base = H - 26, bh = p ? 112 : 120, bw = W / 44, max = Math.max(...D.days.map(d => d[1]));
-    let b = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#142323" stroke-width="1.5"/>`;
+    let b = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/>`;
     b += D.days.map(([d, n]) => { const h = Math.max(2, n / max * bh); return `<rect class="bar" x="${day(d) * bw + 1.5}" y="${base - h}" width="${bw - 3}" height="${h}" rx="2" data-tip="${name(d)}: ${n} commits"/>`; }).join('');
     b += ['11-03', '11-10', '11-17', '11-24', '12-01', '12-08', '12-15'].filter((_, i) => !p || i % 2 === 0).map(d => T(day(d) * bw + (d === '11-03' ? 0 : bw / 2), H - 6, name(d), 'evd', d === '11-03' ? 'start' : 'middle')).join('');
     if (!p) {
@@ -57,9 +57,9 @@ document.addEventListener('focusin', e => { const t = e.target.closest('[data-ti
   const ic = {
     cpu: '<rect x="9" y="9" width="26" height="26" rx="4"/><path d="M16 22l4 4 8-9M15 9V4m7 5V4m7 5V4M15 40v-5m7 5v-5m7 5v-5M9 15H4m5 7H4m5 7H4m36-14h-5m5 7h-5m5 7h-5"/>',
     code: '<path d="M8 5h20l8 8v26H8zM28 5v8h8M18 20l-5 5 5 5m8-10l5 5-5 5"/>',
-    place: '<rect x="5" y="5" width="34" height="34" rx="4"/><path d="M5 17h15v22M20 24h19M20 5v12"/><rect x="25" y="29" width="9" height="6" fill="#007768"/>',
+    place: '<rect x="5" y="5" width="34" height="34" rx="4"/><path d="M5 17h15v22M20 24h19M20 5v12"/><rect x="25" y="29" width="9" height="6" fill="var(--accent)"/>',
     link: '<path d="M18 26l8-8M15 21l-5 5a6 6 0 008 8l5-5M29 23l5-5a6 6 0 00-8-8l-5 5"/>',
-    run: '<circle cx="22" cy="22" r="17"/><path d="M18 14l12 8-12 8z" fill="#007768"/>'};
+    run: '<circle cx="22" cy="22" r="17"/><path d="M18 14l12 8-12 8z" fill="var(--accent)"/>'};
   const flows = {
     sycl: [['cpu', 'Test on the CPU', 'No card needed.', 'runs on the host', 'icpx -fsycl -fintelfpga app.cpp -o app.emu'],
       ['code', 'Generate hardware code', 'The compiler turns the kernel into Verilog and a report.', D.cmd.lines + ' lines', 'icpx -fsycl -fintelfpga -Xshardware -Xstarget=$BOARD -fsycl-link=early app.cpp -o early.a'],
@@ -71,8 +71,8 @@ document.addEventListener('focusin', e => { const t = e.target.closest('[data-ti
       ['place', 'Build the hardware', 'The same steps as for SYCL.', 'one test build met its timing', 'aoc -board=$BOARD kernel.aocr -o kernel.aocx'],
       ['link', 'Build the host program', 'It loads the image with clCreateProgramWithBinary.', 'a plain C++ build', 'g++ host.cpp -lOpenCL -o host'],
       ['run', 'Run', 'The runtime loads the kernel over PCIe and starts it.', '!not yet run on this card', './host kernel.aocx']]};
-  const draw = k => $('#steps').innerHTML = flows[k].map(([i, t, p, e, c]) => `<li><svg viewBox="0 0 44 44" fill="none" stroke="#007768" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${t}</b><p>${p}</p><em${e[0] === '!' ? ' class="no"' : ''}>${e.replace('!', '')}</em><code>${c}</code></li>`).join('');
+  const draw = k => $('#steps').innerHTML = flows[k].map(([i, t, p, e, c]) => `<li><svg viewBox="0 0 44 44" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><b>${t}</b><p>${p}</p><em${e[0] === '!' ? ' class="no"' : ''}>${e.replace('!', '')}</em><code>${c}</code></li>`).join('');
   $$('#lang button').forEach(b => b.onclick = () => { press($('#lang'), b); draw(b.dataset.l); }); draw('sycl');
-  const col = ['#59cdb9', '#007768', '#26403d', '#a6b9b6'], nm = {Synthesis: 'Synthesis', Fitter: 'Placement and routing', 'Timing Analyzer': 'Timing check', Assembler: 'Image'};
+  const col = ['var(--accent-4)', 'var(--accent)', 'var(--grey-15)', 'var(--grey-8)'], nm = {Synthesis: 'Synthesis', Fitter: 'Placement and routing', 'Timing Analyzer': 'Timing check', Assembler: 'Image'};
   $('#buildtime').innerHTML = '<div class="seg">' + D.buildtime.map((s, i) => `<i style="flex:${s[1]};background:${col[i]}" data-tip="${nm[s[0]]}: ${s[1]} minutes"></i>`).join('') + '</div><div class="seglab">' + D.buildtime.map((s, i) => `<span><i class="sw" style="background:${col[i]}"></i><b>${nm[s[0]]}</b> ${s[1]} min</span>`).join('') + '</div>';
 }

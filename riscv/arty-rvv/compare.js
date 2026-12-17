@@ -198,8 +198,9 @@
       peerLabel: (cost[1] / 1e5).toFixed(2) + ' ms scalar', artyLabel: (cost[2] / 1e5).toFixed(2) + ' ms vector', ratio: cost[1] / cost[2], ratioNote: 'as fast'});
   }).catch(e => { $('helix-at').textContent = 'check failed: ' + e.message; });
 
-  // Light diverging map for the white page: orange negative, neutral zero, teal positive.
-  const signed = x => { const t = Math.sqrt(Math.min(1, Math.abs(x))), e = x < 0 ? [196, 98, 32] : [0, 119, 104]; return 'rgb(' + [243, 247, 246].map((c, k) => Math.round(c + (e[k] - c) * t)).join(',') + ')'; };
+  // Diverging map on the colour of the page: orange negative, neutral zero, the accent positive.
+  let ends; const mixes = () => ends = ['warm', 'panel', 'accent'].map(n => DemoHall.rgb('--' + n)); mixes(); addEventListener('themechange', mixes);
+  const signed = x => { const t = Math.sqrt(Math.min(1, Math.abs(x))), e = ends[x < 0 ? 0 : 2]; return 'rgb(' + ends[1].map((c, k) => Math.round(c + (e[k] - c) * t)).join(',') + ')'; };
   const B = window.BENCH, peakRow = (box, gf, sub) => row(box, {name: 'FP32 rate', sub, peer: 1.6, arty: gf, fmt: v => v.toFixed(2) + ' GFLOP/s',
     peerLabel: '1.60 peak', artyLabel: gf.toFixed(2) + ' measured', ratio: gf / 1.6, ratioText: (100 * gf / 1.6).toFixed(0) + '%', ratioNote: 'of peak'});
 
@@ -215,7 +216,7 @@
       Array.from(chan.children).forEach((x, k) => x.setAttribute('aria-pressed', k === c));
     }
     images.forEach((_, i) => { const x = node('button', '', chan, String(i + 1)); x.type = 'button'; x.onclick = () => show(i); });
-    show(3);
+    show(3); addEventListener('themechange', () => show(Array.from(chan.children).findIndex(x => x.getAttribute('aria-pressed') === 'true')));
     const t = r.cycles.reduce((s, v) => s + v, 0);
     peakRow($('road-cmp'), 284580 / (10 * t), `nine filters, ${num(t)} cycles`);
   })();
@@ -226,11 +227,11 @@
     const ctx = $('wave-cv').getContext('2d'), seek = $('wave-seek');
     function draw() {
       const t = +seek.value, data = m.frames[t + 1], peak = Math.max(1e-9, ...Array.from(data, Math.abs));
-      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1024, 192);
+      ctx.fillStyle = DemoHall.color('--paper'); ctx.fillRect(0, 0, 1024, 192);
       for (let i = 0; i < 768; i++) { ctx.fillStyle = signed(data[i] / peak); ctx.fillRect(16 * (i % 64), 16 * Math.floor(i / 64), 15, 15); }
       $('wave-at').textContent = `${t} / ${m.steps}` + (t >= m.steps - 1 ? ', matches the board' : '');
     }
-    seek.oninput = draw; draw();
+    seek.oninput = draw; draw(); addEventListener('themechange', draw);
     const k0 = D.kernels[0], k1 = D.kernels[1];
     row($('wave-cmp'), {name: 'Whole run', sub: '64 trials × 32 steps', peer: us(k0.cycles, 10), arty: us(k1.cycles, 10), fmt: v => num(v) + ' µs',
       peerLabel: num(us(k0.cycles, 10)) + ' µs, state reloaded', artyLabel: num(us(k1.cycles, 10)) + ' µs, state in registers', ratio: k0.cycles / k1.cycles, ratioNote: 'as fast'});

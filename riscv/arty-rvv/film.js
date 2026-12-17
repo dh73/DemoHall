@@ -34,11 +34,11 @@
     for (let v = 0; v <= MAX; v += 2) { el('path', {d: `M${L} ${y(v)}H${R}`, class: v ? 'grid' : 'axis'}, svg); el('text', {x: L - 7, y: y(v) + 4, class: 's g end'}, svg, v); }
     [0, 64, 128, 192, 255].forEach(f => el('text', {x: x(f), y: B + 18, class: 's g ' + (f === 0 ? '' : f === 255 ? 'end' : 'mid')}, svg, f));
     el('text', {x: L, y: B + 44, class: 's g'}, svg, 'camera pose; milliseconds per frame');
-    [['S1021', '#9db2ae', 1.6], ['S1023', '#007768', 2.2]].forEach(([id, c, w]) => {
+    [['S1021', 'var(--grey-9)', 1.6], ['S1023', 'var(--accent)', 2.2]].forEach(([id, c, w]) => {
       el('polyline', {points: D.poses[id].map((v, i) => x(i).toFixed(1) + ',' + y(v / 1e5).toFixed(1)).join(' '), fill: 'none', stroke: c, 'stroke-width': w}, svg);
     });
-    [['S1021', '#9db2ae', 0], ['S1023', '#007768', 74]].forEach(([id, c, d]) => { el('rect', {x: R - 140 + d, y: B + 37, width: 13, height: 3, fill: c}, svg); el('text', {x: R - 122 + d, y: B + 44, class: 's'}, svg, id); });
-    const cur = el('path', {stroke: '#142323', 'stroke-width': 1.2}, svg), dot = el('circle', {r: 4.5, fill: '#007768', stroke: '#fff', 'stroke-width': 1.5}, svg);
+    [['S1021', 'var(--grey-9)', 0], ['S1023', 'var(--accent)', 74]].forEach(([id, c, d]) => { el('rect', {x: R - 140 + d, y: B + 37, width: 13, height: 3, fill: c}, svg); el('text', {x: R - 122 + d, y: B + 44, class: 's'}, svg, id); });
+    const cur = el('path', {stroke: 'var(--ink)', 'stroke-width': 1.2}, svg), dot = el('circle', {r: 4.5, fill: 'var(--accent)', stroke: 'var(--paper)', 'stroke-width': 1.5}, svg);
     let drag = false;
     const go = e => { const r = svg.getBoundingClientRect(); seek(Math.round(((e.clientX - r.left) / r.width * 620 - L) / (R - L) * (FRAMES - 1))); };
     svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); go(e); });

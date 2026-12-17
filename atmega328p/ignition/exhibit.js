@@ -186,8 +186,8 @@
     const svg = $(id), W = 560, H = 190, x0 = 34, x1 = W - 10, y0 = 10, y1 = H - 26;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const g = el('linearGradient', {id: id + '-g', x1: 0, x2: 0, y1: 0, y2: 1}, el('defs', {}, svg));
-    el('stop', {offset: '0', 'stop-color': '#04beaa', 'stop-opacity': '.26'}, g);
-    el('stop', {offset: '1', 'stop-color': '#04beaa', 'stop-opacity': '0'}, g);
+    el('stop', {offset: '0', 'stop-color': 'var(--glow-5)', 'stop-opacity': '.26'}, g);
+    el('stop', {offset: '1', 'stop-color': 'var(--glow-5)', 'stop-opacity': '0'}, g);
     const ts = run.status.t.map(t => t - run.released), span = ts[ts.length - 1];
     const step = span > 30 * 60e3 ? 10 * 60e3 : span > 10 * 60e3 ? 2 * 60e3 : 60e3;
     for (let t = 0; t <= span; t += step) {
@@ -291,7 +291,7 @@
       d.append(s, b, m, i);
       $('fpga-meters').appendChild(d);
     }
-    const colors = ['#0f6f60', '#04beaa', '#5fd6c3', '#9fe6da', '#2f8f83', '#7cc9be', '#b9ece3', '#3fa597', '#d4f3ee', '#cfdad8'];
+    const colors = ['var(--accent)', 'var(--glow-5)', 'var(--accent-4)', 'var(--accent-2)', 'var(--accent-7)', 'var(--dim-1)', 'var(--accent-1)', 'var(--accent-6)', 'var(--wash-3)', 'var(--grey-6)'];
     const groups = F.groups.filter(g => g.alms > 0.5 || g.bits > 0);
     groups.forEach((g, i) => {
       const seg = document.createElement('div');
