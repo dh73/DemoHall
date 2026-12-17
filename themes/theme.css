@@ -79,6 +79,7 @@
 
 /* the mark beside "DemoHall" */
 :where(.brand){display:inline-flex;align-items:center;gap:8px}
+a.brand.brand{text-decoration:none}
 .brand::before{content:"";flex:none;width:26px;height:26px;background:var(--mark-ink,currentColor);-webkit-mask:var(--mark) center/contain no-repeat;mask:var(--mark) center/contain no-repeat}
 
 /* the theme button, added to the page header by theme.js */
