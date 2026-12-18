@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Wave from Sine Waves</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --sum: #ff7b72;
+    --target: #7ee787;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    padding: 20px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  canvas { display: block; width: 100%; border-radius: 8px; background: #0a0e14; }
+  .controls { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .control { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1; }
+  .control label { font-size: 0.85rem; color: var(--muted); }
+  .control .val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  button {
+    background: #21262d;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  button:hover { background: #30363d; border-color: var(--accent); }
+  button.active { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; margin-top: 10px; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .formula { font-family: "Cambria Math", Georgia, serif; font-size: 1.05rem; color: var(--text); }
+  .formula sub, .formula sup { font-size: 0.7em; }
+  .hint { color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Building a Square Wave from Sine Waves</h1>
+  <p class="sub">A square wave is the sum of an infinite series of odd harmonics. Add more terms and the corners sharpen.</p>
+
+  <div class="panel">
+    <canvas id="sumCanvas" height="260"></canvas>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--sum)"></i> Sum of harmonics</span>
+      <span><i class="swatch" style="background:var(--target)"></i> Ideal square wave</span>
+    </div>
+    <p class="hint">Notice the overshoot near the edges — that's the <b>Gibbs phenomenon</b>. It never fully disappears; it just gets squeezed closer to the jump.</p>
+  </div>
+
+  <div class="panel">
+    <canvas id="harmonicCanvas" height="240"></canvas>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--accent)"></i> Individual harmonics (1st, 3rd, 5th, …)</span>
+    </div>
+  </div>
+
+  <div class="panel controls">
+    <div class="control">
+      <label>Number of harmonics: <span class="val" id="nVal">5</span></label>
+      <input type="range" id="nSlider" min="1" max="60" value="5">
+    </div>
+    <div class="control">
+      <label>Animation speed: <span class="val" id="sVal">1.0×</span></label>
+      <input type="range" id="sSlider" min="0" max="30" value="10">
+    </div>
+    <button id="playBtn">▶ Animate</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="panel">
+    <div class="formula">
+      f(x) = &sum;<sub>k=1</sub><sup>N</sup> sin((2k−1)&thinsp;x) / (2k−1)
+      &nbsp;=&nbsp; sin(x) + sin(3x)/3 + sin(5x)/5 + …
+    </div>
+    <p class="hint">Only odd harmonics are used, each with amplitude 1/n. As N → ∞ the sum approaches a perfect square wave.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const sumCanvas = document.getElementById('sumCanvas');
+  const harmCanvas = document.getElementById('harmonicCanvas');
+  const sctx = sumCanvas.getContext('2d');
+  const hctx = harmCanvas.getContext('2d');
+
+  const nSlider = document.getElementById('nSlider');
+  const sSlider = document.getElementById('sSlider');
+  const nVal = document.getElementById('nVal');
+  const sVal = document.getElementById('sVal');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  let N = 5;
+  let speed = 1.0;
+  let playing = false;
+  let phase = 0;      // horizontal scroll phase for animation
+  let animN = 5;      // animated harmonic count when playing
+  let lastTime = 0;
+
+  const css = getComputedStyle(document.documentElement);
+  const COL = {
+    sum: css.getPropertyValue('--sum').trim() || '#ff7b72',
+    target: css.getPropertyValue('--target').trim() || '#7ee787',
+    accent: css.getPropertyValue('--accent').trim() || '#58a6ff',
+    grid: '#1c2530',
+    axis: '#2a3441',
+    muted: '#8b949e'
+  };
+
+  function fitCanvas(canvas, ctx) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, rect.width);
+    const h = parseInt(canvas.getAttribute('height'), 10);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h };
+  }
+
+  // Fourier partial sum of a square wave at point x (in radians)
+  function squareSum(x, n) {
+    let s = 0;
+    for (let k = 1; k <= n; k++) {
+      const harm = 2 * k - 1;
+      s += Math.sin(harm * x) / harm;
+    }
+    return s * (4 / Math.PI); // scale so ideal square has amplitude 1
+  }
+
+  function drawGrid(ctx, w, h, midY, amp) {
+    ctx.strokeStyle = COL.grid;
+    ctx.lineWidth = 1;
+    // horizontal center line
+    ctx.beginPath();
+    ctx.moveTo(0, midY);
+    ctx.lineTo(w, midY);
+    ctx.strokeStyle = COL.axis;
+    ctx.stroke();
+    // faint horizontal guides at +1 and -1
+    ctx.strokeStyle = COL.grid;
+    [midY - amp, midY + amp].forEach(y => {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    });
+    // vertical grid every quarter period
+    const periods = 2;
+    const pxPerPeriod = w / periods;
+    ctx.strokeStyle = COL.grid;
+    for (let p = 0; p <= periods * 4; p++) {
+      const x = (p / 4) * pxPerPeriod;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+  }
+
+  function drawSum() {
+    const { w, h } = fitCanvas(sumCanvas, sctx);
+    const ctx = sctx;
+    ctx.clearRect(0, 0, w, h);
+    const pad = 20;
+    const amp = (h - pad * 2) / 2 * 1.15; // headroom for Gibbs overshoot
+    const midY = h / 2;
+    drawGrid(ctx, w, h, midY, amp);
+
+    const periods = 2;
+    const pxPerPeriod = w / periods;
+    const n = animN;
+
+    // Ideal square wave (target)
+    ctx.strokeStyle = COL.target;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    let started = false;
+    for (let px = 0; px <= w; px++) {
+      const x = (px / pxPerPeriod) * 2 * Math.PI + phase;
+      // ideal square: sign of sin(x)
+      const sx = Math.sin(x);
+      const y = midY - Math.sign(sx || 1) * amp;
+      if (!started) { ctx.moveTo(px, y); started = true; }
+      else ctx.lineTo(px, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Sum curve
+    ctx.strokeStyle = COL.sum;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let px = 0; px <= w; px++) {
+      const x = (px / pxPerPeriod) * 2 * Math.PI + phase;
+      const y = midY - squareSum(x, n) * amp;
+      if (px === 0) ctx.moveTo(px, y);
+      else ctx.lineTo(px, y);
+    }
+    ctx.stroke();
+
+    // Label
+    ctx.fillStyle = COL.muted;
+    ctx.font = '12px sans-serif';
+    ctx.fillText('N = ' + n + ' harmonics', 10, 16);
+  }
+
+  function drawHarmonics() {
+    const { w, h } = fitCanvas(harmCanvas, hctx);
+    const ctx = hctx;
+    ctx.clearRect(0, 0, w, h);
+    const pad = 14;
+    const midY = h / 2;
+    const amp = (h - pad * 2) / 2;
+    const periods = 2;
+    const pxPerPeriod = w / periods;
+
+    // center line
+    ctx.strokeStyle = COL.axis;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, midY);
+    ctx.lineTo(w, midY);
+    ctx.stroke();
+
+    const n = animN;
+    const shown = Math.min(n, 12); // don't draw hundreds of curves
+    for (let k = shown; k >= 1; k--) {
+      const harm = 2 * k - 1;
+      const alpha = Math.max(0.15, 1 - (k - 1) / shown);
+      ctx.strokeStyle = 'rgba(88,166,255,' + alpha.toFixed(2) + ')';
+      ctx.lineWidth = k === 1 ? 2 : 1.2;
+      ctx.beginPath();
+      for (let px = 0; px <= w; px++) {
+        const x = (px / pxPerPeriod) * 2 * Math.PI + phase;
+        const y = midY - (Math.sin(harm * x) / harm) * amp * 0.9;
+        if (px === 0) ctx.moveTo(px, y);
+        else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = COL.muted;
+    ctx.font = '12px sans-serif';
+    ctx.fillText('harmonics 1, 3, 5, … ' + (shown < n ? '(showing ' + shown + ' of ' + n + ')' : ''), 10, 16);
+  }
+
+  function render() {
+    drawSum();
+    drawHarmonics();
+  }
+
+  function loop(t) {
+    if (!lastTime) lastTime = t;
+    const dt = (t - lastTime) / 1000;
+    lastTime = t;
+    if (playing) {
+      phase += speed * dt * 1.2;
+      // ramp harmonic count up while playing
+      animN = Math.min(60, animN + speed * dt * 6);
+      nSlider.value = Math.round(animN);
+      nVal.textContent = Math.round(animN);
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // Events
+  nSlider.addEventListener('input', () => {
+    N = parseInt(nSlider.value, 10);
+    animN = N;
+    nVal.textContent = N;
+    render();
+  });
+  sSlider.addEventListener('input', () => {
+    speed = parseInt(sSlider.value, 10) / 10;
+    sVal.textContent = speed.toFixed(1) + '×';
+  });
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    if (playing) {
+      animN = 1;
+      playBtn.textContent = '⏸ Pause';
+      playBtn.classList.add('active');
+    } else {
+      playBtn.textContent = '▶ Animate';
+      playBtn.classList.remove('active');
+    }
+  });
+  resetBtn.addEventListener('click', () => {
+    playing = false;
+    playBtn.textContent = '▶ Animate';
+    playBtn.classList.remove('active');
+    phase = 0;
+    N = 5;
+    animN = 5;
+    nSlider.value = 5;
+    nVal.textContent = 5;
+    render();
+  });
+
+  window.addEventListener('resize', render);
+
+  // init
+  render();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

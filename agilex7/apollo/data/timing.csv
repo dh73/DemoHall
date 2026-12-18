@@ -1,0 +1,1639 @@
+candidate,number,analysis,corner,slack_ns,tns_ns
+F1,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,-0.017,-0.057
+F1,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.620,0.000
+F1,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.726,0.000
+F1,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.866,0.000
+F1,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.432,0.000
+F1,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,2.910,0.000
+F1,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.220,0.000
+F1,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F1,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,17.109,0.000
+F1,10,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F1,11,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.001,0.000
+F1,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.038,0.000
+F1,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.066,0.000
+F1,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.089,0.000
+F1,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.108,0.000
+F1,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.172,0.000
+F1,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.323,0.000
+F1,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.518,0.000
+F1,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.952,0.000
+F1,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.292,0.000
+F1,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,6.423,0.000
+F1,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.779,0.000
+F1,23,Recovery 'altera_reserved_tck',Slow vid2b 100C Model,60.607,0.000
+F1,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.156,0.000
+F1,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.173,0.000
+F1,26,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.182,0.000
+F1,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.198,0.000
+F1,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.393,0.000
+F1,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.777,0.000
+F1,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.427,0.000
+F1,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F1,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F1,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F1,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F1,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F1,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F1,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F1,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F1,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F1,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F1,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F1,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F1,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F1,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F1,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F1,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F1,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F1,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F1,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F1,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F1,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F1,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F1,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F1,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F1,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F1,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F1,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F1,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F1,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F1,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F1,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F1,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F1,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F1,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F1,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F1,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F1,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F1,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F1,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F1,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F1,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F1,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F1,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F1,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F1,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F1,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F1,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F1,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F1,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F1,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F1,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F1,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F1,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F1,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F1,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.616,0.000
+F1,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.747,0.000
+F1,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F1,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F1,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F1,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.330,0.000
+F1,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.427,0.000
+F1,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F1,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F1,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F1,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.542,
+F1,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.553,
+F1,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.743,
+F1,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.766,
+F1,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.691,
+F1,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.767,
+F1,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.542,
+F1,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.558,
+F1,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.744,
+F1,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.766,
+F1,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.694,
+F1,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.767,
+F1,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.657,
+F1,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.670,
+F1,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.799,
+F1,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.813,
+F1,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.763,
+F1,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.819,
+F1,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.616,
+F1,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.630,
+F1,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.778,
+F1,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.799,
+F1,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.743,
+F1,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.807,
+F1,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.614,
+F1,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.623,
+F1,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.779,
+F1,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.798,
+F1,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.743,
+F1,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.805,
+F1,125,Net Delay 'set_net_delay',,7.719,
+F1,126,Net Delay 'set_net_delay',,7.729,
+F2,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2b 100C Model,0.157,0.000
+F2,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.426,0.000
+F2,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.733,0.000
+F2,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F2,5,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,2.672,0.000
+F2,6,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.930,0.000
+F2,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.899,0.000
+F2,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F2,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,17.592,0.000
+F2,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F2,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F2,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.001,0.000
+F2,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.070,0.000
+F2,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.089,0.000
+F2,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.146,0.000
+F2,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F2,17,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.251,0.000
+F2,18,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.432,0.000
+F2,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.973,0.000
+F2,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.314,0.000
+F2,21,Recovery 'MAIN_CLOCK',Slow vid2b 100C Model,4.644,0.000
+F2,22,Recovery 'CLK_50_B3C',Slow vid2b 100C Model,17.682,0.000
+F2,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.125,0.000
+F2,24,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.162,0.000
+F2,25,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.168,0.000
+F2,26,Removal 'altera_reserved_tck',Fast vid2 100C Model,0.175,0.000
+F2,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.200,0.000
+F2,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.253,0.000
+F2,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.378,0.000
+F2,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.031,0.000
+F2,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F2,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F2,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F2,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F2,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F2,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F2,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F2,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F2,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F2,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F2,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F2,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F2,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F2,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F2,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F2,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F2,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F2,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F2,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F2,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F2,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F2,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F2,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F2,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F2,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F2,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F2,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F2,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F2,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F2,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F2,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F2,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F2,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F2,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F2,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F2,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F2,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F2,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F2,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F2,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F2,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F2,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F2,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F2,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F2,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F2,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F2,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F2,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F2,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F2,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F2,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F2,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F2,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F2,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F2,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.675,0.000
+F2,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.749,0.000
+F2,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F2,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F2,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F2,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.332,0.000
+F2,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.429,0.000
+F2,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F2,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F2,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F2,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.563,
+F2,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.596,
+F2,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.730,
+F2,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.734,
+F2,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.747,
+F2,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.765,
+F2,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.568,
+F2,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.602,
+F2,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.732,
+F2,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.735,
+F2,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.748,
+F2,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.766,
+F2,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.685,
+F2,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.705,
+F2,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.786,
+F2,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.797,
+F2,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.794,
+F2,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.814,
+F2,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.642,
+F2,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.668,
+F2,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.771,
+F2,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.776,
+F2,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.768,
+F2,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.790,
+F2,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.638,
+F2,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.663,
+F2,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.771,
+F2,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.777,
+F2,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.767,
+F2,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.788,
+F2,125,Net Delay 'set_net_delay',,7.714,
+F2,126,Net Delay 'set_net_delay',,7.723,
+F4,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.056,0.000
+F4,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.620,0.000
+F4,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.726,0.000
+F4,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.866,0.000
+F4,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.427,0.000
+F4,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.043,0.000
+F4,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.277,0.000
+F4,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F4,9,Setup 'CLK_50_B3C',Slow vid2b 100C Model,16.966,0.000
+F4,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F4,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F4,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.040,0.000
+F4,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.065,0.000
+F4,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.088,0.000
+F4,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.108,0.000
+F4,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.172,0.000
+F4,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.262,0.000
+F4,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.529,0.000
+F4,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.951,0.000
+F4,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.309,0.000
+F4,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,4.277,0.000
+F4,22,Recovery 'CLK_50_B3C',Slow vid2b 100C Model,17.469,0.000
+F4,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,60.954,0.000
+F4,24,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.166,0.000
+F4,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.170,0.000
+F4,26,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.178,0.000
+F4,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.184,0.000
+F4,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.308,0.000
+F4,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.549,0.000
+F4,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.393,0.000
+F4,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F4,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F4,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F4,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F4,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F4,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F4,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F4,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F4,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F4,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F4,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F4,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F4,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F4,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F4,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F4,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F4,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F4,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F4,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F4,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F4,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F4,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F4,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F4,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F4,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F4,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F4,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F4,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F4,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F4,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F4,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F4,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F4,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F4,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F4,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F4,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F4,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F4,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F4,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F4,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F4,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F4,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F4,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F4,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F4,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F4,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F4,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F4,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F4,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F4,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F4,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F4,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F4,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F4,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F4,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.616,0.000
+F4,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.750,0.000
+F4,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F4,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F4,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F4,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.332,0.000
+F4,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.417,0.000
+F4,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F4,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F4,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F4,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.519,
+F4,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.568,
+F4,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.626,
+F4,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.768,
+F4,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.701,
+F4,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.742,
+F4,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.522,
+F4,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.571,
+F4,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.631,
+F4,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.768,
+F4,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.704,
+F4,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.747,
+F4,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.641,
+F4,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.681,
+F4,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.721,
+F4,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.812,
+F4,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.769,
+F4,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.805,
+F4,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.593,
+F4,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.643,
+F4,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.698,
+F4,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.780,
+F4,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.741,
+F4,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.789,
+F4,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.589,
+F4,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.637,
+F4,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.695,
+F4,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.779,
+F4,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.736,
+F4,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.786,
+F4,125,Net Delay 'set_net_delay',,7.713,
+F4,126,Net Delay 'set_net_delay',,7.729,
+F8,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,-0.149,-31.169
+F8,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.470,0.000
+F8,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.734,0.000
+F8,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F8,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,3.026,0.000
+F8,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.051,0.000
+F8,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.484,0.000
+F8,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F8,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.798,0.000
+F8,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F8,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.001,0.000
+F8,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.004,0.000
+F8,13,Hold 'CLK_50_B3C',Fast vid2 100C Model,0.055,0.000
+F8,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.088,0.000
+F8,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.146,0.000
+F8,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F8,17,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.202,0.000
+F8,18,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.263,0.000
+F8,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.389,0.000
+F8,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.318,0.000
+F8,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,4.409,0.000
+F8,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.830,0.000
+F8,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,60.643,0.000
+F8,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.156,0.000
+F8,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.163,0.000
+F8,26,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.196,0.000
+F8,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.209,0.000
+F8,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.741,0.000
+F8,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.731,0.000
+F8,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.468,0.000
+F8,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F8,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F8,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F8,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F8,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F8,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F8,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F8,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F8,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F8,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F8,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F8,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F8,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F8,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F8,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F8,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F8,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F8,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F8,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F8,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F8,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F8,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F8,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F8,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F8,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F8,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F8,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F8,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F8,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F8,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F8,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F8,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F8,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F8,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F8,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F8,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F8,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F8,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F8,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F8,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F8,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F8,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F8,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F8,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F8,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F8,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F8,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F8,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F8,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F8,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F8,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F8,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F8,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F8,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F8,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.670,0.000
+F8,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.789,0.000
+F8,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F8,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F8,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F8,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.334,0.000
+F8,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.416,0.000
+F8,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F8,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F8,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F8,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.433,
+F8,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.438,
+F8,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.708,
+F8,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.721,
+F8,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.753,
+F8,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.757,
+F8,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.441,
+F8,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.447,
+F8,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.712,
+F8,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.723,
+F8,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.753,
+F8,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.760,
+F8,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.592,
+F8,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.595,
+F8,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.779,
+F8,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.784,
+F8,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.800,
+F8,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.814,
+F8,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.547,
+F8,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.550,
+F8,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.762,
+F8,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.768,
+F8,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.791,
+F8,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.796,
+F8,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.537,
+F8,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.539,
+F8,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.761,
+F8,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.767,
+F8,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.790,
+F8,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.795,
+F8,125,Net Delay 'set_net_delay',,7.695,
+F8,126,Net Delay 'set_net_delay',,7.709,
+F9,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F9,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.561,0.000
+F9,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.734,0.000
+F9,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F9,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.940,0.000
+F9,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.052,0.000
+F9,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.095,0.000
+F9,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F9,9,Setup 'CLK_50_B3C',Slow vid2b 100C Model,16.145,0.000
+F9,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.001,0.000
+F9,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.001,0.000
+F9,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.024,0.000
+F9,13,Hold 'CLK_50_B3C',Fast vid2 100C Model,0.045,0.000
+F9,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.090,0.000
+F9,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.146,0.000
+F9,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F9,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.239,0.000
+F9,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.256,0.000
+F9,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.391,0.000
+F9,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.294,0.000
+F9,21,Recovery 'MAIN_CLOCK',Slow vid2b 100C Model,3.308,0.000
+F9,22,Recovery 'CLK_50_B3C',Slow vid2b 100C Model,17.282,0.000
+F9,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.586,0.000
+F9,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.156,0.000
+F9,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.178,0.000
+F9,26,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.181,0.000
+F9,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.206,0.000
+F9,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.472,0.000
+F9,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.518,0.000
+F9,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.455,0.000
+F9,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F9,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F9,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F9,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F9,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F9,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F9,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F9,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F9,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F9,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F9,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F9,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F9,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F9,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F9,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F9,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F9,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F9,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F9,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F9,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F9,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F9,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F9,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F9,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F9,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F9,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F9,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F9,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F9,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F9,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F9,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F9,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F9,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F9,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F9,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F9,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F9,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F9,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F9,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F9,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F9,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F9,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F9,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F9,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F9,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F9,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F9,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F9,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F9,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F9,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F9,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F9,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F9,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F9,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F9,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.669,0.000
+F9,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.789,0.000
+F9,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F9,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F9,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F9,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.336,0.000
+F9,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.458,0.000
+F9,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F9,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F9,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F9,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.509,
+F9,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.584,
+F9,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.719,
+F9,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.763,
+F9,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.701,
+F9,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.707,
+F9,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.513,
+F9,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.587,
+F9,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.719,
+F9,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.763,
+F9,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.703,
+F9,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.708,
+F9,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.636,
+F9,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.687,
+F9,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.786,
+F9,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.811,
+F9,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.769,
+F9,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.780,
+F9,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.595,
+F9,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.660,
+F9,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.765,
+F9,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.794,
+F9,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.752,
+F9,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.760,
+F9,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.591,
+F9,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.655,
+F9,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.765,
+F9,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.796,
+F9,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.750,
+F9,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.757,
+F9,125,Net Delay 'set_net_delay',,7.700,
+F9,126,Net Delay 'set_net_delay',,7.715,
+F10,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F10,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.569,0.000
+F10,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.734,0.000
+F10,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F10,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.955,0.000
+F10,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.011,0.000
+F10,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.421,0.000
+F10,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F10,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.271,0.000
+F10,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F10,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F10,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.015,0.000
+F10,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.066,0.000
+F10,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.088,0.000
+F10,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.146,0.000
+F10,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F10,17,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.248,0.000
+F10,18,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.262,0.000
+F10,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.391,0.000
+F10,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.324,0.000
+F10,21,Recovery 'MAIN_CLOCK',Slow vid2b 100C Model,3.627,0.000
+F10,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.905,0.000
+F10,23,Recovery 'altera_reserved_tck',Slow vid2b 100C Model,61.057,0.000
+F10,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.159,0.000
+F10,25,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.164,0.000
+F10,26,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.164,0.000
+F10,27,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.184,0.000
+F10,28,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.185,0.000
+F10,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.988,0.000
+F10,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.359,0.000
+F10,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F10,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F10,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F10,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F10,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F10,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F10,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F10,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F10,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F10,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F10,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F10,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F10,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F10,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F10,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F10,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F10,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F10,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F10,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F10,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F10,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F10,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F10,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F10,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F10,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F10,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F10,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F10,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F10,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F10,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F10,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F10,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F10,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F10,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F10,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F10,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F10,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F10,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F10,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F10,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F10,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F10,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F10,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F10,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F10,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F10,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F10,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F10,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F10,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F10,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F10,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F10,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F10,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F10,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F10,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.669,0.000
+F10,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.789,0.000
+F10,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F10,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F10,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F10,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.333,0.000
+F10,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.419,0.000
+F10,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F10,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F10,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F10,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.475,
+F10,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.483,
+F10,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.709,
+F10,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.709,
+F10,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.710,
+F10,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.728,
+F10,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.483,
+F10,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.494,
+F10,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.709,
+F10,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.715,
+F10,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.717,
+F10,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.730,
+F10,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.623,
+F10,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.625,
+F10,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.777,
+F10,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.786,
+F10,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.786,
+F10,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.796,
+F10,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.568,
+F10,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.583,
+F10,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.759,
+F10,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.769,
+F10,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.762,
+F10,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.784,
+F10,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.560,
+F10,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.574,
+F10,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.754,
+F10,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.764,
+F10,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.761,
+F10,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.779,
+F10,125,Net Delay 'set_net_delay',,7.701,
+F10,126,Net Delay 'set_net_delay',,7.736,
+F11,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,-0.040,-2.156
+F11,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.314,0.000
+F11,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.726,0.000
+F11,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.866,0.000
+F11,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.522,0.000
+F11,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.043,0.000
+F11,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.046,0.000
+F11,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F11,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.486,0.000
+F11,10,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F11,11,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.001,0.000
+F11,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.021,0.000
+F11,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.066,0.000
+F11,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.090,0.000
+F11,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.145,0.000
+F11,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.172,0.000
+F11,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.238,0.000
+F11,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.504,0.000
+F11,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.395,0.000
+F11,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.282,0.000
+F11,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,6.555,0.000
+F11,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,18.004,0.000
+F11,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.353,0.000
+F11,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.157,0.000
+F11,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.163,0.000
+F11,26,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.175,0.000
+F11,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.194,0.000
+F11,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.323,0.000
+F11,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.503,0.000
+F11,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.128,0.000
+F11,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F11,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F11,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F11,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F11,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F11,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F11,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F11,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F11,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F11,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F11,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F11,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F11,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F11,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F11,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F11,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F11,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F11,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F11,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F11,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F11,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F11,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F11,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F11,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F11,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F11,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F11,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F11,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F11,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F11,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F11,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F11,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F11,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F11,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F11,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F11,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F11,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F11,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F11,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F11,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F11,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F11,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F11,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F11,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F11,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F11,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F11,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F11,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F11,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F11,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F11,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F11,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F11,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F11,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F11,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.680,0.000
+F11,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.792,0.000
+F11,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F11,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F11,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F11,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.342,0.000
+F11,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.427,0.000
+F11,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F11,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F11,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F11,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.550,
+F11,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.589,
+F11,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.685,
+F11,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.732,
+F11,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.676,
+F11,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.742,
+F11,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.556,
+F11,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.591,
+F11,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.689,
+F11,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.733,
+F11,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.678,
+F11,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.742,
+F11,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.674,
+F11,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.690,
+F11,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.748,
+F11,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.793,
+F11,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.739,
+F11,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.792,
+F11,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.634,
+F11,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.647,
+F11,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.722,
+F11,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.777,
+F11,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.707,
+F11,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.775,
+F11,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.628,
+F11,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.643,
+F11,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.721,
+F11,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.777,
+F11,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.705,
+F11,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.772,
+F11,125,Net Delay 'set_net_delay',,7.686,
+F11,126,Net Delay 'set_net_delay',,7.711,
+F23,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,-0.154,-67.257
+F23,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.617,0.000
+F23,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.708,0.000
+F23,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F23,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.982,0.000
+F23,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.024,0.000
+F23,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.145,0.000
+F23,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F23,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,15.966,0.000
+F23,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F23,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F23,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.020,0.000
+F23,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.070,0.000
+F23,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.090,0.000
+F23,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.111,0.000
+F23,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F23,17,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.183,0.000
+F23,18,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.257,0.000
+F23,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.331,0.000
+F23,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.311,0.000
+F23,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,6.996,0.000
+F23,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.725,0.000
+F23,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.166,0.000
+F23,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.169,0.000
+F23,25,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2 100C Model,0.172,0.000
+F23,26,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.194,0.000
+F23,27,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.195,0.000
+F23,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.434,0.000
+F23,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.318,0.000
+F23,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.377,0.000
+F23,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F23,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F23,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F23,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F23,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F23,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F23,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F23,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F23,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F23,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F23,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F23,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F23,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F23,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F23,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F23,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F23,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F23,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F23,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F23,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F23,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F23,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F23,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F23,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F23,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F23,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F23,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F23,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F23,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F23,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F23,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F23,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F23,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F23,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F23,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F23,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F23,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F23,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F23,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F23,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F23,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F23,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F23,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F23,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F23,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F23,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F23,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F23,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F23,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F23,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F23,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F23,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F23,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F23,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F23,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.619,0.000
+F23,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.748,0.000
+F23,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F23,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F23,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F23,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.327,0.000
+F23,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.419,0.000
+F23,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F23,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F23,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F23,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.566,
+F23,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.603,
+F23,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.736,
+F23,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.753,
+F23,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.712,
+F23,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.771,
+F23,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.571,
+F23,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.607,
+F23,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.737,
+F23,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.756,
+F23,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.713,
+F23,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.770,
+F23,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.683,
+F23,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.710,
+F23,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.797,
+F23,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.804,
+F23,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.783,
+F23,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.819,
+F23,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.652,
+F23,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.683,
+F23,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.780,
+F23,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.786,
+F23,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.764,
+F23,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.804,
+F23,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.647,
+F23,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.677,
+F23,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.777,
+F23,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.784,
+F23,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.761,
+F23,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.802,
+F23,125,Net Delay 'set_net_delay',,7.717,
+F23,126,Net Delay 'set_net_delay',,7.732,
+F32,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2b 100C Model,-0.051,-6.066
+F32,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.542,0.000
+F32,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.708,0.000
+F32,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F32,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.663,0.000
+F32,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,2.994,0.000
+F32,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.701,0.000
+F32,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F32,9,Setup 'CLK_50_B3C',Slow vid2b 100C Model,15.321,0.000
+F32,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F32,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F32,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.012,0.000
+F32,13,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.087,0.000
+F32,14,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.092,0.000
+F32,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.111,0.000
+F32,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F32,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.281,0.000
+F32,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.334,0.000
+F32,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.362,0.000
+F32,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.354,0.000
+F32,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,7.493,0.000
+F32,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.738,0.000
+F32,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.037,0.000
+F32,24,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.157,0.000
+F32,25,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.165,0.000
+F32,26,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.175,0.000
+F32,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.203,0.000
+F32,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.571,0.000
+F32,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,1.795,0.000
+F32,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.248,0.000
+F32,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F32,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F32,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F32,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F32,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F32,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F32,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F32,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F32,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F32,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F32,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F32,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F32,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F32,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F32,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F32,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F32,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F32,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F32,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F32,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F32,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F32,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F32,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F32,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F32,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F32,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F32,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F32,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F32,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F32,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F32,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F32,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F32,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F32,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F32,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F32,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F32,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F32,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F32,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F32,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F32,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F32,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F32,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F32,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F32,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F32,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F32,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F32,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F32,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F32,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F32,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F32,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F32,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F32,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F32,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.619,0.000
+F32,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.789,0.000
+F32,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F32,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F32,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F32,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.328,0.000
+F32,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.371,0.000
+F32,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F32,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F32,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F32,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.391,
+F32,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.540,
+F32,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.676,
+F32,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.734,
+F32,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.738,
+F32,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.745,
+F32,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.399,
+F32,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.542,
+F32,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.677,
+F32,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.735,
+F32,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.738,
+F32,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.746,
+F32,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.559,
+F32,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.655,
+F32,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.751,
+F32,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.786,
+F32,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.790,
+F32,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.800,
+F32,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.508,
+F32,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.609,
+F32,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.726,
+F32,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.760,
+F32,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.764,
+F32,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.777,
+F32,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.497,
+F32,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.606,
+F32,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.725,
+F32,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.761,
+F32,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.761,
+F32,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.775,
+F32,125,Net Delay 'set_net_delay',,7.669,
+F32,126,Net Delay 'set_net_delay',,7.730,
+F36,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2b 100C Model,-0.221,-30.372
+F36,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.540,0.000
+F36,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.708,0.000
+F36,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F36,5,Setup 'MAIN_CLOCK',Slow vid2 100C Model,2.677,0.000
+F36,6,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.771,0.000
+F36,7,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,2.919,0.000
+F36,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F36,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.283,0.000
+F36,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F36,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F36,12,Hold 'CLK_50_B3C',Slow vid2 100C Model,0.003,0.000
+F36,13,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.037,0.000
+F36,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.088,0.000
+F36,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.111,0.000
+F36,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F36,17,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.298,0.000
+F36,18,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.317,0.000
+F36,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.334,0.000
+F36,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.329,0.000
+F36,21,Recovery 'MAIN_CLOCK',Slow vid2b 100C Model,6.703,0.000
+F36,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.246,0.000
+F36,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,61.047,0.000
+F36,24,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.167,0.000
+F36,25,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.174,0.000
+F36,26,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2 100C Model,0.181,0.000
+F36,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.182,0.000
+F36,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.323,0.000
+F36,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.707,0.000
+F36,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.437,0.000
+F36,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F36,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F36,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F36,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F36,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F36,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F36,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F36,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F36,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F36,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F36,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F36,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F36,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F36,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F36,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F36,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F36,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F36,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F36,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F36,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F36,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F36,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F36,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F36,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F36,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F36,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F36,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F36,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F36,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F36,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F36,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F36,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F36,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F36,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F36,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F36,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F36,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F36,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F36,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F36,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F36,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F36,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F36,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F36,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F36,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F36,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F36,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F36,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F36,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F36,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F36,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F36,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F36,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F36,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F36,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.618,0.000
+F36,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.743,0.000
+F36,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F36,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F36,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F36,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.328,0.000
+F36,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.371,0.000
+F36,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F36,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F36,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F36,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.555,
+F36,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.564,
+F36,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.699,
+F36,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.716,
+F36,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.664,
+F36,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.730,
+F36,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.560,
+F36,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.567,
+F36,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.703,
+F36,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.718,
+F36,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.666,
+F36,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.731,
+F36,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.669,
+F36,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.678,
+F36,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.764,
+F36,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.779,
+F36,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.744,
+F36,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.793,
+F36,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.645,
+F36,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.646,
+F36,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.742,
+F36,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.752,
+F36,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.723,
+F36,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.774,
+F36,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.641,
+F36,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.644,
+F36,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.739,
+F36,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.751,
+F36,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.718,
+F36,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.776,
+F36,125,Net Delay 'set_net_delay',,7.688,
+F36,126,Net Delay 'set_net_delay',,7.706,
+F37,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2b 100C Model,-0.077,-6.140
+F37,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.425,0.000
+F37,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.708,0.000
+F37,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F37,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.462,0.000
+F37,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.026,0.000
+F37,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,4.543,0.000
+F37,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F37,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,15.817,0.000
+F37,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F37,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F37,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.019,0.000
+F37,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.062,0.000
+F37,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.087,0.000
+F37,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 100C Model,0.111,0.000
+F37,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F37,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.256,0.000
+F37,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.440,0.000
+F37,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.327,0.000
+F37,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.329,0.000
+F37,21,Recovery 'MAIN_CLOCK',Slow vid2b 100C Model,5.992,0.000
+F37,22,Recovery 'CLK_50_B3C',Slow vid2b 100C Model,17.424,0.000
+F37,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,60.852,0.000
+F37,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.148,0.000
+F37,25,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.199,0.000
+F37,26,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.206,0.000
+F37,27,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.239,0.000
+F37,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.817,0.000
+F37,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.619,0.000
+F37,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.320,0.000
+F37,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F37,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F37,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F37,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F37,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F37,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F37,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F37,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F37,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F37,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F37,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F37,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F37,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F37,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F37,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F37,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F37,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F37,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F37,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F37,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F37,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F37,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F37,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F37,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F37,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F37,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F37,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F37,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F37,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F37,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F37,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F37,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F37,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F37,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F37,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F37,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F37,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F37,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F37,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F37,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F37,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F37,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F37,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F37,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F37,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F37,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F37,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F37,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F37,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F37,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F37,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F37,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F37,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F37,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F37,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.618,0.000
+F37,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.744,0.000
+F37,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F37,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F37,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F37,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.328,0.000
+F37,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.464,0.000
+F37,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F37,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F37,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F37,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.568,
+F37,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.602,
+F37,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.688,
+F37,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.717,
+F37,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.679,
+F37,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.691,
+F37,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.573,
+F37,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.604,
+F37,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.692,
+F37,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.718,
+F37,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.684,
+F37,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.694,
+F37,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.683,
+F37,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.702,
+F37,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.766,
+F37,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.778,
+F37,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.766,
+F37,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.768,
+F37,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.648,
+F37,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.672,
+F37,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.745,
+F37,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.762,
+F37,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.737,
+F37,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.753,
+F37,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.643,
+F37,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.668,
+F37,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.742,
+F37,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.761,
+F37,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.736,
+F37,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.749,
+F37,125,Net Delay 'set_net_delay',,7.698,
+F37,126,Net Delay 'set_net_delay',,7.712,
+F38,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,-0.137,-13.697
+F38,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.442,0.000
+F38,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.719,0.000
+F38,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F38,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.512,0.000
+F38,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,2.738,0.000
+F38,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.397,0.000
+F38,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F38,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.310,0.000
+F38,10,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2 100C Model,0.000,0.000
+F38,11,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.001,0.000
+F38,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.047,0.000
+F38,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.066,0.000
+F38,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.089,0.000
+F38,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 0C Model,0.150,0.000
+F38,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F38,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.428,0.000
+F38,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.508,0.000
+F38,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.343,0.000
+F38,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.327,0.000
+F38,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,6.537,0.000
+F38,22,Recovery 'CLK_50_B3C',Slow vid2 100C Model,17.840,0.000
+F38,23,Recovery 'altera_reserved_tck',Slow vid2b 100C Model,61.265,0.000
+F38,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.155,0.000
+F38,25,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.158,0.000
+F38,26,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.187,0.000
+F38,27,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.194,0.000
+F38,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.312,0.000
+F38,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.869,0.000
+F38,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.359,0.000
+F38,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F38,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F38,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F38,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F38,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F38,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F38,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F38,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F38,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F38,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F38,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F38,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F38,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F38,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F38,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F38,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F38,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F38,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F38,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F38,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F38,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F38,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F38,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F38,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F38,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F38,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F38,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F38,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F38,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F38,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F38,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F38,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F38,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F38,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F38,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F38,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F38,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F38,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F38,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F38,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F38,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F38,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F38,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F38,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F38,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F38,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F38,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F38,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F38,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F38,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F38,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F38,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F38,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F38,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F38,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.679,0.000
+F38,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.743,0.000
+F38,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F38,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F38,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F38,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.326,0.000
+F38,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.465,0.000
+F38,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F38,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F38,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F38,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.486,
+F38,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.489,
+F38,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.698,
+F38,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.741,
+F38,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.636,
+F38,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.761,
+F38,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.490,
+F38,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.494,
+F38,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.700,
+F38,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.744,
+F38,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.641,
+F38,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.764,
+F38,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.614,
+F38,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.615,
+F38,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.758,
+F38,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.802,
+F38,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.724,
+F38,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.822,
+F38,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.565,
+F38,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.566,
+F38,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.727,
+F38,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.782,
+F38,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.702,
+F38,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.805,
+F38,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.559,
+F38,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.561,
+F38,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.726,
+F38,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.781,
+F38,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.697,
+F38,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.803,
+F38,125,Net Delay 'set_net_delay',,7.722,
+F38,126,Net Delay 'set_net_delay',,7.730,
+F43,1,Setup 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F43,2,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.478,0.000
+F43,3,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,0.718,0.000
+F43,4,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,0.875,0.000
+F43,5,Setup 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,2.669,0.000
+F43,6,Setup 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,3.018,0.000
+F43,7,Setup 'MAIN_CLOCK',Slow vid2 100C Model,5.125,0.000
+F43,8,Setup 'altera_reserved_tck',Slow vid2 100C Model,13.556,0.000
+F43,9,Setup 'CLK_50_B3C',Slow vid2 100C Model,16.498,0.000
+F43,10,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F43,11,Hold 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.000,0.000
+F43,12,Hold 'MAIN_CLOCK',Fast vid2 100C Model,0.009,0.000
+F43,13,Hold 'CLK_50_B3C',Fast vid2a 0C Model,0.066,0.000
+F43,14,Hold 'altera_reserved_tck',Fast vid2a 0C Model,0.085,0.000
+F43,15,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Fast vid2a 0C Model,0.150,0.000
+F43,16,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Fast vid2a 0C Model,0.173,0.000
+F43,17,Hold 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Fast vid2a 0C Model,0.260,0.000
+F43,18,Hold 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Fast vid2a 0C Model,0.402,0.000
+F43,19,Recovery 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.606,0.000
+F43,20,Recovery 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,1.325,0.000
+F43,21,Recovery 'MAIN_CLOCK',Slow vid2 100C Model,7.483,0.000
+F43,22,Recovery 'CLK_50_B3C',Slow vid2b 100C Model,16.776,0.000
+F43,23,Recovery 'altera_reserved_tck',Slow vid2 100C Model,60.179,0.000
+F43,24,Removal 'altera_reserved_tck',Fast vid2a 0C Model,0.156,0.000
+F43,25,Removal 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Fast vid2a 0C Model,0.172,0.000
+F43,26,Removal 'MAIN_CLOCK',Fast vid2a 0C Model,0.175,0.000
+F43,27,Removal 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Fast vid2a 0C Model,0.209,0.000
+F43,28,Removal 'CLK_50_B3C',Fast vid2a 0C Model,0.342,0.000
+F43,29,Setup Data Delay 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.889,0.000
+F43,30,Setup Data Delay 'CLK_50_B3C',Slow vid2 100C Model,19.430,0.000
+F43,31,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F43,32,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F43,33,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_1',Slow vid2 100C Model,0.091,0.000
+F43,34,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_2',Slow vid2 100C Model,0.091,0.000
+F43,35,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_vco_clk',Slow vid2 100C Model,0.092,0.000
+F43,36,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk',Slow vid2 100C Model,0.092,0.000
+F43,37,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_vco_clk_3',Slow vid2 100C Model,0.092,0.000
+F43,38,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F43,39,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_5',Slow vid2b 100C Model,0.204,0.000
+F43,40,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_6',Slow vid2b 100C Model,0.204,0.000
+F43,41,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_9',Slow vid2b 100C Model,0.204,0.000
+F43,42,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_10',Slow vid2b 100C Model,0.204,0.000
+F43,43,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_2',Slow vid2b 100C Model,0.204,0.000
+F43,44,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_7',Slow vid2b 100C Model,0.204,0.000
+F43,45,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F43,46,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F43,47,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_0',Slow vid2b 100C Model,0.205,0.000
+F43,48,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_1',Slow vid2b 100C Model,0.205,0.000
+F43,49,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_11',Slow vid2b 100C Model,0.205,0.000
+F43,50,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_3',Slow vid2b 100C Model,0.205,0.000
+F43,51,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_4',Slow vid2b 100C Model,0.205,0.000
+F43,52,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_8',Slow vid2b 100C Model,0.205,0.000
+F43,53,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_10',Slow vid2b 100C Model,0.206,0.000
+F43,54,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_3',Slow vid2b 100C Model,0.206,0.000
+F43,55,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_8',Slow vid2b 100C Model,0.206,0.000
+F43,56,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_5',Slow vid2b 100C Model,0.206,0.000
+F43,57,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_6',Slow vid2b 100C Model,0.206,0.000
+F43,58,Minimum Pulse Width 'DDR4A_DQS[2]_IN',Slow vid2 100C Model,0.207,0.000
+F43,59,Minimum Pulse Width 'DDR4A_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F43,60,Minimum Pulse Width 'DDR4A_DQS[6]_IN',Slow vid2 100C Model,0.207,0.000
+F43,61,Minimum Pulse Width 'DDR4A_DQS[7]_IN',Slow vid2 100C Model,0.207,0.000
+F43,62,Minimum Pulse Width 'DDR4B_DQS[0]_IN',Slow vid2 100C Model,0.207,0.000
+F43,63,Minimum Pulse Width 'DDR4B_DQS[3]_IN',Slow vid2 100C Model,0.207,0.000
+F43,64,Minimum Pulse Width 'DDR4B_DQS[4]_IN',Slow vid2 100C Model,0.207,0.000
+F43,65,Minimum Pulse Width 'DDR4B_DQS[5]_IN',Slow vid2 100C Model,0.207,0.000
+F43,66,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_1',Slow vid2b 100C Model,0.207,0.000
+F43,67,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_wf_clk_7',Slow vid2b 100C Model,0.207,0.000
+F43,68,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_wf_clk_9',Slow vid2b 100C Model,0.207,0.000
+F43,69,Minimum Pulse Width 'DDR4A_DQS[0]_IN',Slow vid2 100C Model,0.208,0.000
+F43,70,Minimum Pulse Width 'DDR4A_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F43,71,Minimum Pulse Width 'DDR4A_DQS[4]_IN',Slow vid2 100C Model,0.208,0.000
+F43,72,Minimum Pulse Width 'DDR4A_DQS[5]_IN',Slow vid2 100C Model,0.208,0.000
+F43,73,Minimum Pulse Width 'DDR4B_DQS[1]_IN',Slow vid2 100C Model,0.208,0.000
+F43,74,Minimum Pulse Width 'DDR4B_DQS[2]_IN',Slow vid2 100C Model,0.208,0.000
+F43,75,Minimum Pulse Width 'DDR4B_DQS[6]_IN',Slow vid2 100C Model,0.208,0.000
+F43,76,Minimum Pulse Width 'DDR4B_DQS[7]_IN',Slow vid2 100C Model,0.208,0.000
+F43,77,Minimum Pulse Width 'DDR4B_DQS[8]_IN',Slow vid2 100C Model,0.208,0.000
+F43,78,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F43,79,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_0',Slow vid2 100C Model,0.368,0.000
+F43,80,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F43,81,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F43,82,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_1',Slow vid2 100C Model,0.439,0.000
+F43,83,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_2',Slow vid2 100C Model,0.439,0.000
+F43,84,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_3',Slow vid2 100C Model,0.443,0.000
+F43,85,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_core_usr_clk',Slow vid2 100C Model,0.679,0.000
+F43,86,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_core_usr_clk',Slow vid2 100C Model,0.744,0.000
+F43,87,Minimum Pulse Width 'soc_inst|ddr_a|qsys_top_ddr_a_phy_clk_l_0',Slow vid2 100C Model,1.127,0.000
+F43,88,Minimum Pulse Width 'soc_inst|ddr_b|emif_fm_0_phy_clk_l_0',Slow vid2 100C Model,1.128,0.000
+F43,89,Minimum Pulse Width 'QSFP28_REFCLK_p',Slow vid2 100C Model,3.200,0.000
+F43,90,Minimum Pulse Width 'MAIN_CLOCK',Slow vid2 100C Model,4.326,0.000
+F43,91,Minimum Pulse Width 'CLK_50_B3C',Slow vid2b 100C Model,9.419,0.000
+F43,92,Minimum Pulse Width 'EMIF_REF_CLOCK',Slow vid2 100C Model,14.182,0.000
+F43,93,Minimum Pulse Width 'DDR4B_REFCLK_p',Slow vid2 100C Model,14.184,0.000
+F43,94,Minimum Pulse Width 'altera_reserved_tck',Slow vid2 100C Model,28.401,0.000
+F43,95,Slow vid2 100C Model Max Skew 'set_max_skew',,2.547,
+F43,96,Slow vid2 100C Model Max Skew 'set_max_skew',,2.568,
+F43,97,Slow vid2 100C Model Max Skew 'set_max_skew',,7.732,
+F43,98,Slow vid2 100C Model Max Skew 'set_max_skew',,7.753,
+F43,99,Slow vid2 100C Model Max Skew 'set_max_skew',,15.734,
+F43,100,Slow vid2 100C Model Max Skew 'set_max_skew',,15.742,
+F43,101,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.552,
+F43,102,Slow vid2b 100C Model Max Skew 'set_max_skew',,2.571,
+F43,103,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.734,
+F43,104,Slow vid2b 100C Model Max Skew 'set_max_skew',,7.755,
+F43,105,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.737,
+F43,106,Slow vid2b 100C Model Max Skew 'set_max_skew',,15.743,
+F43,107,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.672,
+F43,108,Fast vid2a 0C Model Max Skew 'set_max_skew',,2.681,
+F43,109,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.786,
+F43,110,Fast vid2a 0C Model Max Skew 'set_max_skew',,7.806,
+F43,111,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.793,
+F43,112,Fast vid2a 0C Model Max Skew 'set_max_skew',,15.802,
+F43,113,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.623,
+F43,114,Fast vid2a 100C Model Max Skew 'set_max_skew',,2.640,
+F43,115,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.762,
+F43,116,Fast vid2a 100C Model Max Skew 'set_max_skew',,7.791,
+F43,117,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.775,
+F43,118,Fast vid2a 100C Model Max Skew 'set_max_skew',,15.783,
+F43,119,Fast vid2 100C Model Max Skew 'set_max_skew',,2.619,
+F43,120,Fast vid2 100C Model Max Skew 'set_max_skew',,2.635,
+F43,121,Fast vid2 100C Model Max Skew 'set_max_skew',,7.760,
+F43,122,Fast vid2 100C Model Max Skew 'set_max_skew',,7.790,
+F43,123,Fast vid2 100C Model Max Skew 'set_max_skew',,15.774,
+F43,124,Fast vid2 100C Model Max Skew 'set_max_skew',,15.780,
+F43,125,Net Delay 'set_net_delay',,7.724,
+F43,126,Net Delay 'set_net_delay',,7.736,

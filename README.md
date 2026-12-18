@@ -44,6 +44,16 @@ Arria 10 GX · oneAPI 2025.0 · SYCL · Quartus Prime Pro 26.1
 
 [Open exhibit](https://dh73.github.io/DemoHall/arria10/platform/) · [Exhibit files](arria10/platform/)
 
+### Qwen4 on Apollo Agilex
+
+Agilex 7 on the Apollo Agilex board · two DDR4 modules · 333 MHz · 32,768 tokens
+
+A 35-billion-parameter model works as a coding agent on one FPGA. Play with what it built, follow a pass through the engine, and see how proofs shaped the hardware.
+
+[![Eight tokens choosing among 256 experts](agilex7/apollo/media/ring.jpg)](https://dh73.github.io/DemoHall/agilex7/apollo/)
+
+[Open exhibit](https://dh73.github.io/DemoHall/agilex7/apollo/) · [Exhibit files](agilex7/apollo/)
+
 ## Themes
 
 Visitors choose Water, Pearl or Silk with the round button in the header. The site remembers the choice; on a first visit it opens in Water, or in Silk if the system is set to dark.

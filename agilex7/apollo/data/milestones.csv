@@ -1,0 +1,11 @@
+date,model,what,value,commit,source_text
+2026-11-18,Qwen3-8B,"first board session, plain writing",4.9 to 5.0 tokens/s,d8df120f,record line: | Plain decoding | 4.9 to 5.0 tokens/s (0.196 s per pass) |
+2026-11-19,Qwen3-8B,32 columns: reading a 128-token prompt and plain writing,175.8 and 5.07 tokens/s,4128dd4d,record line: | 128 | 175.8 | 5.07 | 40.2 | 140.6 |
+2026-11-19,Qwen3-8B,"guesses in the idle columns, writing on twelve prompts",8.69 to 14.94 tokens/s,526b37c1,"commit title: Drafter on the board: 14.94 tok/s on the twelve prompts against 8.69, token for token the same"
+2026-11-19,Qwen3-8B,"weights from both memory modules, twelve prompts",23.70 tokens/s,fb8592e3,"record line: | Twelve prompts, greedy, with the drafter (`logs/x3.log`) | 1,038 tokens in 287 rounds: 3.62 tokens per round, 152.6 ms per round, **23.70 tok/s engine, 23.56 tok/s wall** (slowest reply 16.7, fastest 45.1) |"
+2026-11-25,Qwen3-8B,"32 agent tasks in sequence, retrieval guesses",20.2 tokens/s,d6f0e2a5,"record line: drafter. The serial run on this image (`x32ost`): 2,312 s, 16,012 passes of 141 ms, 20.2 tokens/s, with the"
+2026-11-25,Qwen3-8B,"32 agent tasks in sequence, block drafter",25.5 tokens/s,d6f0e2a5,"record line: | `x32o` | one task after the other, the 32-column tree | 1,829 s | 22 | 25.5 | - |"
+2026-11-26,Qwen3-8B,"second memory port in the fabric, read bandwidth of both modules",37.3 to 41.77 GB/s,4beee862,"record line: | both at once | 0.9214 + 0.9214 | 41.77 GB/s, against 37.3 |"
+2026-11-26,Qwen3-8B,"32 agent tasks in sequence, both modules in the fabric",28.6 tokens/s,a7ab09b9,"commit title: Board record: both DIMMs in the fabric (one agent 1,634 s for the 32 tasks, 28.6 tokens/s, token-identical to the 25th; sixteen conversations 554 s; the queue of 80 in 1,048 s, 90.6 tokens/s; 22 strict)"
+2026-12-05,Qwen4,"first sublayer alone, setup slack at a 3.0 ns clock",-762 ps,9152e1ac,"commit title: Sublayer's unit: three timing fixes after its first fit alone (63,049 ALMs, 313 DSP, 440 RAM blocks; setup -0.762 ns at 3.0 ns)"
+2026-12-07,Qwen4,"first whole layer, setup slack",+3 ps,c50ffac0,"record line: timing met: setup +0.003 ns, hold +0.001 ns; 124,780 ALMs, 481 DSP blocks, 2,031 RAM blocks)."

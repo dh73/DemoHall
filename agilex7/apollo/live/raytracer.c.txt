@@ -1,0 +1,428 @@
+/*
+ * Tiny ray tracer in C.
+ *
+ * Scene: glass / metal / diffuse spheres over a checkerboard ground plane,
+ * gradient sky with a sun glow, soft shadows, depth of field, 4x4
+ * anti-aliasing, gamma correction. Writes a PNG (self-contained encoder,
+ * zlib "stored" deflate blocks -- no external dependencies).
+ *
+ * Build:  gcc -O2 -o raytracer raytracer.c -lm
+ * Run:    ./raytracer out.png
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <stdint.h>
+#include <time.h>
+
+/* ------------------------------------------------------------------ */
+/* vec3                                                               */
+/* ------------------------------------------------------------------ */
+typedef struct { double x, y, z; } vec3;
+
+static vec3 v(double x, double y, double z) { return (vec3){x, y, z}; }
+static vec3 add(vec3 a, vec3 b) { return v(a.x + b.x, a.y + b.y, a.z + b.z); }
+static vec3 sub(vec3 a, vec3 b) { return v(a.x - b.x, a.y - b.y, a.z - b.z); }
+static vec3 mul(vec3 a, vec3 b) { return v(a.x * b.x, a.y * b.y, a.z * b.z); }
+static vec3 scale(vec3 a, double s) { return v(a.x * s, a.y * s, a.z * s); }
+static double dot(vec3 a, vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static double vlen(vec3 a) { return sqrt(dot(a, a)); }
+static vec3 normalize(vec3 a) { double l = vlen(a); return v(a.x / l, a.y / l, a.z / l); }
+static vec3 reflect(vec3 d, vec3 n) { return sub(d, scale(n, 2 * dot(d, n))); }
+static vec3 refract(vec3 u, vec3 n, double eta) {
+    double cos_t = fmin(1.0, dot(scale(n, -1.0), u));
+    double sin_t = sqrt(1.0 - cos_t * cos_t);
+    if (eta * sin_t > 1.0) return v(0, 0, 0); /* TIR */
+    vec3 perp = scale(add(u, scale(n, cos_t)), eta);
+    vec3 par  = scale(n, -sqrt(fabs(1.0 - dot(perp, perp))));
+    return add(perp, par);
+}
+
+/* ------------------------------------------------------------------ */
+/* random                                                             */
+/* ------------------------------------------------------------------ */
+static double randd(void) { return (double)rand() / (double)RAND_MAX; }
+
+static vec3 random_in_unit_sphere(void) {
+    vec3 p;
+    do { p = sub(scale(v(randd(), randd(), randd()), 2.0), v(1, 1, 1)); }
+    while (dot(p, p) >= 1.0);
+    return p;
+}
+static vec3 random_in_unit_disk(void) {
+    vec3 p;
+    do { p = v(2 * randd() - 1, 2 * randd() - 1, 0); }
+    while (dot(p, p) >= 1.0);
+    return p;
+}
+
+/* ------------------------------------------------------------------ */
+/* scene description                                                */
+/* ------------------------------------------------------------------ */
+typedef enum { MAT_LAMBERT, MAT_METAL, MAT_DIELECTRIC } mat_type;
+typedef struct {
+    mat_type type;
+    vec3 albedo;
+    double fuzz;   /* metal roughness */
+    double ior;    /* dielectric index */
+} material;
+
+typedef struct { vec3 center; double radius; material mat; } sphere;
+
+typedef struct { vec3 o, d; } ray;
+
+typedef struct {
+    double t;
+    vec3 p, normal;
+    const material *mat;
+    int front_face;
+    int is_plane;
+} hit;
+
+#define NSPHERES 6
+static sphere spheres[NSPHERES] = {
+    /* big glass ball, center stage */
+    { {0.0, 1.0, 0.0}, 1.0, {MAT_DIELECTRIC, {1, 1, 1}, 0.0, 1.50} },
+    /* gold */
+    { {-2.4, 1.0, 0.6}, 1.0, {MAT_METAL, {0.85, 0.65, 0.28}, 0.0, 0} },
+    /* red rubber */
+    { { 2.4, 1.0, 0.3}, 1.0, {MAT_LAMBERT, {0.75, 0.12, 0.12}, 0, 0} },
+    /* small blue rubber, foreground */
+    { { 1.2, 0.45, 1.9}, 0.45, {MAT_LAMBERT, {0.15, 0.30, 0.75}, 0, 0} },
+    /* small polished steel, foreground */
+    { {-1.3, 0.35, 1.7}, 0.35, {MAT_METAL, {0.65, 0.67, 0.70}, 0.02, 0} },
+    /* green, background */
+    { {-0.8, 0.6, -2.2}, 0.6, {MAT_LAMBERT, {0.20, 0.55, 0.30}, 0, 0} },
+};
+
+static vec3 SUN_DIR = {0, 0, 0}; /* set in main (normalized) */
+
+/* ------------------------------------------------------------------ */
+/* intersection                                                     */
+/* ------------------------------------------------------------------ */
+static int hit_sphere(const ray *r, const sphere *s, double tmin, hit *h) {
+    vec3 oc = sub(r->o, s->center);
+    double a = dot(r->d, r->d);
+    double half_b = dot(oc, r->d);
+    double c = dot(oc, oc) - s->radius * s->radius;
+    double disc = half_b * half_b - a * c;
+    if (disc < 0) return 0;
+    disc = sqrt(disc);
+    double t = (-half_b - disc) / a;
+    if (t < tmin) t = (-half_b + disc) / a;
+    if (t < tmin) return 0;
+    h->t = t;
+    h->p = add(r->o, scale(r->d, t));
+    vec3 outward = scale(sub(h->p, s->center), 1.0 / s->radius);
+    double cosfac = dot(r->d, outward);
+    h->front_face = cosfac < 0;
+    h->normal = h->front_face ? outward : scale(outward, -1.0);
+    h->mat = &s->mat;
+    h->is_plane = 0;
+    return 1;
+}
+
+static const material plane_mat = {MAT_LAMBERT, {1, 1, 1}, 0, 0};
+
+static int hit_plane(const ray *r, double tmin, hit *h) {
+    if (fabs(r->d.y) < 1e-9) return 0;
+    double t = -r->o.y / r->d.y;
+    if (t < tmin) return 0;
+    h->t = t;
+    h->p = add(r->o, scale(r->d, t));
+    h->normal = v(0, 1, 0);
+    h->front_face = 1;
+    h->is_plane = 1;
+    h->mat = &plane_mat;
+    return 1;
+}
+
+static int hit_scene(const ray *r, double tmin, hit *h) {
+    int hit_any = 0;
+    hit tmp;
+    for (int i = 0; i < NSPHERES; i++)
+        if (hit_sphere(r, &spheres[i], tmin, &tmp)) {
+            if (!hit_any || tmp.t < h->t) { *h = tmp; hit_any = 1; }
+        }
+    if (hit_plane(r, tmin, &tmp)) {
+        if (!hit_any || tmp.t < h->t) { *h = tmp; hit_any = 1; }
+    }
+    return hit_any;
+}
+
+/* ------------------------------------------------------------------ */
+/* shading                                                           */
+/* ------------------------------------------------------------------ */
+static vec3 sky(vec3 d) {
+    double t = 0.5 * (d.y + 1.0);
+    vec3 c = add(scale(v(1, 1, 1), 1.0 - t), scale(v(0.42, 0.62, 0.95), t));
+    double glow = pow(fmax(0.0, dot(d, SUN_DIR)), 40.0);
+    return add(c, scale(v(1.0, 0.95, 0.85), 0.35 * glow));
+}
+
+static int checker(vec3 p) {
+    long ix = (long)floor(p.x), iz = (long)floor(p.z);
+    return (int)((ix ^ iz) & 1);
+}
+
+static vec3 shade_lambert(const hit *h) {
+    vec3 n = h->normal;
+    /* shadow ray toward the sun */
+    ray sr = { add(h->p, scale(n, 1e-3)), SUN_DIR };
+    int shadowed = 0;
+    for (int i = 0; i < NSPHERES && !shadowed; i++) {
+        hit t;
+        if (hit_sphere(&sr, &spheres[i], 1e-3, &t)) shadowed = 1;
+    }
+    double sun = shadowed ? 0.0 : 0.80 * fmax(0.0, dot(n, SUN_DIR));
+    double amb = 0.30 * (0.55 + 0.45 * n.y);
+    vec3 albedo;
+    if (h->is_plane)
+        albedo = checker(h->p) ? v(0.85, 0.85, 0.87) : v(0.32, 0.35, 0.40);
+    else
+        albedo = h->mat->albedo;
+    return scale(albedo, amb + sun);
+}
+
+static vec3 color(const ray *r, int depth) {
+    if (depth > 16) return v(0, 0, 0);
+    hit h;
+    if (!hit_scene(r, 1e-3, &h)) return sky(r->d);
+
+    if (h.mat->type == MAT_LAMBERT)
+        return shade_lambert(&h);
+
+    if (h.mat->type == MAT_METAL) {
+        vec3 n = h.normal;
+        vec3 ref = reflect(normalize(r->d), n);
+        ref = add(ref, scale(random_in_unit_sphere(), h.mat->fuzz));
+        if (dot(ref, n) <= 0) return v(0, 0, 0);
+        ray scat = { add(h.p, scale(n, 1e-3)), normalize(ref) };
+        return mul(h.mat->albedo, color(&scat, depth + 1));
+    }
+
+    /* dielectric */
+    vec3 n = h.normal;
+    vec3 unit_dir = normalize(r->d);
+    double eta = h.front_face ? (1.0 / h.mat->ior) : h.mat->ior;
+    double cos_theta = fmin(1.0, dot(scale(n, -1.0), unit_dir));
+    double r0 = pow((1.0 - h.mat->ior) / (1.0 + h.mat->ior), 2);
+    double reflect_prob = r0 + (1.0 - r0) * pow(1.0 - cos_theta, 5);
+    vec3 dir;
+    if (randd() < reflect_prob)
+        dir = reflect(unit_dir, n);
+    else {
+        dir = refract(unit_dir, n, eta);
+        if (dir.x == 0 && dir.y == 0 && dir.z == 0) dir = reflect(unit_dir, n);
+    }
+    ray scat = { add(h.p, scale(n, 1e-3)), dir };
+    return color(&scat, depth + 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* camera                                                           */
+/* ------------------------------------------------------------------ */
+typedef struct {
+    vec3 lookfrom, u, v, w;
+    vec3 lower_left, horizontal, vertical;
+    double aperture, defocus;
+} camera;
+
+static vec3 cross3(vec3 a, vec3 b) {
+    return v(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+
+static void camera_init(camera *c, vec3 lookfrom, vec3 lookat, vec3 vup,
+                        double vfov, double aspect, double aperture, double defocus) {
+    c->lookfrom = lookfrom;
+    c->w = normalize(sub(lookfrom, lookat));
+    c->u = normalize(cross3(vup, c->w));
+    c->v = cross3(c->w, c->u);
+    c->aperture = aperture;
+    c->defocus = defocus;
+    /* viewport placed at the focus distance: same framing, but rays
+       converge on the focal plane (correct depth of field) */
+    double fl = defocus;
+    double h = tan(vfov * 0.5 * M_PI / 180.0);
+    double vh = 2.0 * h * fl;
+    double vw = aspect * vh;
+    c->lower_left = sub(sub(sub(lookfrom, scale(c->u, 0.5 * vw)), scale(c->v, 0.5 * vh)), scale(c->w, fl));
+    c->horizontal = scale(c->u, vw);
+    c->vertical = scale(c->v, vh);
+}
+
+static ray get_ray(const camera *c, double s, double t) {
+    vec3 origin = c->lookfrom;
+    vec3 dir = sub(add(add(c->lower_left, scale(c->horizontal, s)), scale(c->vertical, t)), origin);
+    if (c->aperture > 0) {
+        vec3 rd = scale(random_in_unit_disk(), c->aperture);
+        origin = add(origin, add(scale(c->u, rd.x), scale(c->v, rd.y)));
+        dir = sub(add(add(c->lower_left, scale(c->horizontal, s)), scale(c->vertical, t)), origin);
+    }
+    ray r = { origin, dir };
+    return r;
+}
+
+/* ------------------------------------------------------------------ */
+/* minimal PNG encoder (RGB8, zlib stored blocks)                   */
+/* ------------------------------------------------------------------ */
+static uint32_t crc_table[256];
+static void crc_init(void) {
+    for (int i = 0; i < 256; i++) {
+        uint32_t c = (uint32_t)i;
+        for (int k = 0; k < 8; k++)
+            c = (c & 1) ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+        crc_table[i] = c;
+    }
+}
+
+static uint32_t adler32(const uint8_t *buf, size_t len) {
+    uint32_t a = 1, b = 0;
+    for (size_t i = 0; i < len; i++) {
+        a = (a + buf[i]) % 65521;
+        b = (b + a) % 65521;
+    }
+    return (b << 16) | a;
+}
+static void put_u32(uint8_t *p, uint32_t x) {
+    p[0] = x >> 24; p[1] = x >> 16; p[2] = x >> 8; p[3] = x;
+}
+static void write_chunk(FILE *f, const char *type, const uint8_t *data, size_t len) {
+    uint8_t hdr[8];
+    put_u32(hdr, (uint32_t)len);
+    fwrite(hdr, 1, 4, f);
+    fwrite(type, 1, 4, f);
+    fwrite(data, 1, len, f);
+    uint8_t crcbuf[8];
+    memcpy(crcbuf, type, 4);
+    /* crc over type + data */
+    uint32_t c = 0xFFFFFFFFu;
+    for (size_t i = 0; i < 4; i++)
+        c = (c >> 8) ^ crc_table[(c ^ type[i]) & 0xFF];
+    for (size_t i = 0; i < len; i++)
+        c = (c >> 8) ^ crc_table[(c ^ data[i]) & 0xFF];
+    put_u32(crcbuf + 4, c ^ 0xFFFFFFFFu);
+    fwrite(crcbuf + 4, 1, 4, f);
+}
+
+static int write_png(const char *path, int w, int h, const uint8_t *rgb) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return 0;
+    static const uint8_t sig[8] = {0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A};
+    fwrite(sig, 1, 8, f);
+
+    uint8_t ihdr[13];
+    put_u32(ihdr, (uint32_t)w);
+    put_u32(ihdr + 4, (uint32_t)h);
+    ihdr[8] = 8;  /* bit depth */
+    ihdr[9] = 2;  /* color type: RGB */
+    ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+    write_chunk(f, "IHDR", ihdr, 13);
+
+    /* raw scanlines with filter byte 0 */
+    size_t rawlen = (size_t)h * (1 + (size_t)w * 3);
+    uint8_t *raw = malloc(rawlen);
+    if (!raw) { fclose(f); return 0; }
+    for (int y = 0; y < h; y++) {
+        uint8_t *row = raw + (size_t)y * (1 + (size_t)w * 3);
+        row[0] = 0;
+        memcpy(row + 1, rgb + (size_t)y * w * 3, (size_t)w * 3);
+    }
+
+    /* zlib stream: header + stored deflate blocks + adler32 */
+    size_t cap = 2 + rawlen + (rawlen / 65535 + 2) * 5 + 4;
+    uint8_t *z = malloc(cap);
+    if (!z) { free(raw); fclose(f); return 0; }
+    size_t n = 0;
+    z[n++] = 0x78; z[n++] = 0x9C;
+    size_t off = 0;
+    int first = 1;
+    while (off < rawlen || first) {
+        size_t block = rawlen - off;
+        if (block > 65535) block = 65535;
+        int last = (off + block >= rawlen);
+        z[n++] = last ? 1 : 0;
+        z[n++] = block & 0xFF; z[n++] = (block >> 8) & 0xFF;
+        z[n++] = (~block) & 0xFF; z[n++] = ((~block) >> 8) & 0xFF;
+        memcpy(z + n, raw + off, block);
+        n += block;
+        off += block;
+        first = 0;
+        if (last) break;
+    }
+    uint32_t ad = adler32(raw, rawlen);
+    z[n++] = ad >> 24; z[n++] = (ad >> 16) & 0xFF;
+    z[n++] = (ad >> 8) & 0xFF; z[n++] = ad & 0xFF;
+    write_chunk(f, "IDAT", z, n);
+
+    static const uint8_t empty[1] = {0};
+    write_chunk(f, "IEND", empty, 0);
+    free(raw); free(z);
+    fclose(f);
+    return 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* main                                                             */
+/* ------------------------------------------------------------------ */
+#define W 960
+#define H 600
+#define SAMPLES 4   /* per axis -> 16 rays/pixel */
+
+int main(int argc, char **argv) {
+    const char *out = (argc > 1) ? argv[1] : "render.png";
+    srand(1234);
+    crc_init();
+
+    SUN_DIR = normalize(v(0.7, 1.0, 0.45));
+
+    camera cam;
+    camera_init(&cam,
+                v(3.5, 2.2, 6.5),   /* lookfrom */
+                v(0.0, 0.9, 0.0),   /* lookat   */
+                v(0, 1, 0),         /* vup      */
+                32.0,               /* vfov     */
+                (double)W / H,      /* aspect   */
+                0.06,               /* aperture (DOF) */
+                vlen(sub(v(3.5, 2.2, 6.5), v(0, 1, 0)))); /* focus on glass ball */
+
+    uint8_t *rgb = malloc((size_t)W * H * 3);
+    if (!rgb) return 1;
+
+    clock_t t0 = clock();
+    for (int y = 0; y < H; y++) {
+        for (int x = 0; x < W; x++) {
+            double rr = 0, gg = 0, bb = 0;
+            for (int sy = 0; sy < SAMPLES; sy++) {
+                for (int sx = 0; sx < SAMPLES; sx++) {
+                    double u = (x + (sx + randd()) / SAMPLES) / (W - 1);
+                    double t = 1.0 - (y + (sy + randd()) / SAMPLES) / (H - 1);
+                    ray r = get_ray(&cam, u, t);
+                    vec3 c = color(&r, 0);
+                    rr += c.x; gg += c.y; bb += c.z;
+                }
+            }
+            double inv = 1.0 / (SAMPLES * SAMPLES);
+            rr *= inv; gg *= inv; bb *= inv;
+            /* gamma 2.0 + clamp */
+            rr = sqrt(fmax(0.0, fmin(rr, 0.999)));
+            gg = sqrt(fmax(0.0, fmin(gg, 0.999)));
+            bb = sqrt(fmax(0.0, fmin(bb, 0.999)));
+            size_t idx = ((size_t)y * W + x) * 3;
+            rgb[idx + 0] = (uint8_t)(rr * 255.99);
+            rgb[idx + 1] = (uint8_t)(gg * 255.99);
+            rgb[idx + 2] = (uint8_t)(bb * 255.99);
+        }
+        if ((y % 100) == 0) printf("row %d/%d\n", y, H), fflush(stdout);
+    }
+    printf("rendered in %.2f s\n", (double)(clock() - t0) / CLOCKS_PER_SEC);
+
+    if (!write_png(out, W, H, rgb)) {
+        fprintf(stderr, "failed to write %s\n", out);
+        return 1;
+    }
+    printf("wrote %s (%dx%d)\n", out, W, H);
+    free(rgb);
+    return 0;
+}

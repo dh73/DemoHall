@@ -1,0 +1,18 @@
+text,exercise,tokens,use
+0,accumulate,512,sample inputs for rounding the experts of layers 3 to 40
+1,acronym,512,sample inputs for rounding the experts of layers 3 to 40
+2,affine-cipher,512,sample inputs for rounding the experts of layers 3 to 40
+3,all-your-base,512,sample inputs for rounding the experts of layers 3 to 40
+4,allergies,512,sample inputs for rounding the experts of layers 3 to 40
+5,alphametics,512,sample inputs for rounding the experts of layers 3 to 40
+6,anagram,512,sample inputs for rounding the experts of layers 3 to 40
+7,armstrong-numbers,512,sample inputs for rounding the experts of layers 3 to 40
+8,atbash-cipher,512,sample inputs for rounding the experts of layers 3 to 40
+9,bank-account,512,sample inputs for rounding the experts of layers 3 to 40
+10,beer-song,512,sample inputs for rounding the experts of layers 3 to 40
+11,binary-search-tree,512,sample inputs for rounding the experts of layers 3 to 40
+12,binary-search,512,sample inputs for rounding the experts of layers 3 to 40
+13,binary,512,sample inputs for rounding the experts of layers 3 to 40
+14,bob,512,held out: agreement with the released model (quality.csv, texts 14 to 16)
+15,book-store,512,held out: agreement with the released model (quality.csv, texts 14 to 16)
+16,bottle-song,512,held out: agreement with the released model (quality.csv, texts 14 to 16)

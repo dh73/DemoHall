@@ -1,0 +1,7 @@
+run,utc,lanes,tokens,passes,seconds,boundary,tokens_per_s
+one.1,2026-12-08T01:55:53Z,1,46666,10142,1484.907,sum of pass wall times,31.427
+one.2,2026-12-08T02:21:23Z,1,46666,10142,1484.855,sum of pass wall times,31.428
+one.3,2026-12-08T02:46:53Z,1,46666,10142,1484.86,sum of pass wall times,31.428
+lanes24.1,2026-12-08T03:12:23Z,24,92884,4234,835.91,aggregate wall,111.1
+lanes24.2,2026-12-08T03:26:28Z,24,93617,4265,844.74,aggregate wall,110.8
+lanes24.3,2026-12-08T03:40:43Z,24,93464,4170,830.21,aggregate wall,112.6

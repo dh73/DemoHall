@@ -1,0 +1,481 @@
+width,position,zero_based_rank,token_id,fp32_score_hex,cross_check
+4,0,0,25,4117359c,C and both widths
+4,0,1,198,40fa2586,C and both widths
+4,0,2,17,40f3dfc2,C and both widths
+4,0,3,3296,40f2f6a5,C and both widths
+4,0,4,271,40e386c5,C and both widths
+4,0,5,23,40cba8d0,C and both widths
+4,0,6,220,40ca03f8,C and both widths
+4,0,7,4960,40c97d52,C and both widths
+4,0,8,16,40c7a5f1,C and both widths
+4,0,9,18,40bbb2f0,C and both widths
+4,0,10,19,40ba9504,C and both widths
+4,0,11,15,40b3eb08,C and both widths
+4,0,12,24,40b3c0a0,C and both widths
+4,0,13,21,40b19b9a,C and both widths
+4,0,14,22,40a97664,C and both widths
+4,0,15,14,40a724b7,C and both widths
+4,0,16,20,40a40216,C and both widths
+4,0,17,55241,409fdc5e,C and both widths
+4,0,18,197,409a9780,C and both widths
+4,0,19,318,408fbc45,C and both widths
+4,1,0,271,4103db4e,C and both widths
+4,1,1,16,40eb7a6a,C and both widths
+4,1,2,310,40dc90e8,C and both widths
+4,1,3,1441,40d5709f,C and both widths
+4,1,4,318,40ce11d4,C and both widths
+4,1,5,888,40c6ed59,C and both widths
+4,1,6,33,40c3cf0c,C and both widths
+4,1,7,4808,40bb9243,C and both widths
+4,1,8,369,40b8a6cc,C and both widths
+4,1,9,1137,40b7f745,C and both widths
+4,1,10,2423,40b6008b,C and both widths
+4,1,11,1892,40b487f4,C and both widths
+4,1,12,114086,40b3db22,C and both widths
+4,1,13,23,40b0e459,C and both widths
+4,1,14,417,40b09f7f,C and both widths
+4,1,15,5128,40afdb1b,C and both widths
+4,1,16,1727,40abd6d3,C and both widths
+4,1,17,1822,40ab241d,C and both widths
+4,1,18,641,40aac5d6,C and both widths
+4,1,19,18,40aa27d2,C and both widths
+4,2047,0,248044,4148c637,C and both widths
+4,2047,1,7825,4130f721,C and both widths
+4,2047,2,7170,41208cc7,C and both widths
+4,2047,3,373,41085154,C and both widths
+4,2047,4,15,4101e961,C and both widths
+4,2047,5,17,40fdf840,C and both widths
+4,2047,6,5084,40fd72b3,C and both widths
+4,2047,7,282,40fc72e9,C and both widths
+4,2047,8,71,40f9e7c6,C and both widths
+4,2047,9,14,40f6d85f,C and both widths
+4,2047,10,3966,40e64d34,C and both widths
+4,2047,11,2600,40e462bc,C and both widths
+4,2047,12,445,40e3b050,C and both widths
+4,2047,13,7294,40dfddc6,C and both widths
+4,2047,14,13,40d553b1,C and both widths
+4,2047,15,44,40d4c81e,C and both widths
+4,2047,16,79,40d12428,C and both widths
+4,2047,17,16,40ce633e,C and both widths
+4,2047,18,10,40ccc3f4,C and both widths
+4,2047,19,20,40c91a60,C and both widths
+4,2050,0,1228,419cf062,C and both widths
+4,2050,1,9761,4158913c,C and both widths
+4,2050,2,393,412ca738,C and both widths
+4,2050,3,4101,411a7985,C and both widths
+4,2050,4,593,411a61fd,C and both widths
+4,2050,5,1510,41135edf,C and both widths
+4,2050,6,264,411173b4,C and both widths
+4,2050,7,30492,411060c4,C and both widths
+4,2050,8,12619,410f7526,C and both widths
+4,2050,9,4771,410ec02a,C and both widths
+4,2050,10,6007,410e1ef6,C and both widths
+4,2050,11,641,410bd60c,C and both widths
+4,2050,12,348,410b6fbd,C and both widths
+4,2050,13,2423,410ae1e7,C and both widths
+4,2050,14,1822,410934b2,C and both widths
+4,2050,15,3451,41084125,C and both widths
+4,2050,16,313,41066dcb,C and both widths
+4,2050,17,1716,4105b9da,C and both widths
+4,2050,18,6813,4104e3ab,C and both widths
+4,2050,19,3284,4103fd27,C and both widths
+4,2051,0,33535,41c79895,C and both widths
+4,2051,1,42029,4172f39f,C and both widths
+4,2051,2,68301,416cc3ed,C and both widths
+4,2051,3,20865,416c30c1,C and both widths
+4,2051,4,73332,4161bcb9,C and both widths
+4,2051,5,9761,415e9cf6,C and both widths
+4,2051,6,40822,4153c683,C and both widths
+4,2051,7,79182,413e6816,C and both widths
+4,2051,8,28919,413ba302,C and both widths
+4,2051,9,19794,413ad5e0,C and both widths
+4,2051,10,17396,41392be2,C and both widths
+4,2051,11,12277,4137930b,C and both widths
+4,2051,12,82959,4134a5e3,C and both widths
+4,2051,13,21144,412ef381,C and both widths
+4,2051,14,37785,412c803c,C and both widths
+4,2051,15,24211,412b056b,C and both widths
+4,2051,16,43832,41290acf,C and both widths
+4,2051,17,62,4127096e,C and both widths
+4,2051,18,16691,4124d008,C and both widths
+4,2051,19,12621,4123d05e,C and both widths
+4,2052,0,198,41838c58,C and both widths
+4,2052,1,7620,41754220,C and both widths
+4,2052,2,271,41672ddf,C and both widths
+4,2052,3,1228,4161d4c5,C and both widths
+4,2052,4,593,414da503,C and both widths
+4,2052,5,9261,413c25ad,C and both widths
+4,2052,6,220,413ab0d7,C and both widths
+4,2052,7,9,4139da47,C and both widths
+4,2052,8,641,4134daeb,C and both widths
+4,2052,9,318,4134b562,C and both widths
+4,2052,10,11,4133a7ce,C and both widths
+4,2052,11,348,412e99d5,C and both widths
+4,2052,12,976,412aabf9,C and both widths
+4,2052,13,321,4126f9df,C and both widths
+4,2052,14,67375,4126b31e,C and both widths
+4,2052,15,12619,4126b15b,C and both widths
+4,2052,16,478,4125f6e7,C and both widths
+4,2052,17,63,4122d584,C and both widths
+4,2052,18,26,4120635f,C and both widths
+4,2052,19,30492,411ff2bc,C and both widths
+4,2071,0,361,41b5563a,C and both widths
+4,2071,1,328,41850e94,C and both widths
+4,2071,2,672,41437f36,C and both widths
+4,2071,3,6787,4138e378,C and both widths
+4,2071,4,7797,41304b7c,C and both widths
+4,2071,5,594,412ea09c,C and both widths
+4,2071,6,7018,412cf4fe,C and both widths
+4,2071,7,3919,412b8908,C and both widths
+4,2071,8,2423,412af920,C and both widths
+4,2071,9,9904,4126806d,C and both widths
+4,2071,10,5740,41262cef,C and both widths
+4,2071,11,1407,4125eced,C and both widths
+4,2071,12,8728,41257cef,C and both widths
+4,2071,13,1076,4124cacf,C and both widths
+4,2071,14,29587,411932b7,C and both widths
+4,2071,15,1535,4117d071,C and both widths
+4,2071,16,1001,4117aa33,C and both widths
+4,2071,17,1,4113d2c3,C and both widths
+4,2071,18,1088,41137176,C and both widths
+4,2071,19,43055,41121b3e,C and both widths
+4,2072,0,361,41734870,both widths
+4,2072,1,27,4162e8b0,both widths
+4,2072,2,1,415a3bad,both widths
+4,2072,3,7676,4154113b,both widths
+4,2072,4,1076,414ed5c0,both widths
+4,2072,5,13353,414b1b8b,both widths
+4,2072,6,328,414a6f86,both widths
+4,2072,7,7797,4145b956,both widths
+4,2072,8,9036,4145976d,both widths
+4,2072,9,4787,4143593d,both widths
+4,2072,10,15421,4140192f,both widths
+4,2072,11,4023,413be7ad,both widths
+4,2072,12,3919,413b2fe0,both widths
+4,2072,13,2423,413a48b2,both widths
+4,2072,14,2539,4139ec87,both widths
+4,2072,15,271,4138b44a,both widths
+4,2072,16,9674,413824d6,both widths
+4,2072,17,198,41362286,both widths
+4,2072,18,32075,41356a94,both widths
+4,2072,19,13287,41342db3,both widths
+4,16383,0,735,418059ea,both widths
+4,16383,1,91,417db3a9,both widths
+4,16383,2,11,416fd194,both widths
+4,16383,3,13704,416c7ecc,both widths
+4,16383,4,1321,415fdf36,both widths
+4,16383,5,283,4148f04f,both widths
+4,16383,6,976,414543be,both widths
+4,16383,7,8224,4144be76,both widths
+4,16383,8,28,413d2337,both widths
+4,16383,9,606,4139f807,both widths
+4,16383,10,66854,4138a18c,both widths
+4,16383,11,593,4132b9c1,both widths
+4,16383,12,14,412dff72,both widths
+4,16383,13,11871,41292d64,both widths
+4,16383,14,907,4128d653,both widths
+4,16383,15,466,41272ff3,both widths
+4,16383,16,410,4126140e,both widths
+4,16383,17,43650,412559a6,both widths
+4,16383,18,10938,4124d230,both widths
+4,16383,19,26,41207803,both widths
+4,16384,0,580,41956a66,both widths
+4,16384,1,220,41194c8c,both widths
+4,16384,2,58317,4113b038,both widths
+4,16384,3,2423,41132570,both widths
+4,16384,4,1301,410f9951,both widths
+4,16384,5,1328,410df91f,both widths
+4,16384,6,710,410d76e5,both widths
+4,16384,7,318,4108de37,both widths
+4,16384,8,313,4107d501,both widths
+4,16384,9,5226,4106bd8b,both widths
+4,16384,10,15663,4104ba34,both widths
+4,16384,11,37371,4104053c,both widths
+4,16384,12,478,41038551,both widths
+4,16384,13,729,410167ae,both widths
+4,16384,14,4779,4100d8fc,both widths
+4,16384,15,2612,41004be5,both widths
+4,16384,16,9705,40ff9bfc,both widths
+4,16384,17,295,40ff2ae8,both widths
+4,16384,18,6696,40febf79,both widths
+4,16384,19,378,40fe19b7,both widths
+4,32766,0,333,41b0c40e,both widths
+4,32766,1,2390,417d7987,both widths
+4,32766,2,19455,417259b8,both widths
+4,32766,3,3740,415f03ef,both widths
+4,32766,4,17574,41411dd3,both widths
+4,32766,5,16414,4136b46e,both widths
+4,32766,6,6212,41317ddc,both widths
+4,32766,7,49575,4130c726,both widths
+4,32766,8,434,4130255d,both widths
+4,32766,9,621,4124956e,both widths
+4,32766,10,30715,411e2e74,both widths
+4,32766,11,92599,411dc440,both widths
+4,32766,12,17103,411aa288,both widths
+4,32766,13,220,4119038c,both widths
+4,32766,14,34203,411515da,both widths
+4,32766,15,364,411443ad,both widths
+4,32766,16,672,41109aba,both widths
+4,32766,17,80414,41105a21,both widths
+4,32766,18,6012,410ab3dd,both widths
+4,32766,19,809,4109aa3a,both widths
+4,32767,0,248044,416cf1bf,both widths
+4,32767,1,198,41448d3e,both widths
+4,32767,2,271,41350a8a,both widths
+4,32767,3,248069,4115ae19,both widths
+4,32767,4,63,4111ffa0,both widths
+4,32767,5,13,411147e9,both widths
+4,32767,6,248046,410a29af,both widths
+4,32767,7,17,41072cf8,both widths
+4,32767,8,35,4106cd03,both widths
+4,32767,9,79,4100c036,both widths
+4,32767,10,9992,40f95ead,both widths
+4,32767,11,54,40f61e49,both widths
+4,32767,12,11,40f1db27,both widths
+4,32767,13,65,40f1b620,both widths
+4,32767,14,1710,40eb4733,both widths
+4,32767,15,30,40e95344,both widths
+4,32767,16,220,40e7eeca,both widths
+4,32767,17,51,40e61132,both widths
+4,32767,18,69,40e44f09,both widths
+4,32767,19,3799,40e325f6,both widths
+8,0,0,25,4117359c,C and both widths
+8,0,1,198,40fa2586,C and both widths
+8,0,2,17,40f3dfc2,C and both widths
+8,0,3,3296,40f2f6a5,C and both widths
+8,0,4,271,40e386c5,C and both widths
+8,0,5,23,40cba8d0,C and both widths
+8,0,6,220,40ca03f8,C and both widths
+8,0,7,4960,40c97d52,C and both widths
+8,0,8,16,40c7a5f1,C and both widths
+8,0,9,18,40bbb2f0,C and both widths
+8,0,10,19,40ba9504,C and both widths
+8,0,11,15,40b3eb08,C and both widths
+8,0,12,24,40b3c0a0,C and both widths
+8,0,13,21,40b19b9a,C and both widths
+8,0,14,22,40a97664,C and both widths
+8,0,15,14,40a724b7,C and both widths
+8,0,16,20,40a40216,C and both widths
+8,0,17,55241,409fdc5e,C and both widths
+8,0,18,197,409a9780,C and both widths
+8,0,19,318,408fbc45,C and both widths
+8,1,0,271,4103db4e,C and both widths
+8,1,1,16,40eb7a6a,C and both widths
+8,1,2,310,40dc90e8,C and both widths
+8,1,3,1441,40d5709f,C and both widths
+8,1,4,318,40ce11d4,C and both widths
+8,1,5,888,40c6ed59,C and both widths
+8,1,6,33,40c3cf0c,C and both widths
+8,1,7,4808,40bb9243,C and both widths
+8,1,8,369,40b8a6cc,C and both widths
+8,1,9,1137,40b7f745,C and both widths
+8,1,10,2423,40b6008b,C and both widths
+8,1,11,1892,40b487f4,C and both widths
+8,1,12,114086,40b3db22,C and both widths
+8,1,13,23,40b0e459,C and both widths
+8,1,14,417,40b09f7f,C and both widths
+8,1,15,5128,40afdb1b,C and both widths
+8,1,16,1727,40abd6d3,C and both widths
+8,1,17,1822,40ab241d,C and both widths
+8,1,18,641,40aac5d6,C and both widths
+8,1,19,18,40aa27d2,C and both widths
+8,2047,0,248044,4148c637,C and both widths
+8,2047,1,7825,4130f721,C and both widths
+8,2047,2,7170,41208cc7,C and both widths
+8,2047,3,373,41085154,C and both widths
+8,2047,4,15,4101e961,C and both widths
+8,2047,5,17,40fdf840,C and both widths
+8,2047,6,5084,40fd72b3,C and both widths
+8,2047,7,282,40fc72e9,C and both widths
+8,2047,8,71,40f9e7c6,C and both widths
+8,2047,9,14,40f6d85f,C and both widths
+8,2047,10,3966,40e64d34,C and both widths
+8,2047,11,2600,40e462bc,C and both widths
+8,2047,12,445,40e3b050,C and both widths
+8,2047,13,7294,40dfddc6,C and both widths
+8,2047,14,13,40d553b1,C and both widths
+8,2047,15,44,40d4c81e,C and both widths
+8,2047,16,79,40d12428,C and both widths
+8,2047,17,16,40ce633e,C and both widths
+8,2047,18,10,40ccc3f4,C and both widths
+8,2047,19,20,40c91a60,C and both widths
+8,2050,0,1228,419cf062,C and both widths
+8,2050,1,9761,4158913c,C and both widths
+8,2050,2,393,412ca738,C and both widths
+8,2050,3,4101,411a7985,C and both widths
+8,2050,4,593,411a61fd,C and both widths
+8,2050,5,1510,41135edf,C and both widths
+8,2050,6,264,411173b4,C and both widths
+8,2050,7,30492,411060c4,C and both widths
+8,2050,8,12619,410f7526,C and both widths
+8,2050,9,4771,410ec02a,C and both widths
+8,2050,10,6007,410e1ef6,C and both widths
+8,2050,11,641,410bd60c,C and both widths
+8,2050,12,348,410b6fbd,C and both widths
+8,2050,13,2423,410ae1e7,C and both widths
+8,2050,14,1822,410934b2,C and both widths
+8,2050,15,3451,41084125,C and both widths
+8,2050,16,313,41066dcb,C and both widths
+8,2050,17,1716,4105b9da,C and both widths
+8,2050,18,6813,4104e3ab,C and both widths
+8,2050,19,3284,4103fd27,C and both widths
+8,2051,0,33535,41c79895,C and both widths
+8,2051,1,42029,4172f39f,C and both widths
+8,2051,2,68301,416cc3ed,C and both widths
+8,2051,3,20865,416c30c1,C and both widths
+8,2051,4,73332,4161bcb9,C and both widths
+8,2051,5,9761,415e9cf6,C and both widths
+8,2051,6,40822,4153c683,C and both widths
+8,2051,7,79182,413e6816,C and both widths
+8,2051,8,28919,413ba302,C and both widths
+8,2051,9,19794,413ad5e0,C and both widths
+8,2051,10,17396,41392be2,C and both widths
+8,2051,11,12277,4137930b,C and both widths
+8,2051,12,82959,4134a5e3,C and both widths
+8,2051,13,21144,412ef381,C and both widths
+8,2051,14,37785,412c803c,C and both widths
+8,2051,15,24211,412b056b,C and both widths
+8,2051,16,43832,41290acf,C and both widths
+8,2051,17,62,4127096e,C and both widths
+8,2051,18,16691,4124d008,C and both widths
+8,2051,19,12621,4123d05e,C and both widths
+8,2052,0,198,41838c58,C and both widths
+8,2052,1,7620,41754220,C and both widths
+8,2052,2,271,41672ddf,C and both widths
+8,2052,3,1228,4161d4c5,C and both widths
+8,2052,4,593,414da503,C and both widths
+8,2052,5,9261,413c25ad,C and both widths
+8,2052,6,220,413ab0d7,C and both widths
+8,2052,7,9,4139da47,C and both widths
+8,2052,8,641,4134daeb,C and both widths
+8,2052,9,318,4134b562,C and both widths
+8,2052,10,11,4133a7ce,C and both widths
+8,2052,11,348,412e99d5,C and both widths
+8,2052,12,976,412aabf9,C and both widths
+8,2052,13,321,4126f9df,C and both widths
+8,2052,14,67375,4126b31e,C and both widths
+8,2052,15,12619,4126b15b,C and both widths
+8,2052,16,478,4125f6e7,C and both widths
+8,2052,17,63,4122d584,C and both widths
+8,2052,18,26,4120635f,C and both widths
+8,2052,19,30492,411ff2bc,C and both widths
+8,2071,0,361,41b5563a,C and both widths
+8,2071,1,328,41850e94,C and both widths
+8,2071,2,672,41437f36,C and both widths
+8,2071,3,6787,4138e378,C and both widths
+8,2071,4,7797,41304b7c,C and both widths
+8,2071,5,594,412ea09c,C and both widths
+8,2071,6,7018,412cf4fe,C and both widths
+8,2071,7,3919,412b8908,C and both widths
+8,2071,8,2423,412af920,C and both widths
+8,2071,9,9904,4126806d,C and both widths
+8,2071,10,5740,41262cef,C and both widths
+8,2071,11,1407,4125eced,C and both widths
+8,2071,12,8728,41257cef,C and both widths
+8,2071,13,1076,4124cacf,C and both widths
+8,2071,14,29587,411932b7,C and both widths
+8,2071,15,1535,4117d071,C and both widths
+8,2071,16,1001,4117aa33,C and both widths
+8,2071,17,1,4113d2c3,C and both widths
+8,2071,18,1088,41137176,C and both widths
+8,2071,19,43055,41121b3e,C and both widths
+8,2072,0,361,41734870,both widths
+8,2072,1,27,4162e8b0,both widths
+8,2072,2,1,415a3bad,both widths
+8,2072,3,7676,4154113b,both widths
+8,2072,4,1076,414ed5c0,both widths
+8,2072,5,13353,414b1b8b,both widths
+8,2072,6,328,414a6f86,both widths
+8,2072,7,7797,4145b956,both widths
+8,2072,8,9036,4145976d,both widths
+8,2072,9,4787,4143593d,both widths
+8,2072,10,15421,4140192f,both widths
+8,2072,11,4023,413be7ad,both widths
+8,2072,12,3919,413b2fe0,both widths
+8,2072,13,2423,413a48b2,both widths
+8,2072,14,2539,4139ec87,both widths
+8,2072,15,271,4138b44a,both widths
+8,2072,16,9674,413824d6,both widths
+8,2072,17,198,41362286,both widths
+8,2072,18,32075,41356a94,both widths
+8,2072,19,13287,41342db3,both widths
+8,16383,0,735,418059ea,both widths
+8,16383,1,91,417db3a9,both widths
+8,16383,2,11,416fd194,both widths
+8,16383,3,13704,416c7ecc,both widths
+8,16383,4,1321,415fdf36,both widths
+8,16383,5,283,4148f04f,both widths
+8,16383,6,976,414543be,both widths
+8,16383,7,8224,4144be76,both widths
+8,16383,8,28,413d2337,both widths
+8,16383,9,606,4139f807,both widths
+8,16383,10,66854,4138a18c,both widths
+8,16383,11,593,4132b9c1,both widths
+8,16383,12,14,412dff72,both widths
+8,16383,13,11871,41292d64,both widths
+8,16383,14,907,4128d653,both widths
+8,16383,15,466,41272ff3,both widths
+8,16383,16,410,4126140e,both widths
+8,16383,17,43650,412559a6,both widths
+8,16383,18,10938,4124d230,both widths
+8,16383,19,26,41207803,both widths
+8,16384,0,580,41956a66,both widths
+8,16384,1,220,41194c8c,both widths
+8,16384,2,58317,4113b038,both widths
+8,16384,3,2423,41132570,both widths
+8,16384,4,1301,410f9951,both widths
+8,16384,5,1328,410df91f,both widths
+8,16384,6,710,410d76e5,both widths
+8,16384,7,318,4108de37,both widths
+8,16384,8,313,4107d501,both widths
+8,16384,9,5226,4106bd8b,both widths
+8,16384,10,15663,4104ba34,both widths
+8,16384,11,37371,4104053c,both widths
+8,16384,12,478,41038551,both widths
+8,16384,13,729,410167ae,both widths
+8,16384,14,4779,4100d8fc,both widths
+8,16384,15,2612,41004be5,both widths
+8,16384,16,9705,40ff9bfc,both widths
+8,16384,17,295,40ff2ae8,both widths
+8,16384,18,6696,40febf79,both widths
+8,16384,19,378,40fe19b7,both widths
+8,32766,0,333,41b0c40e,both widths
+8,32766,1,2390,417d7987,both widths
+8,32766,2,19455,417259b8,both widths
+8,32766,3,3740,415f03ef,both widths
+8,32766,4,17574,41411dd3,both widths
+8,32766,5,16414,4136b46e,both widths
+8,32766,6,6212,41317ddc,both widths
+8,32766,7,49575,4130c726,both widths
+8,32766,8,434,4130255d,both widths
+8,32766,9,621,4124956e,both widths
+8,32766,10,30715,411e2e74,both widths
+8,32766,11,92599,411dc440,both widths
+8,32766,12,17103,411aa288,both widths
+8,32766,13,220,4119038c,both widths
+8,32766,14,34203,411515da,both widths
+8,32766,15,364,411443ad,both widths
+8,32766,16,672,41109aba,both widths
+8,32766,17,80414,41105a21,both widths
+8,32766,18,6012,410ab3dd,both widths
+8,32766,19,809,4109aa3a,both widths
+8,32767,0,248044,416cf1bf,both widths
+8,32767,1,198,41448d3e,both widths
+8,32767,2,271,41350a8a,both widths
+8,32767,3,248069,4115ae19,both widths
+8,32767,4,63,4111ffa0,both widths
+8,32767,5,13,411147e9,both widths
+8,32767,6,248046,410a29af,both widths
+8,32767,7,17,41072cf8,both widths
+8,32767,8,35,4106cd03,both widths
+8,32767,9,79,4100c036,both widths
+8,32767,10,9992,40f95ead,both widths
+8,32767,11,54,40f61e49,both widths
+8,32767,12,11,40f1db27,both widths
+8,32767,13,65,40f1b620,both widths
+8,32767,14,1710,40eb4733,both widths
+8,32767,15,30,40e95344,both widths
+8,32767,16,220,40e7eeca,both widths
+8,32767,17,51,40e61132,both widths
+8,32767,18,69,40e44f09,both widths
+8,32767,19,3799,40e325f6,both widths

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Explore Pocket AVR, Afterglow, Ignition and Arty RVV. Watch Pokémon Emerald, ray tracing and Linux run on FPGA boards.">
+<meta name="description" content="Explore Pocket AVR, Afterglow, Ignition, Arty RVV and Qwen4. Watch Pokémon Emerald, ray tracing, Linux and a 35-billion-parameter model run on FPGA boards.">
 <title>DemoHall — Exhibits</title>
 <link rel="stylesheet" href="themes/theme.css">
 <script src="themes/theme.js"></script>
@@ -75,6 +75,13 @@ main{padding-top:clamp(38px,6vw,85px)}.heading{display:flex;align-items:flex-end
 <div class="frame"><a class="photo-link" href="arria10/platform/" aria-label="Open the Arria 10 exhibit"><img src="arria10/platform/media/card.jpg" alt="Two blended copies of a twisted leaf in coral, mint and cream, recorded from the board" width="672" height="378" style="aspect-ratio:16/9;image-rendering:auto" loading="lazy"></a><span class="rail" aria-hidden="true"><i></i></span></div>
 <figcaption class="caption">PCIe capture, from the board</figcaption></figure>
 <dl class="metrics"><div><dt>Toolchain</dt><dd>oneAPI 2025.0</dd></div><div><dt>Host to card</dt><dd>6.5 GB/s</dd></div><div><dt>1080p render</dt><dd>241 frames/s</dd></div></dl>
+</article>
+<article class="feature" aria-labelledby="apollo" style="grid-template-rows:1fr auto">
+<div class="copy"><div class="architecture"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Agilex 7 · Apollo Agilex board</div><h2 id="apollo">Qwen4</h2><p>A 35-billion-parameter agent on one FPGA</p><a class="open" href="agilex7/apollo/">Open exhibit <b aria-hidden="true">→</b></a></div>
+<figure class="gallery" data-light>
+<div class="frame"><a class="photo-link" href="agilex7/apollo/" aria-label="Open Qwen4 on Apollo Agilex"><img src="agilex7/apollo/media/ring.jpg" alt="Eight tokens choose 28 distinct experts on a ring of 256" width="1000" height="686" style="aspect-ratio:1000/686;image-rendering:auto;object-fit:cover;background:#0c1c1d" loading="lazy"></a><span class="rail" aria-hidden="true"><i></i></span></div>
+<figcaption class="caption">Eight tokens choosing among 256 experts</figcaption></figure>
+<dl class="metrics"><div><dt>Reading</dt><dd>47.2 tokens/s</dd></div><div><dt>Writing</dt><dd>16.5 tokens/s</dd></div><div><dt>Context</dt><dd>32,768 tokens</dd></div></dl>
 </article></main>
 <script>
 const oldAnchor = { '#trace': '#instruments', '#architecture': '#architecture' }[location.hash];

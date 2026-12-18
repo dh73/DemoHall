@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Double Pendulum</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #07080f; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  canvas.grabbing { cursor: grabbing; }
+  .ui {
+    position: fixed; left: 0; right: 0; top: 0;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 16px; pointer-events: none;
+    color: #e8eaf6;
+  }
+  .title {
+    font-size: 15px; font-weight: 600; letter-spacing: 0.35em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #7dd3fc, #c084fc, #fb7185);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    opacity: 0.9;
+  }
+  .hint {
+    margin-top: 8px; font-size: 12.5px; letter-spacing: 0.04em;
+    color: rgba(232, 234, 246, 0.45);
+    transition: opacity 1.2s ease;
+  }
+  .hint.hidden { opacity: 0; }
+  .reset {
+    position: fixed; right: 20px; bottom: 20px;
+    pointer-events: auto;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(232,234,246,0.75);
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .reset:hover { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <div class="title">Double Pendulum</div>
+  <div class="hint" id="hint">grab a bob &amp; throw it &nbsp;·&nbsp; double-click to reset</div>
+</div>
+<button class="reset" id="reset">Reset</button>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const hint = document.getElementById('hint');
+
+  // ---------- world ----------
+  let W = 0, H = 0, DPR = 1;
+  let pivot = { x: 0, y: 0 };
+  let L1 = 0, L2 = 0;          // rod lengths (px)
+  const M1 = 1.4, M2 = 1.0;    // masses
+  const G = 1800;              // gravity px/s^2
+  const DAMPING = 0.9995;     // per-substep velocity retention
+
+  // state: angles from vertical (down), angular velocities
+  let th1, th2, w1, w2;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    pivot.x = W / 2;
+    pivot.y = H * 0.34;
+    const s = Math.min(W, H);
+    L1 = s * 0.24; L2 = s * 0.20;
+    buildBackground();
+  }
+
+  function reset() {
+    th1 = Math.PI * 0.62; th2 = Math.PI * 0.98;
+    w1 = 0; w2 = 0;
+    trail.length = 0;
+  }
+
+  // ---------- physics (RK4) ----------
+  function derivs(t1, t2, o1, o2) {
+    const d = t1 - t2;
+    const sd = Math.sin(d), cd = Math.cos(d);
+    const den = 2 * M1 + M2 - M2 * Math.cos(2 * d);
+    const a1 = (-G * (2 * M1 + M2) * Math.sin(t1)
+                - M2 * G * Math.sin(t1 - 2 * t2)
+                - 2 * sd * M2 * (o2 * o2 * L2 + o1 * o1 * L1 * cd))
+               / (L1 * den);
+    const a2 = (2 * sd * (o1 * o1 * L1 * (M1 + M2)
+                + G * (M1 + M2) * Math.cos(t1)
+                + o2 * o2 * L2 * M2 * cd))
+               / (L2 * den);
+    return [o1, o2, a1, a2];
+  }
+
+  function step(dt) {
+    const k1 = derivs(th1, th2, w1, w2);
+    const k2 = derivs(th1 + k1[0]*dt/2, th2 + k1[1]*dt/2, w1 + k1[2]*dt/2, w2 + k1[3]*dt/2);
+    const k3 = derivs(th1 + k2[0]*dt/2, th2 + k2[1]*dt/2, w1 + k2[2]*dt/2, w2 + k2[3]*dt/2);
+    const k4 = derivs(th1 + k3[0]*dt,   th2 + k3[1]*dt,   w1 + k3[2]*dt,   w2 + k3[3]*dt);
+    th1 += dt / 6 * (k1[0] + 2*k2[0] + 2*k3[0] + k4[0]);
+    th2 += dt / 6 * (k1[1] + 2*k2[1] + 2*k3[1] + k4[1]);
+    w1  += dt / 6 * (k1[2] + 2*k2[2] + 2*k3[2] + k4[2]);
+    w2  += dt / 6 * (k1[3] + 2*k2[3] + 2*k3[3] + k4[3]);
+    w1 *= DAMPING; w2 *= DAMPING;
+  }
+
+  function positions() {
+    const x1 = pivot.x + L1 * Math.sin(th1);
+    const y1 = pivot.y + L1 * Math.cos(th1);
+    const x2 = x1 + L2 * Math.sin(th2);
+    const y2 = y1 + L2 * Math.cos(th2);
+    return { x1, y1, x2, y2 };
+  }
+
+  // ---------- interaction ----------
+  let dragging = null;          // 1 or 2 (which bob)
+  let history = [];             // {t, th1, th2} samples while dragging
+  let pointer = { x: 0, y: 0 };
+
+  function bobRadius(which) {
+    const s = Math.min(W, H);
+    return (which === 1 ? 14 : 12) * (s / 700 + 0.55);
+  }
+
+  function hitTest(px, py) {
+    const p = positions();
+    const r1 = bobRadius(1) + 14, r2 = bobRadius(2) + 14;
+    const d2 = Math.hypot(px - p.x2, py - p.y2);
+    const d1 = Math.hypot(px - p.x1, py - p.y1);
+    if (d2 <= r2) return 2;
+    if (d1 <= r1) return 1;
+    return null;
+  }
+
+  // two-link IK: place bob 2 at pointer
+  function solveIK(px, py) {
+    const dx = px - pivot.x, dy = py - pivot.y;
+    let d = Math.hypot(dx, dy);
+    const minD = Math.abs(L1 - L2) + 1e-4, maxD = L1 + L2 - 1e-4;
+    d = Math.max(minD, Math.min(maxD, d));
+    const base = Math.atan2(dy, dx);
+    const cosA = (L1*L1 + d*d - L2*L2) / (2 * L1 * d);
+    const A = Math.acos(Math.max(-1, Math.min(1, cosA)));
+    const cosB = (L1*L1 + L2*L2 - d*d) / (2 * L1 * L2);
+    const B = Math.acos(Math.max(-1, Math.min(1, cosB)));
+    // candidate configurations: elbow left / right
+    const cands = [
+      { s1: base + A, s2: base + A + (Math.PI - B) },
+      { s1: base - A, s2: base - A - (Math.PI - B) },
+    ].map(c => ({
+      t1: c.s1 - Math.PI / 2,
+      t2: c.s2 - Math.PI / 2,
+    }));
+    // pick the one closest to current pose (keeps motion continuous)
+    let best = cands[0], bestDist = Infinity;
+    for (const c of cands) {
+      const dist = angDiff(c.t1, th1) ** 2 + angDiff(c.t2, th2) ** 2;
+      if (dist < bestDist) { bestDist = dist; best = c; }
+    }
+    th1 = best.t1; th2 = best.t2;
+  }
+
+  function angDiff(a, b) {
+    let d = (a - b) % (Math.PI * 2);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  }
+
+  function onDown(e) {
+    const rect = canvas.getBoundingClientRect();
+    const px = e.clientX - rect.left, py = e.clientY - rect.top;
+    pointer.x = px; pointer.y = py;
+    const hit = hitTest(px, py);
+    if (hit !== null) {
+      dragging = hit;
+      w1 = 0; w2 = 0;
+      history = [{ t: performance.now(), th1, th2 }];
+      canvas.classList.add('grabbing');
+      hint.classList.add('hidden');
+      canvas.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    }
+  }
+
+  function onMove(e) {
+    if (dragging === null) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+    if (dragging === 2) {
+      solveIK(pointer.x, pointer.y);
+    } else {
+      th1 = Math.atan2(pointer.x - pivot.x, pointer.y - pivot.y);
+    }
+    const now = performance.now();
+    history.push({ t: now, th1, th2 });
+    // keep ~120ms of history
+    while (history.length > 2 && now - history[0].t > 120) history.shift();
+    e.preventDefault();
+  }
+
+  function onUp(e) {
+    if (dragging === null) return;
+    dragging = null;
+    canvas.classList.remove('grabbing');
+    // throw: angular velocity from recent motion
+    const now = performance.now();
+    while (history.length > 2 && now - history[0].t > 120) history.shift();
+    if (history.length >= 2) {
+      const a = history[0], b = history[history.length - 1];
+      const dt = Math.max((b.t - a.t) / 1000, 1 / 240);
+      w1 = angDiff(b.th1, a.th1) / dt;
+      w2 = angDiff(b.th2, a.th2) / dt;
+      const MAXW = 25;
+      w1 = Math.max(-MAXW, Math.min(MAXW, w1));
+      w2 = Math.max(-MAXW, Math.min(MAXW, w2));
+    }
+    e.preventDefault();
+  }
+
+  canvas.addEventListener('pointerdown', onDown);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onUp);
+  canvas.addEventListener('dblclick', reset);
+  document.getElementById('reset').addEventListener('click', reset);
+  window.addEventListener('resize', resize);
+
+  // ---------- rendering ----------
+  let bg = null;
+  function buildBackground() {
+    bg = document.createElement('canvas');
+    bg.width = Math.round(W * DPR); bg.height = Math.round(H * DPR);
+    const b = bg.getContext('2d');
+    b.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // deep space gradient
+    const g = b.createRadialGradient(W/2, H*0.3, 0, W/2, H*0.5, Math.max(W, H) * 0.9);
+    g.addColorStop(0, '#141a33');
+    g.addColorStop(0.5, '#0b0e1e');
+    g.addColorStop(1, '#05060c');
+    b.fillStyle = g;
+    b.fillRect(0, 0, W, H);
+    // faint stars
+    let seed = 42;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * W, y = rnd() * H, r = rnd() * 1.1 + 0.2;
+      b.globalAlpha = 0.05 + rnd() * 0.2;
+      b.fillStyle = '#aab4ff';
+      b.beginPath(); b.arc(x, y, r, 0, Math.PI * 2); b.fill();
+    }
+    b.globalAlpha = 1;
+    // vignette
+    const v = b.createRadialGradient(W/2, H/2, Math.min(W,H)*0.35, W/2, H/2, Math.max(W,H)*0.75);
+    v.addColorStop(0, 'rgba(0,0,0,0)');
+    v.addColorStop(1, 'rgba(0,0,0,0.55)');
+    b.fillStyle = v;
+    b.fillRect(0, 0, W, H);
+  }
+
+  const trail = [];
+  const TRAIL_MAX = 220;
+
+  function drawRod(x1, y1, x2, y2, alpha) {
+    ctx.lineCap = 'round';
+    // soft glow underlay
+    ctx.strokeStyle = `rgba(148, 163, 255, ${0.10 * alpha})`;
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    // crisp rod
+    const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+    grad.addColorStop(0, `rgba(203, 213, 255, ${0.85 * alpha})`);
+    grad.addColorStop(1, `rgba(148, 163, 255, ${0.65 * alpha})`);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+
+  function drawBob(x, y, r, c1, c2, glow, hovered) {
+    // outer glow
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2);
+    g.addColorStop(0, glow);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill();
+    // body
+    const b = ctx.createRadialGradient(x - r*0.35, y - r*0.35, r*0.1, x, y, r);
+    b.addColorStop(0, c1);
+    b.addColorStop(1, c2);
+    ctx.fillStyle = b;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    // rim
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+    if (hovered) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  function drawTrail() {
+    if (trail.length < 2) return;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 1; i < trail.length; i++) {
+      const t = i / trail.length;
+      const a = trail[i - 1], b = trail[i];
+      // hue drifts along the trail: cyan -> violet -> rose
+      const hue = 190 + t * 130;
+      ctx.strokeStyle = `hsla(${hue}, 85%, 65%, ${t * t * 0.5})`;
+      ctx.lineWidth = 1 + t * 2.5;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+
+  function drawPivot() {
+    ctx.fillStyle = 'rgba(226, 232, 255, 0.9)';
+    ctx.beginPath(); ctx.arc(pivot.x, pivot.y, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(148, 163, 255, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(pivot.x, pivot.y, 10, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // ---------- main loop ----------
+  let last = performance.now();
+  let hover = null;
+
+  function frame(now) {
+    let dt = (now - last) / 1000;
+    last = now;
+    dt = Math.min(dt, 1 / 30);
+
+    if (dragging === null) {
+      // fixed-substep integration for stability
+      const SUB = 4;
+      const h = dt / SUB;
+      for (let i = 0; i < SUB; i++) step(h);
+    }
+
+    const p = positions();
+
+    // trail (only when free or dragging — always looks nice)
+    trail.push({ x: p.x2, y: p.y2 });
+    if (trail.length > TRAIL_MAX) trail.shift();
+
+    // hover highlight when not dragging
+    if (dragging === null) {
+      hover = hitTest(pointer.x, pointer.y);
+      canvas.style.cursor = hover !== null ? 'grab' : 'default';
+    } else {
+      hover = dragging;
+    }
+
+    // draw
+    ctx.clearRect(0, 0, W, H);
+    if (bg) ctx.drawImage(bg, 0, 0, W, H);
+
+    drawTrail();
+    drawRod(pivot.x, pivot.y, p.x1, p.y1, 1);
+    drawRod(p.x1, p.y1, p.x2, p.y2, 1);
+    drawPivot();
+    drawBob(p.x1, p.y1, bobRadius(1), '#bae6fd', '#0ea5e9', 'rgba(56, 189, 248, 0.35)', hover === 1);
+    drawBob(p.x2, p.y2, bobRadius(2), '#f5d0fe', '#a21caf', 'rgba(217, 70, 239, 0.35)', hover === 2);
+
+    requestAnimationFrame(frame);
+  }
+
+  // track pointer for hover even without dragging
+  canvas.addEventListener('pointermove', (e) => {
+    if (dragging !== null) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+  });
+
+  resize();
+  reset();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

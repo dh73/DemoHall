@@ -1,0 +1,15 @@
+block,alms_needed,m20k,dsp_needed,note
+whole design,215043,4028,1569,"fit report of F43: hierarchy root, rounded from 215,043.3; the design summary of the same report says 215,035 needed"
+compute quad 0,29206,956,442,token columns 1 to 4
+compute quad 1,29351,972,442,token columns 5 to 8
+next-token ranking,7550,16,0,eight units inside the quads
+recurrent unit: seven state tiles,37342,309,360,
+recurrent unit: convolution gates and features,35104,180,68,
+index,38043,272,256,
+keys and values,2242,129,0,writer and packer
+expert router,5967,,,router and gates
+scales,3484,483,0,
+sequencer,2081,416,1,
+registers,2317,,,
+memory engine A,629,,0,
+memory engine B,1460,,0,

@@ -1,0 +1,45 @@
+candidate,status,revision,device,groups,negative,setup_ns,hold_ns,minimum_ns,alms,registers,ram_blocks,dsp_blocks,fit_sha256,sta_sha256
+F1,negative slack,,AGFB014R24B2E2V,126,1,-0.017,0.0,-0.017,111948,224496,2211,754,0370fbb29b2b51bc0ca18bb2d2b263fbc862c35fec82bac6a31244034940a4fa,82610324e35adce31b794e0a5e63edd71982742d6d730adec562cbee84a3ff06
+F2,meets timing,,AGFB014R24B2E2V,126,0,0.157,0.0,0.0,113984,273195,2226,754,a57465563e4ca3d2fd8658b8bc17cffaa7a60db8dd7d3f5870b3dc4390063073,11f757e19c8492a4f6bb20409c29ca06e80b12096539f58526bcaebf4e2c4ed2
+F3,no retained STA,,,,,,,,,,,,,
+F4,meets timing,,AGFB014R24B2E2V,126,0,0.056,0.0,0.0,131477,310415,2326,868,28f9dd85288b03d1b1a78ae2d9cf6c3a3b44421938ab6d7e3084b44863c1eb5e,8790cf0020368ec122eb5950b3d2ef9e6022f5a878f462c227ba454c3ecfdf37
+F5,no retained STA,,,,,,,,,,,,,
+F6,no retained STA,,,,,,,,,,,,,
+F7,no retained STA,,,,,,,,,,,,,
+F8,negative slack,,AGFB014R24B2E2V,126,1,-0.149,0.0,-0.149,160979,370311,2622,1124,33227dfc0a0337e0e523beb8feed59582879cf03e649b7a358b866c94f5df14b,a9b8ec176cd99a15a334d23ab28e6cbfc00e8750207d2d87355e254184d4894c
+F9,meets timing,,AGFB014R24B2E2V,126,0,0.0,0.001,0.0,160366,369603,2622,1124,8f00ba5ae84eec8209584614e759763794a01b8df499f697f7ac688bfa8292e2,403554ae973698a008a32d097b7ce4d94ce51eee8cd0a3df77d4a58b4509671a
+F10,meets timing,,AGFB014R24B2E2V,126,0,0.0,0.0,0.0,161274,358593,2622,1124,3fb71edb14175d88d720515c1426ad009ee8d76c8e28953481b338b5f41c447c,c76658be88bd2719369436339576e2bb0ed31fb341e20dbd0925c8e783bb3a4e
+F11,negative slack,,AGFB014R24B2E2V,126,1,-0.04,0.0,-0.04,180664,388002,3072,1124,4493d791de8dc4d1613a45508719eb187ad7086b671ae4efbed7a0fc42109b7c,f31335c73b3a4cb2d95b97f11100b3eda97052d24fc95fd53161426f6844caa3
+F12,no retained STA,,,,,,,,,,,,,
+F13,no retained folder,,,,,,,,,,,,,
+F14,no retained folder,,,,,,,,,,,,,
+F15,no retained folder,,,,,,,,,,,,,
+F16,no retained folder,,,,,,,,,,,,,
+F17,no retained folder,,,,,,,,,,,,,
+F18,no retained STA,,,,,,,,,,,,,
+F19,no retained folder,,,,,,,,,,,,,
+F20,no retained STA,,,,,,,,,,,,,
+F21,no retained STA,,,,,,,,,,,,,
+F22,no retained STA,,,,,,,,,,,,,
+F23,negative slack,,AGFB014R24B2E2V,126,1,-0.154,0.0,-0.154,211319,443434,4023,1566,15e6cb4329f8ff81b13965ac57d18e57299dba3b441d96cabf39a68acd250935,fbc95fac0fd2990779d789b9a5acd5a005530c7ac8d94f8cc149b1636ad4b8a9
+F24,no retained STA,,,,,,,,,,,,,
+F25,no retained folder,,,,,,,,,,,,,
+F26,no retained STA,,,,,,,,,,,,,
+F27,no retained folder,,,,,,,,,,,,,
+F28,no retained STA,,,,,,,,,,,,,
+F29,no retained STA,,,,,,,,,,,,,
+F30,no retained STA,,,,,,,,,,,,,
+F31,no retained STA,,,,,,,,,,,,,
+F32,negative slack,,AGFB014R24B2E2V,126,1,-0.051,0.0,-0.051,211549,468351,4017,1566,eea64067ffe3c14d89dec762b1d4019a9b447d3d4de327ce3946902a41cef86d,32008c3ae8561447daceafe7d90b67faada940b9c51f65eabe0b5050b622c07b
+F33,no retained STA,,,,,,,,,,,,,
+F34,no retained STA,,,,,,,,,,,,,
+F35,no retained STA,,,,,,,,,,,,,
+F36,negative slack,,AGFB014R24B2E2V,126,1,-0.221,0.0,-0.221,211086,444199,4017,1566,273ac051d84159dcde211679942dc7e303fa34d1166653ca39c3d99a800c910c,c11d206c49c77d45cc275a4080be57fd16bde09ef973a82475aa8c0aede6aca5
+F37,negative slack,,AGFB014R24B2E2V,126,1,-0.077,0.0,-0.077,211038,460524,4017,1566,f6650bd779078e68d588e2c0da65a14b110ea15e48d71e8d4e46a5842c842fb2,a33c7084994024d16bc5f1713ec3f26008d8c909bb3bb25478d2e95b97293136
+F38,negative slack,384a9e416e4de55f7176871d55d31170c0c83647,AGFB014R24B2E2V,126,1,-0.137,0.0,-0.137,210135,458928,4017,1566,e98f67487f768d5d98dd03e480a4d4bcfd6db01227bf68bcf6f7966b8f9e47d4,e0e44ea5ce531906ff4f30337f5cb28ea2d83d0aa51e49becca35d07250c6155
+F39,no retained STA,ddca0262e9240e8744dd9766e97ee21c2f8b9e1e,,,,,,,,,,,,
+F40,no retained STA,60d9b6ff0daaee3493e56077419a4ab73900dfb9,,,,,,,,,,,,
+F41,no retained STA,156129f928d7c93f5c9fd824328552c4dda7ac7f,,,,,,,,,,,,
+F42,no retained STA,56d53d81cbc4d55c8ce20fc5f90e491aa1acab54,,,,,,,,,,,,
+F43,selected,d1419be1930c30abadd6ebe481f54ba91afd23f7,AGFB014R24B2E2V,126,0,0.0,0.0,0.0,215035,456242,4028,1569,eda2db900694875c707b496894a907d876c74985eb54f7e8d3d9dc646f1aa798,19e9a80a481d4cac7029637ff4805d07ebe057a75ac4a52e98ea92c4c672e110
+F44,no retained STA,7fedb492f34d5426e29263216cefbeade5d23ec5,,,,,,,,,,,,

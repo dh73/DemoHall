@@ -1,0 +1,12 @@
+item,ns,where,note
+clock period (setup relationship),3.000,,engine clock of memory module B
+clock skew,-0.178,,latch clock path minus launch clock path
+register clock-to-output,0.253,FF_X242_Y92_N32,input register of the second group of four columns
+connection 1,1.279,to LABCELL_X294_Y81_N3,wire
+logic cell,0.091,LABCELL_X294_Y81_N3,0.021 + 0.070; the single level of logic
+connection 2,1.195,to EC_X316_Y62_N0,wire
+data delay,2.818,,sum of the four rows above; wire is 2.474 of it
+clock uncertainty,-0.030,,
+setup time of the block RAM,0.026,EC_X316_Y62_N0,memory of the third column in that group; the report adds it to the required time
+slack,0.000,,3.000 - 0.178 - 2.818 - 0.030 + 0.026; slow corner at 100 degrees C
+slack of the next path,0.001,,

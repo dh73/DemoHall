@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""
+tinyc — a compiler for "tin", a tiny imperative language, targeting
+x86-64 assembly (AT&T syntax, Linux, assembled/linked with gcc).
+
+Language features
+-----------------
+  * integer variables:      let x = 42;   x = x + 1;
+  * arithmetic:             +  -  *  /  %   (and unary -)
+  * comparisons:            <  >  <=  >=  ==  !=   (yield 1 or 0)
+  * control flow:           if (c) { ... } else { ... }
+                            while (c) { ... }
+  * output:                 print(expr);      (prints integer + newline)
+  * comments:               // to end of line
+
+Grammar (informal)
+------------------
+  program    := stmt*
+  stmt       := "let" ID "=" expr ";"
+              | ID "=" expr ";"
+              | "print" "(" expr ")" ";"
+              | "if" "(" expr ")" block ("else" block)?
+              | "while" "(" expr ")" block
+  block      := "{" stmt* "}" | stmt
+  expr       := cmp
+  cmp        := add ( ("<"|">"|"<="|">="|"=="|"!=") add )*
+  add        := mul ( ("+"|"-") mul )*
+  mul        := unary ( ("*"|"/"|"%") unary )*
+  unary      := "-" unary | primary
+  primary    := NUM | ID | "(" expr ")"
+
+Code generation strategy
+------------------------
+Expressions are compiled to a simple stack machine: the result of every
+subexpression ends up in %rax.  For a binary operator we compile the left
+operand, push it, compile the right operand into %rax, pop the left into
+%rcx, then apply the operation.  Variables live in the stack frame at
+negative offsets from %rbp (allocated in source order, function-wide
+scope — no block scoping in this tiny language).
+"""
+
+import sys
+
+KEYWORDS = {"let", "print", "if", "else", "while"}
+
+CMP_OPS = {"<": "setl", ">": "setg", "<=": "setle", ">=": "setge",
+           "==": "sete", "!=": "setne"}
+
+
+# --------------------------------------------------------------------------
+# Tokenizer
+# --------------------------------------------------------------------------
+
+PUNCT = ("==", "!=", "<=", ">=", "<", ">", "=", "+", "-", "*", "/", "%",
+         "(", ")", "{", "}", ";")
+
+
+def tokenize(src):
+    """Return a list of (kind, value) tokens. kind in {NUM, ID, KW, OP, EOF}."""
+    toks = []
+    i, n = 0, len(src)
+    while i < n:
+        c = src[i]
+        if c.isspace():
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if c.isdigit():
+            j = i
+            while j < n and src[j].isdigit():
+                j += 1
+            toks.append(("NUM", int(src[i:j])))
+            i = j
+            continue
+        if c.isalpha() or c == "_":
+            j = i
+            while j < n and (src[j].isalnum() or src[j] == "_"):
+                j += 1
+            word = src[i:j]
+            toks.append(("KW", word) if word in KEYWORDS else ("ID", word))
+            i = j
+            continue
+        for op in PUNCT:
+            if src.startswith(op, i):
+                toks.append(("OP", op))
+                i += len(op)
+                break
+        else:
+            raise SyntaxError(f"unexpected character {c!r} at offset {i}")
+    toks.append(("EOF", None))
+    return toks
+
+
+# --------------------------------------------------------------------------
+# Parser (recursive descent) -> AST as plain tuples
+# --------------------------------------------------------------------------
+
+class Parser:
+    def __init__(self, tokens):
+        self.toks = tokens
+        self.pos = 0
+
+    def peek(self):
+        return self.toks[self.pos]
+
+    def next(self):
+        tok = self.toks[self.pos]
+        self.pos += 1
+        return tok
+
+    def at_op(self, *values):
+        kind, val = self.peek()
+        return kind == "OP" and val in values
+
+    def at_kw(self, *values):
+        kind, val = self.peek()
+        return kind == "KW" and val in values
+
+    def expect_op(self, value):
+        kind, val = self.next()
+        if kind != "OP" or val != value:
+            raise SyntaxError(f"expected {value!r}, got {val!r}")
+
+    def expect_id(self):
+        kind, val = self.next()
+        if kind != "ID":
+            raise SyntaxError(f"expected identifier, got {val!r}")
+        return val
+
+    # -- statements ---------------------------------------------------------
+
+    def parse_program(self):
+        stmts = []
+        while self.peek()[0] != "EOF":
+            stmts.append(self.parse_stmt())
+        return ("program", stmts)
+
+    def parse_stmt(self):
+        if self.at_kw("let"):
+            self.next()
+            name = self.expect_id()
+            self.expect_op("=")
+            expr = self.parse_expr()
+            self.expect_op(";")
+            return ("let", name, expr)
+        if self.at_kw("print"):
+            self.next()
+            self.expect_op("(")
+            expr = self.parse_expr()
+            self.expect_op(")")
+            self.expect_op(";")
+            return ("print", expr)
+        if self.at_kw("if"):
+            self.next()
+            self.expect_op("(")
+            cond = self.parse_expr()
+            self.expect_op(")")
+            then = self.parse_block()
+            els = None
+            if self.at_kw("else"):
+                self.next()
+                els = self.parse_block()
+            return ("if", cond, then, els)
+        if self.at_kw("while"):
+            self.next()
+            self.expect_op("(")
+            cond = self.parse_expr()
+            self.expect_op(")")
+            body = self.parse_block()
+            return ("while", cond, body)
+        # assignment
+        name = self.expect_id()
+        self.expect_op("=")
+        expr = self.parse_expr()
+        self.expect_op(";")
+        return ("assign", name, expr)
+
+    def parse_block(self):
+        if self.at_op("{"):
+            self.next()
+            stmts = []
+            while not self.at_op("}"):
+                if self.peek()[0] == "EOF":
+                    raise SyntaxError("unterminated block")
+                stmts.append(self.parse_stmt())
+            self.expect_op("}")
+            return ("block", stmts)
+        return ("block", [self.parse_stmt()])
+
+    # -- expressions --------------------------------------------------------
+
+    def parse_expr(self):
+        return self.parse_cmp()
+
+    def parse_cmp(self):
+        node = self.parse_add()
+        while True:
+            kind, val = self.peek()
+            if kind == "OP" and val in CMP_OPS:
+                self.next()
+                node = ("cmp", val, node, self.parse_add())
+            else:
+                return node
+
+    def parse_add(self):
+        node = self.parse_mul()
+        while self.at_op("+", "-"):
+            _, op = self.next()
+            node = ("bin", op, node, self.parse_mul())
+        return node
+
+    def parse_mul(self):
+        node = self.parse_unary()
+        while self.at_op("*", "/", "%"):
+            _, op = self.next()
+            node = ("bin", op, node, self.parse_unary())
+        return node
+
+    def parse_unary(self):
+        if self.at_op("-"):
+            self.next()
+            return ("neg", self.parse_unary())
+        return self.parse_primary()
+
+    def parse_primary(self):
+        kind, val = self.next()
+        if kind == "NUM":
+            return ("num", val)
+        if kind == "ID":
+            return ("var", val)
+        if kind == "OP" and val == "(":
+            node = self.parse_expr()
+            self.expect_op(")")
+            return node
+        raise SyntaxError(f"unexpected token {val!r} in expression")
+
+
+# --------------------------------------------------------------------------
+# Code generator: AST -> x86-64 AT&T assembly
+# --------------------------------------------------------------------------
+
+class Compiler:
+    def __init__(self):
+        self.out = []          # emitted text lines
+        self.offsets = {}      # variable name -> byte offset from %rbp
+        self.nlocals = 0
+        self.label_count = 0
+        self.uses_printf = False
+
+    def emit(self, line=""):
+        self.out.append("\t" + line if line else "")
+
+    def new_label(self, prefix):
+        self.label_count += 1
+        return f".L{prefix}{self.label_count}"
+
+    # -- variables ----------------------------------------------------------
+
+    def alloc(self, name):
+        if name not in self.offsets:
+            self.nlocals += 1
+            self.offsets[name] = -8 * self.nlocals
+        return self.offsets[name]
+
+    # -- expressions: result always left in %rax --------------------------
+
+    def compile_expr(self, node):
+        tag = node[0]
+        if tag == "num":
+            self.emit(f"movq ${node[1]}, %rax")
+        elif tag == "var":
+            off = self.alloc(node[1])
+            self.emit(f"movq {off}(%rbp), %rax")
+        elif tag == "neg":
+            self.compile_expr(node[1])
+            self.emit("negq %rax")
+        elif tag == "bin":
+            _, op, left, right = node
+            self.compile_expr(left)
+            self.emit("pushq %rax")
+            self.compile_expr(right)
+            self.emit("movq %rax, %rcx")
+            self.emit("popq %rax")          # %rax = left, %rcx = right
+            if op == "+":
+                self.emit("addq %rcx, %rax")
+            elif op == "-":
+                self.emit("subq %rcx, %rax")
+            elif op == "*":
+                self.emit("imulq %rcx, %rax")
+            elif op == "/":
+                self.emit("cqto")            # sign-extend %rax into %rdx
+                self.emit("idivq %rcx")      # quotient -> %rax
+            elif op == "%":
+                self.emit("cqto")
+                self.emit("idivq %rcx")
+                self.emit("movq %rdx, %rax")  # remainder -> %rax
+        elif tag == "cmp":
+            _, op, left, right = node
+            self.compile_expr(left)
+            self.emit("pushq %rax")
+            self.compile_expr(right)
+            self.emit("movq %rax, %rcx")
+            self.emit("popq %rax")
+            self.emit(f"cmpq %rcx, %rax")
+            self.emit(f"{CMP_OPS[op]} %al")
+            self.emit("movzbq %al, %rax")    # 0/1 result, zero-extended
+        else:
+            raise AssertionError(f"unknown expr node {tag!r}")
+
+    # -- statements ----------------------------------------------------------
+
+    def compile_block(self, node):
+        for stmt in node[1]:
+            self.compile_stmt(stmt)
+
+    def compile_stmt(self, stmt):
+        tag = stmt[0]
+        if tag == "let":
+            _, name, expr = stmt
+            self.alloc(name)                 # reserve slot first
+            self.compile_expr(expr)
+            self.emit(f"movq %rax, {self.offsets[name]}(%rbp)")
+        elif tag == "assign":
+            _, name, expr = stmt
+            if name not in self.offsets:
+                raise SyntaxError(f"assignment to undeclared variable {name!r}")
+            self.compile_expr(expr)
+            self.emit(f"movq %rax, {self.offsets[name]}(%rbp)")
+        elif tag == "print":
+            self.uses_printf = True
+            self.compile_expr(stmt[1])
+            self.emit("leaq .LC0(%rip), %rdi")
+            self.emit("movq %rax, %rsi")
+            self.emit("xorl %eax, %eax")     # no vector regs for printf
+            self.emit("call printf")
+        elif tag == "if":
+            _, cond, then_blk, else_blk = stmt
+            self.compile_expr(cond)
+            self.emit("cmpq $0, %rax")
+            if else_blk is None:
+                end = self.new_label("else")
+                self.emit(f"je {end}")
+                self.compile_block(then_blk)
+                self.emit(f"{end}:")
+            else:
+                else_l = self.new_label("else")
+                end = self.new_label("endif")
+                self.emit(f"je {else_l}")
+                self.compile_block(then_blk)
+                self.emit(f"jmp {end}")
+                self.emit(f"{else_l}:")
+                self.compile_block(else_blk)
+                self.emit(f"{end}:")
+        elif tag == "while":
+            _, cond, body = stmt
+            top = self.new_label("while")
+            end = self.new_label("endw")
+            self.emit(f"{top}:")
+            self.compile_expr(cond)
+            self.emit("cmpq $0, %rax")
+            self.emit(f"je {end}")
+            self.compile_block(body)
+            self.emit(f"jmp {top}")
+            self.emit(f"{end}:")
+        else:
+            raise AssertionError(f"unknown stmt node {tag!r}")
+
+    # -- whole program -------------------------------------------------------
+
+    def compile(self, ast):
+        _, stmts = ast
+        # We must know nlocals before emitting the prologue, so do a dry
+        # pass that only allocates variable slots.
+        self.alloc_pass(stmts)
+        frame = 16 * ((self.nlocals + 1) // 2)
+
+        # Compile the body first so we know whether printf is needed,
+        # then prepend the data section.
+        self.out = []
+        self.emit("pushq %rbp")
+        self.emit("movq %rsp, %rbp")
+        self.emit(f"subq ${frame}, %rsp")
+        for stmt in stmts:
+            self.compile_stmt(stmt)
+        self.emit("xorl %eax, %eax")
+        self.emit("movq %rbp, %rsp")
+        self.emit("popq %rbp")
+        self.emit("ret")
+        body = self.out
+        self.out = []
+
+        header = [".section .rodata"]
+        if self.uses_printf:
+            header += [".LC0:", '\t.string "%d\\n"']
+        header += [".text", ".globl main", "main:"]
+        footer = ['.section .note.GNU-stack,"",@progbits']
+        return "\n".join(header + body + footer) + "\n"
+
+    def alloc_pass(self, stmts):
+        """First pass: assign stack slots to every `let` (in source order)."""
+        for stmt in stmts:
+            if stmt[0] == "let":
+                self.alloc(stmt[1])
+            elif stmt[0] in ("if", "while"):
+                self.alloc_pass(stmt[2][1])
+                if stmt[0] == "if" and stmt[3] is not None:
+                    self.alloc_pass(stmt[3][1])
+
+
+# --------------------------------------------------------------------------
+# Driver
+# --------------------------------------------------------------------------
+
+def main(argv):
+    if len(argv) < 2:
+        print(f"usage: {argv[0]} INPUT.tin [-o OUTPUT.s]", file=sys.stderr)
+        return 1
+    src_path = argv[1]
+    out_path = None
+    if "-o" in argv:
+        out_path = argv[argv.index("-o") + 1]
+
+    with open(src_path) as f:
+        source = f.read()
+
+    try:
+        ast = Parser(tokenize(source)).parse_program()
+        asm = Compiler().compile(ast)
+    except SyntaxError as e:
+        print(f"tinyc: {e}", file=sys.stderr)
+        return 1
+
+    if out_path:
+        with open(out_path, "w") as f:
+            f.write(asm)
+        print(f"tinyc: wrote {out_path}", file=sys.stderr)
+    else:
+        sys.stdout.write(asm)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

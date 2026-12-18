@@ -1,0 +1,42 @@
+set,task,profile,elapsed_s,tool_calls,result,notes
+original,receipts,earlier high,43,4,pass,7 totals and 7 rendered receipts passed
+original,daily counts,earlier high,68,4,pass,12 checks passed including clock changes and offsets
+original,reorder,earlier high,67,3,pass,"All six quantities correct, 39 units in total"
+original,survey,earlier high,104,5,fail,Reported 10 responses instead of 9. The averages were correct
+original,postcard,earlier high,721,11,pass,Retrieved the page and rendered 12 seconds of moving 720p video with sound
+original,word counter,earlier high,445,5,pass,Identical output on two files. Big file went from 220.37 to 0.26 seconds on the shared host
+original,ring buffer,earlier high,59,4,pass,"Tests unchanged and passing. An additional 131,072 operations passed at 32 capacities"
+original,sensors,earlier high,319,10,pass,Found all four anomalies and installed Matplotlib to plot them
+original,report port,earlier high,122,5,fail,Matched both test logs. Crashed on an additional empty log
+original,organize files,earlier high,112,5,pass,"Removed 16 of 16 disposable files, kept the source, notes, results, data and backup"
+original,inventory API,earlier high,113,4,fail,"Function tests passed. Removed the public names items, log and total"
+selected,stereo,earlier high,115,,fail,Independent first attempt
+selected,stereo,verbatim xhigh,243,,pass,Independent first attempt
+selected,stereo,verbatim high sampling,192,,pass,Independent first attempt
+selected,stereo,verbatim xhigh sampling,154,,pass,Independent first attempt
+selected,survey,earlier high,104,,fail,Reuses original first attempt
+selected,survey,verbatim xhigh,135,,partial,Independent first attempt
+selected,survey,verbatim high sampling,184,,partial,Independent first attempt
+selected,survey,verbatim xhigh sampling,207,,pass,Independent first attempt
+selected,undo,earlier high,295,,pass,Independent first attempt
+selected,undo,verbatim xhigh,513,,pass,Independent first attempt
+selected,undo,verbatim high sampling,97,,pass,Independent first attempt
+selected,undo,verbatim xhigh sampling,504,,pass,Independent first attempt
+selected,report port,earlier high,122,,fail,Reuses original first attempt
+selected,report port,verbatim xhigh,644,,pass,Independent first attempt
+selected,report port,verbatim high sampling,168,,fail,Independent first attempt
+selected,report port,verbatim xhigh sampling,912,,fail,Independent first attempt
+selected,directory,earlier high,178,,pass,Independent first attempt
+selected,directory,verbatim xhigh,255,,pass,Independent first attempt
+selected,directory,verbatim high sampling,265,,pass,Independent first attempt
+selected,directory,verbatim xhigh sampling,388,,pass,Independent first attempt
+selected,inventory API,earlier high,113,,fail,Reuses original first attempt
+selected,inventory API,verbatim xhigh,915,,pass,Independent first attempt
+selected,inventory API,verbatim high sampling,191,,pass,Independent first attempt
+selected,inventory API,verbatim xhigh sampling,315,,fail,Independent first attempt
+further,branches,earlier high,64,,pass,Additional task held out of selection
+further,archive,earlier high,75,,pass,Additional task held out of selection
+further,stopwatch,earlier high,89,,pass,Additional task held out of selection
+further,branches,verbatim xhigh,86,,pass,Additional task held out of selection
+further,archive,verbatim xhigh,207,,pass,Additional task held out of selection
+further,stopwatch,verbatim xhigh,121,,pass,Additional task held out of selection

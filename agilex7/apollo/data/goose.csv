@@ -1,0 +1,12 @@
+request,task,turn,prompt_tokens,reused,completion_tokens,finish,server_s,first_s,tool
+1,killer-sudoku-helper,0,1518,0,50,tool_calls,32.99,30.37,tree
+2,isogram,0,1518,1517,50,tool_calls,1.95,0.12,tree
+3,killer-sudoku-helper,1,1611,1568,58,tool_calls,3.63,0.96,shell
+4,isogram,1,1607,1449,40,tool_calls,5.39,3.90,shell
+5,killer-sudoku-helper,2,3486,1669,299,tool_calls,59.25,40.42,write
+6,isogram,2,2242,1647,123,tool_calls,18.62,12.71,write
+7,killer-sudoku-helper,3,3812,3785,51,tool_calls,3.19,0.69,shell
+8,isogram,3,2388,2365,48,tool_calls,2.78,0.63,shell
+9,killer-sudoku-helper,4,4245,3863,191,tool_calls,18.54,8.83,shell
+10,isogram,4,2892,2436,316,stop,28.80,10.25,
+11,killer-sudoku-helper,5,4504,4436,566,stop,33.31,1.57,

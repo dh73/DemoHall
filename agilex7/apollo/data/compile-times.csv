@@ -1,0 +1,17 @@
+build,step,wall,seconds
+F1,full compile,3:05:06,11106
+F2,full compile,3:53:11,13991
+F4,full compile,4:59:57,17997
+F8,full compile,5:25:36,19536
+F9,full compile,4:12:00,15120
+F10,compile resumed from its saved state,5:04:51,18291
+F11,full compile,5:20:30,19230
+F23,compile resumed from its saved state,5:23:50,19430
+F32,full compile,5:18:55,19135
+F36,full compile,3:58:18,14298
+F37,"placement and routing again, same netlist, more placement effort",3:20:09,12009
+F37,timing analysis,4:53.21,293.21
+F37,bitstream assembly,3:01.75,181.75
+F37,clock-crossing check,3:37.11,217.11
+F38,full compile,4:10:37,15037
+F43,full compile,4:25:33,15933

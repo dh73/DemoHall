@@ -1,0 +1,576 @@
+QWEN4 ON APOLLO AGILEX     /     DEMOHALL                     DECEMBER 2026
+Field guide to the measurements
+
+Open index.html in the parent folder. All graphics and media work locally.
+The tables describe retained experiments. The exhibit performs arithmetic
+on those observations. No board, model server or network is required to
+explore them. To check the files, run the following in the exhibit folder.
+
+    sha256sum -c data/SHA256SUMS
+
+A digest identifies bytes. It does not certify their scientific interpretation.
+The underlying weights, compiler database, raw sessions, personal workspaces,
+native solver models and solver binaries are outside this exhibit.
+
+
+01     Platform
+
+Board             Terasic Apollo Agilex, Altera Agilex 7 AGFB014R24B2E2V
+Image             F43, 3 ns nominal fabric clock, placement seed 3
+Tools             the vendor compiler for the device, version 26.1 build 110; an RTL simulator
+Text target       Qwen4-35B-A3B, 40 layers, 248320 output rows
+CPU comparison    Ryzen 7 1700X, 8 threads, no GPU, Ollama 0.40.21
+Agent             Goose 1.59.0 on the workstation, text-only developer tools
+
+ApolloLLM source revisions
+    Exhibit snapshot  91718398c440e0b8e55235a6cd4fb867afafa525
+    FPGA inputs       d1419be1930c30abadd6ebe481f54ba91afd23f7
+    Exchange host     bbb449dba905b3ed6209f30fe0a63a5275d957c8
+    F10 RTL           b84249ed4d049798425d90de524999eb8abf3caf
+
+SHA-256 identities
+    F43 HPS debug SOF
+    433e66a07ea4874776fee66ba6450b89a9e877d4c43919c725e7b4bb2fbe63dd
+    GGUF used for the board preparation
+    daea797ee6a0390bb39e5326cc8655400d2adaff038a9ef663991723546af1f5
+    Ollama Q4_K_M model, qwen4:35b-a3b
+    2590105c1e3ff8b0af8a47323af2ad954b1d4d547ff93b56ec765f9967d397cd
+
+The snapshot matches 77 recorded compiler inputs. Matching sources need not
+produce a timing-identical recompile. The cited frequencies, utilization,
+126 timing groups and 151 paired crossing checks belong to the retained fit.
+The CDC report flags five previously identified timed clock pairs. Both
+worst slacks round to 0.000 ns. No guard band is implied.
+
+Primary experiment descriptions in that snapshot
+    demo/qwen4-2026-12-05/board_whole_layer_and_exit.txt
+    demo/qwen4-2026-12-12/README.md
+    demo/qwen4-2026-12-12/F43.md
+    demo/qwen4-2026-12-12/briefs/README.md
+    formal/QWEN4.md
+
+Dates in folder names are series labels. The dated first whole-layer
+board record reports 7 December, 17:42 to 17:49 UTC. The early image had
+three timing misses in host memory. The later timing-qualified image and
+the end-to-end F43 measurements have separate identities.
+
+
+02     Which time is being measured?
+
+http.csv
+    A pair of rows per request, in recorded order. The prompt hash identifies
+    raw input bytes. Score the four pairs that both finished by length.
+    The held14, held15 and held16 rows ended early and remain visible.
+    real = Port, data = Data, ref = Refactor, bug = Bug fix.
+    Both clients used greedy decoding, seed 1 and identical requested lengths.
+
+    t0       submit request
+    t1       first streamed text
+    t2       end of stream
+    first_text_s = t1 - t0                roundtrip_s = t2 - t0
+
+    Sum t2 - t0 separately for each platform. Divide the CPU total by the
+    Apollo total to recover 4.82x. Drop one pair at a time for the sensitivity
+    range. The four pairs are neither independent replicates of a single run
+    nor a random sample. The suffix rate counts 384 - 4 = 380 tokens.
+    Both deployments used the same prompts but restored different prefixes
+    and returned different output text on each pair. The individual prompt
+    views retain the measured cache state from the original sequence.
+
+    One-time load estimates add 696.00 s on Apollo and 235.58 s on the CPU.
+    They model a simple sum, without measuring cache repopulation or overlap.
+    For the first request this gives 754.71 s versus 486.19 s. The CPU then
+    wins. For all four the sum is 929.91 s versus 1362.54 s. Apollo then wins.
+    CPU comparison scope is specific to this computer and software stack.
+    The 1.105x bound in the outlook is 233.91 / 211.66 at fixed time to first
+    text and zero remaining stream time. It covers this four-request mix.
+
+build-speeds.csv
+    Reading and writing speeds of F4, F9, F10 and F43 on the same four
+    prompts, for every host setting tried on each build. The chart in chapter
+    5 shows, for F4 and F9, the fastest setting (tags, quad); for F10 and
+    F43 the release comparison, which is also in device.csv. The four digest
+    columns hash the generated IDs per prompt: F9, F10 and F43 agree, F4
+    differs.
+
+compile-times.csv
+    Wall time of each compile of the thirteen timed builds, from the time
+    stamps kept beside each build. F10 and F23 resumed a compile from its
+    saved state. F37 reran placement and routing on the netlist of F36,
+    then timing analysis, bitstream assembly and the clock-crossing check.
+
+milestones.csv
+    The dated steps of chapter 5 before the final build. Each row quotes
+    the line of the board record, or the commit title, that holds the
+    number; the commit is in changes.csv.
+
+device.csv
+    Recorded token IDs on the two FPGA images. One prefill per image and
+    workload is repeated on three policy rows. Count prefill just once.
+    Sum counts, then divide by summed wall seconds. Example for F43
+    adaptive decoding, 384 / 23.249196 = 16.52 tokens/s. The four prompts
+    contain 15154 input tokens here, 15151 in the HTTP test because of token
+    boundaries. These prompts helped tune the policy. There is no held-out
+    generalization claim. Hashes cover output IDs packed as little-endian
+    unsigned 32-bit integers. All six configurations agree per workload.
+
+passes.csv
+    F43 only. Each of the 835 rows is a target pass. The root is a zero-based
+    position. The pass ordinal starts at 1 for each workload and policy.
+    output_progress is the next root minus this one, using the requested
+    endpoint for the last pass. Stripes identify issued slots without output.
+    Stopping can leave a valid guess beyond the requested length. Adaptive
+    accepted 212 of 317 guesses on 174 passes. Two accepted guesses lay
+    beyond the endpoint. Thus 174 + 212 - 2 = 384 output tokens.
+    The probability inequality in the exhibit compares renewal rates for
+    two local choices with equal per-probe cost. It illustrates how a
+    conditional hit probability enters the decision. It does not implement
+    the complete scheduler or prove that its choices are globally optimal.
+
+
+03     Traces and the memory bound
+
+routes.csv
+    Eight distinct zero-based expert IDs for each position in one layer.
+    These are the C reference choices on text 14, zero-based layer 10, with
+    the fitted 27-bit delta path. The map uses rows and columns of 16 for
+    display. The axes do not correspond to physical FPGA coordinates.
+    Per-group fetches = number of distinct IDs in the union of its rows.
+    The shared expert is separate. Summing these unions across the trace
+    gives 4096, 2428 and 1799 for aligned groups of 1, 4 and 8.
+    Source route stream SHA-256
+    2407ead2db1ad112ea5e1e7fab35754406f140e3b7fa9793fb87ae395da77d67
+
+positions.csv and window.csv
+    A different, 32768-position input on the F43 board. Each target pass is
+    assigned to the 256-position bin containing its root, including partial
+    passes across a boundary. Sum actual positions to recover the denominator.
+    A_read_beats and B_read_beats count returned read beats. B_write_beats
+    counts accepted writes. Unsigned 32-bit deltas were taken per pass.
+    Read bytes = 64 A_read_beats + 72 B_read_beats. MB, GB and TB are decimal.
+    Target clocks exclude predictor feed. The total includes both. Wall
+    seconds include CPU mask checking. The two-client trial ran separately.
+    Subtracting separately rounded TB labels can lose 0.01 TB.
+
+    For the eight-column run, N = 32768, A = 138742444837, B = 184673167901.
+    At most one read beat can return per engine clock on each port.
+    The two instances in rtl/eng_top.sv each count a Boolean pop_beat
+    once per rising edge in rtl/mem_eng.sv. Widths are in rtl/eng_pkg.sv.
+    The host reads CSR_RDBEATS, CSR_WRBEATS and CSR_ABEATS in sw/src/engine.cpp.
+
+    At 3 ns per clock, the number of clocks for these reads is at least
+    max(A,B). The implied rate ceiling is N / (3e-9 max(A,B)).
+    At rate x the read demands are 64 A x / N and 72 B x / N bytes/s.
+    For x = 64 they are 17.34 and 25.97 GB/s. The latter exceeds 24.00.
+    The nominal 45.33 GB/s sum and the separately observed 41.77 GB/s probe
+    are different quantities. This bound makes no claim that the engine
+    is continuously waiting for memory or that more bandwidth would deliver
+    a proportional speedup. It describes the same placement and work.
+
+ranks.csv
+    All 20 returned ranks for 12 sampled positions at each width. Hex words
+    are the raw FP32 bit patterns. The C check is limited to positions
+    0 through 2071 inclusive. Full-window comparison used the 655360 ordered
+    (token ID, score word) pairs in each hardware run. The same SHA-256 in
+    window.csv covers the original ordered Q4 top text records at each width.
+    Boundary samples alone cannot reproduce that full digest. The 697480
+    exchange comparisons belong to a separate test, including 320 scores
+    checked on a branch run in isolation. These sets must not be added.
+
+quality.csv
+    Texts 14, 15 and 16 provide 511 next-token comparisons each. The total
+    rows already aggregate the three texts. Compare fitted_db26 and fitted_db27.
+    top1_equal counts matches to a BF16 teacher. KL uses natural logs and
+    teacher probabilities as weights. Delta NLL is the change in negative log
+    likelihood for the actual following text token. Alert fields refer to
+    this C experiment. Blank cells mean unavailable. The layer-36 variants
+    used the observed errors for selection. The public layers 2 through 39
+    control has different early layers and embeddings. It is not a timing run.
+
+
+04     Logic and verification
+
+proofs.csv
+    268 selected targets across 14 exported systems and several revisions.
+    Names and zero-based indices bind targets to the digests of the exported
+    models. The model format is shown under the generic name VMT.
+    Another popular tool, release 2026.09, one iteration,
+    model export, clock clk, reset rst, zero VALID parents.
+    The one-iteration run produced exports for analysis. Solver speed rankings
+    would require different experimental controls. In-house formal tool executable SHA-256
+    123dc0371b60e46f733de171c61fee807c5a7a2fe878804db0611ccd33d7fa42
+
+    For the initial predicate I, transition relation T, target P and
+    one-step certificate J, check I => J, J and T => J', J => P.
+    The corresponding k-step obligations cover the initial prefixes and
+    every k-step extension under the same model assumptions. Joint induction
+    keeps the strengthening properties in the proof. A replayed cover
+    exhibits an execution. A safety proof alone permits indefinite stalls.
+    UNSAT20 identifies an assertion with log evidence for the base and step
+    and a successful certificate replay. SAT10-cover and SAT10-violation
+    identify replayed witnesses of opposite significance. Times are solver
+    and checker CPU and elapsed seconds from retained runs. A blank checker
+    time means there was no separately timed certificate process.
+
+    For the recorded jlaunch2 assertion a_no_collision, TARGET is 0.
+    With the exported model as MODEL, the retained command pattern is
+    (command name generic)
+
+        prove --list MODEL
+        prove --threads 1 --prop 0 --candidate-kind 3 -v --witness OUT MODEL
+        prove --threads 1 --prop 0 --check-candidate-proof OUT MODEL
+
+    That dispatch proof kept control, arbitrary instruction words and
+    14 abstract datapath blocks. It used three retained lemmas and a
+    620-clause relative IC3 invariant. This scope differs from QIX1 alone.
+    The original port violation in jedge and the repair in jedge2 are
+    distinct models. Their candidate depths were 4 and 2. jfine used 1.
+    These four exports omit the candidate option on covers. The other ten
+    used --no-relations, candidate depth 1 and --bmc on covers instead.
+    The arithmetic packing proof predates the RTL change. In jwpack two
+    run-list RAM responses are free. jcredit43 cuts the read command,
+    burst length and stale bit. jdrain43 retains the command queue.
+    jlayout85 through jtail85b describe page and host operation contracts.
+    The records cannot establish whole-system equivalence, physical timing
+    or a property of external memory contents.
+
+
+05     Agent trials
+
+goose.csv
+    Two overlapping Goose agents against one F43 endpoint. One server request
+    at a time. The 11 requests account for nine actual tool calls, two final
+    responses and 1792 generated tokens. Original tests in the workspaces
+    matched separate judge copies. The server durations exclude tool work.
+    Agent elapsed times overlapped and must not be summed as server time.
+
+tasks.csv
+    Original, selected and further are different evaluation sets. Evaluate
+    original exactly once for 8 / 11. The three early failures appear again
+    as baselines on the selected set. Partial earns no complete pass.
+    The original agent ran at high effort. The verbatim profiles also changed
+    history handling. The two sampling variants requested temperature 1,
+    top-p 0.95 and top-k 20. The other runs left sampling to the server.
+    Durations are rounded per task. The earlier selected rows add to 927 s,
+    approximately 928 s in the run summary. The six verbatim xhigh rows sum
+    to 2705 s. Blank call counts are unreported. The directory, stopwatch and
+    audio examples come from separate trials, outside the 11-task score.
+
+parallel.csv and exercises.csv
+    Historical measurements on earlier images. The 200 parallel tool-choice
+    requests were scored with the BFCL AST checker. The checker did not run
+    the requested calls. F4 did not report value warnings. The F9 guard trial
+    changed layer 36 scaling and repeated the same requests. One verdict
+    changed, on parallel_71. The two-sided sign test conditions on the one
+    discordant pair. Either direction is equally extreme, giving p = 1.
+    This small count cannot establish equivalence.
+    In exercises.csv the F9 final run has 20 tasks. The greedy, copy and off
+    runs each revisit three tasks under different generation policies.
+    A later pass is a separate attempt. The original 19 / 20 stays unchanged.
+
+06     This page
+
+story.js       Generated from routes.csv, positions.csv, passes.csv, days.csv,
+               exam.csv and the per-pass board logs of the four prompts.
+Race           The "bug" prompt, 128 tokens. Each token appears at the end of
+               the pass that produced it. Pass times are the sum of the logged
+               steps, scaled to the recorded wall time (a factor below 1.004).
+Time by step   Means over 1,888 prompt passes of eight tokens, and 238 and 445
+               generation passes of four and one tokens, on F43.
+Memory bound   Prompt positions divided by the read beats of the busier port at
+               one beat per 3 ns clock: 59.15 tokens/s with eight columns. Port
+               shares are beats over target clocks. B includes its writes.
+exam.csv       Twenty Python exercises. F9 image. CPU: Ollama 0.40.21, public
+               4-bit model; thread count of these runs not recorded. Seconds are
+               agent time of the retained runs; CPU attempts lost to server
+               outages are left out. The agents could see the tests; the judge
+               used an untouched copy. Instructions differ between the two runs.
+Index times    4.515 ms and 16.761 ms are medians of 1,176 four-column passes
+               with and without the index unit, on F9.
+Qwen3 speeds   32 graded agent tasks in sequence, 25 and 26 November and
+               8 December.
+
+07     Media and credits
+
+live/          Files written by Qwen4 on 17 December 2026 through Goose 1.59 on
+               F43, unchanged. One attempt per request, default settings, no
+               network inside the container. The .run.js files hold the thinking,
+               tool calls, results and answers of the same runs. Text
+               timestamps have a resolution of one second. A tool call is logged
+               when complete, so the replay spreads its text evenly over the time
+               it took. Minutes count from launch to exit of the agent.
+Sessions       Times are from the launch of Goose to its exit (start and end
+               stamps of each session); tool calls are counted in the session
+               log; tokens written are the sum of the output tokens the server
+               reported for the model calls; lines are counted in the file.
+               Solar system: 328.3 s, 2 calls, 5,725 tokens. The eight periods
+               in its page (0.2408, 0.6152, 1, 1.8808, 11.862, 29.457, 84.011,
+               164.79 years) agree with the sidereal periods of the NASA
+               planetary fact sheet at the precision shown.
+               Double pendulum: 441.9 s, 2 calls, 7,607 tokens, 401 lines.
+               Ray tracer: launched 20:53:50 UTC on 17 December; render.png was
+               written at 21:28:59, 35:09 later; the session ended at 21:48:17.
+               The next session (square wave) started at 21:33:50, so the last
+               14 minutes shared the board. 31 calls, 428 lines. The two bugs:
+               a plane hit without a material (a crash it traced with the
+               address sanitizer) and a PNG checksum written from the wrong
+               offset (found by recomputing the checksum).
+               Square wave: 1,011.7 s, 3 calls, 4,719 tokens, 338 lines.
+Compiler demo  live/compiler.run.js, compiler.files.js, tinyc.py.txt. Recorded on
+               18 December 2026 on F43, one attempt, default settings. 14:23 on the
+               board after a wait of 4:56 for the board, 11 model calls, 13 tool
+               calls. "Our test" was written after the run and never shown to the
+               model: six values, compared with a Python computation of the same
+               program, 6 of 6 equal. Its compiler and both programs ran in a
+               container without network.
+Hard task      The RISC-V request ran in two sessions on F43 on 18 December 2026.
+               First session, default reasoning: 8,310 prompt and 24,458 reasoning
+               tokens end the window; continued with "Please continue.", 8,372 and
+               24,396 tokens end it again, without a tool call. The
+               reference output comes from our own interpreter of the same 85
+               words. Second attempt: low reasoning setting, 30 tool calls,
+               45:46 from launch to the final answer. Its output differs from the
+               reference. Repairing subtraction and the branch on greater-or-equal
+               in a copy of its emulator gives the reference output plus one line
+               feed; that test ran in a container without network.
+               Continuation: the second session was resumed at 15:06:45 UTC
+               with one message (quoted beside the replay). The model first
+               answered after 12 minutes of reading its own history, made 80
+               tool calls: 2 reads, 1 edit of the trace switch and 77 edits of
+               the same three branch lines, 39 to unsigned and 38 back to
+               signed. The last line of the output alternated between 9bbc7c7b
+               (1,100 of 1,536 cells differ from the reference) and 6fa1ad5d
+               (884 differ); the reference ends in 21a0712e. Subtraction was
+               not changed. We stopped the worker at 16:04:53 UTC, after 58:08.
+               Replay: live/riscv.run.js, both turns; tool calls of turn 1 are
+               timed by the terminal record, turn 2 by the size of the session
+               log sampled once a second. The banner of the client is removed.
+Code steps     "How it was done, in code": excerpts of four source files at the
+               revision that ran the layer-by-layer simulation, cut by line
+               number, text unchanged (generator: check/refcode.py; file digests
+               in data/refcode.js). The simulated design is the experimental one
+               with 16 columns: one pass of 16 tokens and one of a single token,
+               110,829,540 clocks, 29 h 24 min of simulator time.
+Records        Each section ends with the tables and files behind its numbers.
+               Speed: the four F43 adaptive rows of device.csv, 15,154 tokens in
+               320.76 s and 384 tokens in 23.25 s. Exercises: sums of exam.csv,
+               5,000 s and 16,510 s. Requests: the four scored pairs of http.csv,
+               233.91 s and 1,126.96 s. Memory: sums of positions.csv at width 8.
+others.csv     Published single-user speeds of the same model on other machines,
+               each with its source, read at the source on 18 December 2026. They
+               are their authors' measurements under their own conditions, not a
+               controlled comparison. Apollo's memory figure, 45.3 GB/s, is 72 + 64
+               bytes per 3 ns tick; the RTX 4090 figure is computed from 384 lanes
+               at 21 Gbit/s. Ratios per GB/s divide the listed speed by that figure.
+Model card     Taken from the published card of Qwen4-35B-A3B. "Not fine-tuned":
+               no gradient training of the weights by this project.
+RISC-V demo    Shown in the gallery as not solved. Its thumbnail marks in red the
+               1,100 of 1,536 cells in which the two printed pictures differ.
+found-by.csv   What each kind of check found, as far as retained records document
+               it. Not a census: faults found by daily simulation against the C
+               reference were fixed as found and never counted. The rule bodies in
+               "Six rules that carry the design" are verbatim from the exported
+               models (rules.js, assertions.csv).
+tool/          Screens of the vendor compiler on the fresh compile described
+               under worst-path.csv, taken on 18 December 2026 and cropped to the
+               view (no window title, no console). die.png: the layout view, final
+               placement, cells coloured by hierarchy. Cells found per colour: 104,630 and 105,543 (the
+               two groups of four columns), 372,418 (recurrent unit), 179,033
+               (index and attention), 31,633 (program, control, results), 13,121
+               (memory streams), 24,123 (SoC and memory bridges). timing.png,
+               path-table.png, path-wave.png: the timing analyser's report of the
+               slowest setup path of the engine clock, clock rows folded.
+               unit-*.png: the pixels of one colour of die.png each, nothing
+               added, so the page can light a unit at its real cells. The dashed
+               line of the slowest path is placed with a linear map from chip
+               sites to pixels (x = 2.158 X + 96.5, y = 4.29 (211 - Y) + 91),
+               fitted on block RAM sites of the fit report of the build on the
+               board (die.js): 309 of 309 sites of the state tiles, 82 of 82 of
+               the convolution, 950 of 956 and 893 of 956 of the two groups of
+               columns land on a pixel of their unit's colour.
+worst-path.csv Read on 18 December 2026 from the timing report of a fresh compile of
+               the same source revision with the same seed. That compile reproduces
+               the retained reports of the final build: the same utilisation in
+               every figure quoted on the page, the same slack of every clock, the
+               same slowest path at the same three sites. The digest of its raw
+               programming file differs from the one on the board, so board
+               measurements stay attached to the original file. Tool views on the
+               page are of this fresh compile.
+calibration.csv  The 17 recorded Goose conversations of Qwen4 on Exercism exercises
+               (Python track) whose first 512 tokens were used when the weights
+               were rounded. Texts 0 to 13 (7,168 tokens) gave the second moments
+               of the inputs of the routed experts, for layers 3 to 40: codes are
+               chosen column by column so that the error of a column is taken up
+               by the columns behind it, and the row scale is refitted (the sweep
+               of GPTQ, damping 0.1). Experts of layers 1 and 2 and every other
+               matrix: rows rounded with the scale of least squared error, no
+               data. Inside the 512 tokens are the request, the model's first
+               tool calls, INSTRUCTIONS.md and the start of the test file; no
+               assistant turn writes code. Texts 14 to 16 were held out.
+qwen3-refits.csv  The 32 tasks of the earlier Qwen3-8B engine, graded after the
+               first and the second refit: 22 and 19 answers in the required
+               form; a further 2 and 4 held the expected value inside a longer
+               reply and count as not solved. Same board image, same runtime,
+               greedy, 1,024 reasoning tokens. Elapsed 1,866 and 2,289 s.
+blocks.csv     "whole design 215,043" is the partition table of the fit report
+               (215,043.3 logic cells needed); its usage summary rounds the same
+               design to 215,035, the figure used on the page.
+Reading paths  Five chapters. A path opens some of them and folds the others; a link
+               such as index.html#path-numbers opens the page on a path. Reading
+               times on the cards are estimates.
+ARM cores      The processor sees a window of 1 GiB in memory module B, served by
+               the logic through the bridge from processor to FPGA; Linux was
+               booted with 976 MiB of it. Both module sockets are memory
+               interfaces of the FPGA. Correction: build F4, the same image and 64
+               tokens, one thread against four, four columns. Index: build F9,
+               1,176 sparse passes of four columns per condition on a prompt of
+               6,759 tokens, same 64 output tokens. No run with all arithmetic on
+               the cores exists.
+Hero ring      Expert fetches of layer 11 over 512 positions of the C reference
+               trace at 1, 4 and 8 tokens per pass: 4,096, 2,428 and 1,799. The
+               shared expert is not counted.
+13 builds      Slack and slowest path from the 13 retained timing reports of
+               builds F1 to F44. Twelve different source sets (F36 and F37 share
+               one). Compile times are those of the retained logs: 3 h 05 to
+               5 h 25. Designs before F1 are not counted.
+Is it the chip  A separate plain completion on F43, not one of the demos. The
+               clock counts are read from counters in the logic, the load line is
+               the loader's own. This is evidence, not an attestation: nothing is
+               signed by the chip.
+ring.jpg       A frame of the ring of experts in chapter "See it: tokens
+               choosing experts", used on the DemoHall front page.
+preview.jpg    The image shown when the page is shared: the same ring,
+               drawn by eye.js from data/story.js, first pass of eight tokens:
+               64 choices, 28 experts read.
+board.webp     Photo of the Apollo Agilex module by Terasic, Figure 1-1 of
+               the module's user manual (rev B), cut out with the photo's own
+               mask. Product page:
+               https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1278
+
+Typography     DM Sans, copyright 2014 The DM Sans Project Authors.
+               Variable font from Google Fonts, ofl/dmsans.
+               https://github.com/google/fonts/tree/main/ofl/dmsans
+               SIL Open Font License 1.1 in the DemoHall repository
+               at assets/licenses/DMSans-OFL.txt.
+Design         DemoHall visual system and locally drawn diagrams.
+Data           ApolloLLM, December 2026 measurements and verification records.
+
+
+FORMAL CHAPTER, 17 DECEMBER 2026
+
+Rule count        250 different rules. assertions.csv has 283 rows because the
+                  33 rules on division and square root ran in two file formats.
+                  7 of the 250 belong to an experimental rank filter.
+Digit curves      Processor time of the unrolled comparisons (records divide and
+                  root). Both were unfinished on 17 December: 14 of 27 digits
+                  after 4,606 s, 20 of 26 after 3,199 s. They are not proofs.
+Digit-step proof  1.1 to 1.2 s of processor time per run and format.
+First division    another popular tool, 17 November. Running sum 1.44 s. Product form
+                  undetermined after 702.8 s, bound 9.
+Index bound       80,885 s wall (25,368 s processor) alone, 0.75 s wall with
+                  three more rules. Different load on a shared computer.
+Clock chain       1,205,236 1,173,106 1,126,749 1,117,533 1,109,243 1,100,843.
+                  Ten passes in simulation, four-column build.
+Not counted       A search on a visibility memory of 65,536 bits returned safe
+                  after 325,273 s; the records hold no passing second check. The
+                  port of 65,536 words of 128 bits is a separate open target.
+After the freeze  18 December, 00:15 UTC: second check passed for 184 rules on
+                  one 36-row multiply-add column, k = 1. |acc| <= n * 2^25 after
+                  n <= 1,024 beats, n * 2^23 if both inputs fit 16 bits. Not in
+                  the charts. Operand origin in a whole inference is open.
+Stored program    18 slices cover 31,320 instruction places of three pages:
+                  180 rules, 36 replayed covers, one flipped bit per word
+                  detected. Stored reference and comparator only.
+Support graph     Union of the unsatisfiable cores logged for the step queries,
+                  one run per group, the bit-level run for division and root,
+                  depth 2 for the pass controller. 197 of 250 steps cite another
+                  rule, 558 distinct dependencies, 79 in circles of up to nine.
+                  Sufficient support; neither minimal nor necessary.
+Growth fit        Least squares of log2(cumulative processor time) on the digit,
+                  17 December sample. Division digits 2 to 14, factor 1.9686,
+                  R2 0.991. Root digits 8 to 20, factor 1.9773, R2 0.992. A
+                  proven digit is an intermediate step, not a final certificate.
+Proof times       3,732 safe verdicts, processor time of the search without the
+                  second check. Tail estimate 1.10 (Hill, largest 373); 0.95 and
+                  0.87 for 187 and 746, so no power law is claimed.
+Tool names        Generic in this exhibit, also inside quoted commit titles.
+Archive count     3,732 safe verdicts cover 3,731 distinct pairs of model hash
+                  and target. The short export pass of another popular tool
+                  proved 275 of the pairs and left 3,456 undetermined.
+Selections        17 December: 250 rule instances in 18 groups, 283 rows in 20
+                  certificate runs, 50 covers. An older selection of 268
+                  targets from 14 exports is a separate set.
+Late scores       At most 21 pushes after the aggregate almost-full flag, reached
+                  by a replayed trace.
+Theorems          theory.js states one theorem per proof group. data/rules.js
+                  holds the rule text from the harness, abbreviated, and the
+                  figures of the bit-level run for division and root.
+Lemma library     56 model and configuration rows, 169 property entries, 116
+                  negative controls with replayed counterexamples (114 distinct
+                  labels). Abstract models; some for an earlier, smaller size.
+Engine marks      A dot means the method ran in a successful Apollo proof. It
+                  does not mean that the proof needed it.
+Late scores       Controller proof: at most 21 per almost-full interval, for
+                  free flags. Queue proofs assume at most 24.
+
+Review            18 December: the operator of the formal tool reviewed an earlier
+                  revision against the certificates, logs and sources. After
+                  that the numbers of the chapter were recomputed from the
+                  tables in data/ and reread in the logs: rule and group counts,
+                  support, traces, archive statistics, the seven recordings, the
+                  index bound and its archived search, the lemma table, the
+                  product, rounding and merge figures, the column proof after
+                  the freeze, the Lean log, the growth fit of the digit curves.
+                  Not reread: the count of the lemma library (56, 169, 116).
+Model section     Formulas follow the released reference code of the model.
+Machine section   Blocks, paths and sizes follow the F43 sources, the board
+                  software and the fit report.
+
+Recorded proofs   Terminal recordings of the in-house formal tool, 18 December
+                  2026, one thread. Replayed with their recorded timing.
+                  Commands are shortened. The model format is shown as VMT, also
+                  where an output line names it. Nothing else is altered.
+Rules shown       data/sva.js, made by check/sva.py: the text of every rule of the nine
+                  recorded models, copied from the harness at the revision the
+                  model was exported from. Five revisions are fixed by the
+                  SHA-256 of the harness in the record of the export; four
+                  archive exports by the ordered rule names and the line numbers
+                  in the log of the export. The prefix "@(posedge clk) disable
+                  iff (rst)" is left out and helper signals are listed under the
+                  rule that names them. Three targets of the division compare a
+                  value of the C reference with a signal; they have no SVA text.
+Token check       data/tokens.js: 17 input tokens. Ranked token numbers and
+                  raw 32-bit scores from the C reference, the simulation of
+                  build F18 and the board with build F43 (4 and 8 columns).
+                  Stream words per layer: C against the simulation only.
+Memory bound      Means of matched F43 passes. Bytes are read deliveries
+                  counted in the memory engines; 72 bytes a beat on B, 64 on A.
+                  Bound = bytes read from B / 24.00 GB/s; tick at 22.11 GB/s,
+                  the rate of a probe with both ports reading.
+The chip at work  The picture is tool/die.png with its layers (see tool/). What
+                  lights up is the program's schedule, by unit. The phase times,
+                  counters and log lines are the board's. data/die.js: the pass,
+                  and the site of every M20K block and MLAB cell from
+                  the RAM summary of the F43 fit report, with its owner. 228
+                  blocks hold two memories of neighbouring columns; 16 serve
+                  both quads. Logic and DSP are not listed there. "State mover"
+                  here groups the mover (30 blocks), its write queue, the log
+                  FIFO and the snapshot mover. "SoC and memory bridges": 128
+                  blocks of on-chip memory of the processor system, the clock
+                  crossing to memory A (29) and service logic. The pass is
+                  root 8 of the eight-column run of 16 December; its two log
+                  lines are verbatim. Layers are drawn with equal time.
+
+Overview       "The chip has 18 MB of memory": capacity of its block RAM,
+               145,612,800 bits. The design uses 64,867,992 of them.
+Utilisation    "The design needs" and "as placed" are both from the fit report
+               of F43: needed 215,035 logic cells, 244,944 occupied; 1,569 DSP
+               blocks needed, 1,705 placed. Unit rows come from the hierarchy
+               section, which counts in fractions (engine 210,848.8).
+Design check   The timing analyser reports timing closure passed and overall
+               design closure failed for F43: four findings on Gray pointer
+               buses of two dual-clock queues, two on LED output delays, no
+               waivers. Open.
+Worked token   " Tools" is input token index 13 of the retained 17. Rank 0 is
+               token 513 with score bits 415c3f5c in the C program, the
+               simulation and both board runs.
