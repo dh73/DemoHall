@@ -54,6 +54,14 @@ A 35-billion-parameter model works as a coding agent on one FPGA. Play with what
 
 [Open exhibit](https://dh73.github.io/DemoHall/agilex7/apollo/) · [Exhibit files](agilex7/apollo/)
 
+### Clockless RISC-V (draft)
+
+RISC-V · Arria 10 GX · MAX 10 · no clock, no flip-flops
+
+[![Every gate of the QDI core, coloured by block, at its place on the Arria 10 die](riscv/clockless/media/card.png)](https://dh73.github.io/DemoHall/riscv/clockless/)
+
+[Open exhibit](https://dh73.github.io/DemoHall/riscv/clockless/) · [Exhibit files](riscv/clockless/)
+
 ## Themes
 
 Visitors choose Water, Pearl or Silk with the round button in the header. The site remembers the choice; on a first visit it opens in Water, or in Silk if the system is set to dark.

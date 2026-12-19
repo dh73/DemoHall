@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Draft. Clockless RISC-V processors on FPGAs: a QDI RV32E with no clock and no flip-flops, proved and running on an Arria 10; its MAX1000 predecessor; an RV64 QDI micronet in progress.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DemoHall">
+<meta property="og:title" content="Clockless RISC-V (draft) / DemoHall">
+<meta property="og:description" content="Draft. Clockless RISC-V processors on FPGAs: a QDI RV32E with no clock and no flip-flops, proved and running on an Arria 10; its MAX1000 predecessor; an RV64 QDI micronet in progress.">
+<meta property="og:url" content="https://dh73.github.io/DemoHall/riscv/clockless/">
+<meta property="og:image" content="https://dh73.github.io/DemoHall/riscv/clockless/media/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clockless RISC-V: the Arria 10 die with the QDI core's gates, draft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clockless RISC-V (draft) / DemoHall">
+<meta name="twitter:description" content="Draft. Clockless RISC-V processors on FPGAs: a QDI RV32E with no clock and no flip-flops, proved and running on an Arria 10; its MAX1000 predecessor; an RV64 QDI micronet in progress.">
+<meta name="twitter:image" content="https://dh73.github.io/DemoHall/riscv/clockless/media/preview.png">
+<title>Clockless RISC-V / DemoHall</title>
+<link rel="stylesheet" href="../../themes/theme.css">
+<script src="../../themes/theme.js"></script>
+<link rel="stylesheet" href="../../assets/cockpit.css">
+<link rel="stylesheet" href="exhibit.css">
+<script defer src="exhibit.js"></script>
+</head>
+<body>
+<a class="skip" href="#arria">Skip to the QDI core</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="../../">DemoHall</a><span class="draft">DRAFT</span>
+  <nav aria-label="Exhibit"><a href="#project">Project</a><a href="#max1000">MAX1000</a><a href="#arria">Arria 10</a><a href="#noclock">No clock</a><a href="#proofs">Proofs</a><a href="#board">On the board</a><a href="#rv64">RV64</a></nav>
+</div></header>
+<main class="wrap">
+<p class="draftbar" role="note"><b>Draft</b> · results from today; peer review and step-by-step rigor analysis pending.</p>
+<section class="lead">
+  <div>
+    <p class="eyebrow"><i aria-hidden="true"></i>RISC-V <span>/</span> FPGA <span>/</span> NO CLOCK</p>
+    <h1>Clockless RISC&#8209;V<span>.</span></h1>
+    <p class="claim">No clock. No flip-flops. Proved, and running on the board.</p>
+    <dl class="facts">
+      <div><dt>flip-flops in the QDI core</dt><dd>0</dd></div>
+      <div><dt>ISA properties proved</dt><dd>542 / 542</dd></div>
+      <div><dt>board checksums match</dt><dd id="fact-cs">16 / 16</dd></div>
+    </dl>
+  </div>
+  <ol class="gens" aria-label="Three generations">
+    <li class="old"><b>MAX1000 core</b><span>MAX 10 · matched delays</span><i>2026</i></li>
+    <li class="now"><b>QDI RV32E</b><span>Arria 10 · no clock, no flip-flops, proved</span><i>now</i></li>
+    <li class="next"><b>RV64 QDI micronet</b><span>64-bit · clockless on-chip network</span><i>in progress</i></li>
+  </ol>
+</section>
+
+<section class="part" id="project">
+  <div class="part-head"><h2>The project</h2><p>Dates from the build reports and the commit history.</p></div>
+  <ol class="tl">
+    <li><b>Apr 2026</b><span>First MAX1000 clockless RV32E builds</span></li>
+    <li><b>Jun 2026</b><span>MAX1000 core signed off</span></li>
+    <li class="rv"><b>Aug 2026</b><span>RV64: QDI primitives first</span></li>
+    <li class="rv"><b>Oct 2026</b><span>RV64: clockless on-chip network</span></li>
+    <li><b>Dec 6</b><span>MAX1000 pipeline timed on the board</span></li>
+    <li><b>Dec 7</b><span>Matched delays hit their limit: go QDI</span></li>
+    <li><b>Dec 8</b><span>QDI circuits measured on the Arria 10</span></li>
+    <li class="us"><b>Dec 18</b><span>QDI RV32E proved for every program</span></li>
+    <li class="us"><b>Dec 19</b><span>On the board: 8 programs, 16 / 16 checksums</span></li>
+    <li class="rv"><b>Dec 2026</b><span>RV64: memory traffic on the network</span></li>
+  </ol>
+  <p class="keys"><span class="key"><i class="k32"></i>RV32E cores</span><span class="key"><i class="k64"></i>RV64 micronet</span></p>
+</section>
+
+<section class="part" id="max1000">
+  <div class="part-head"><h2>MAX1000: the first clockless core</h2><p>No clock in the core. Each stage waits for a <b>matched delay</b>, not for its data.</p></div>
+  <div class="tiles">
+    <div><b>0</b><span>registers in the core</span><small>1,385 latches built from LUTs</small></div>
+    <div><b>0</b><span>core cells reached by a clock</span><small>oscillator and PLL stay outside</small></div>
+    <div><b>357</b><span>clocked registers</span><small>all in the UART island</small></div>
+    <div><b>45.4 ns</b><span>per ADD on the board</span><small>22 MIPS, on-chip recorder</small></div>
+  </div>
+  <div class="stage">
+    <div class="diecol"><div class="gpanel">
+      <div class="die" id="dieM" style="aspect-ratio:1096/1770">
+        <div class="inner" style="transform-origin:62% 62%">
+          <img src="assets/m1k_die.png" alt="Quartus Chip Planner view of the MAX 10 10M08 die with the MAX1000 design: logic blocks almost all in use, the user flash memory block at the top left." width="1096" height="1770">
+          <canvas width="1096" height="1770" aria-label="Cell firings of the MAX1000 design at their placed locations"></canvas>
+        </div>
+      </div>
+      <div class="dietools">
+        <div class="pick" role="group" aria-label="Layer" id="layersM"><button type="button" data-l="fire" aria-pressed="true">Firing</button><button type="button" data-l="regions" aria-pressed="false">Regions</button><button type="button" data-l="clocks" aria-pressed="false">Clocks</button></div>
+        <span><button type="button" class="gbtn" id="rawM" aria-pressed="false">Chip Planner only</button></span>
+      </div>
+      <div class="legend" id="legendM"></div>
+      <p class="dienote" id="noteM"></p>
+    </div>
+    <p class="origin">Quartus Chip Planner screenshot · gate-level timing simulation of the fitted netlist at its placed cells</p>
+    </div>
+    <div class="right">
+      <div class="controls">
+        <button type="button" class="gbtn" id="playM" style="background:var(--ink);color:var(--paper);border:0">Pause</button>
+        <span class="ctl"><label for="speedM">Speed</label><input id="speedM" type="range" min="2" max="80" step="2" value="16"></span>
+        <input id="scrubM" type="range" min="0" max="1000" value="0" aria-label="Time in the MAX1000 window" style="flex:1 1 200px;min-width:140px;accent-color:var(--accent-6)">
+        <span class="clock" id="clockM">t = 0 ns</span>
+      </div>
+      <div class="card blk"><h3><span>The MAX1000 core</span><span>lit = stage busy</span></h3>
+        <div class="scrollx"><svg id="blkM" viewBox="0 0 760 300" role="img" aria-label="Block diagram of the MAX1000 design: the clockless core's pipeline (fetch, decode bank, execute bank, data memory, writeback bank, register file) with matched delay lines between banks; outside the core, the service island on the 12 MHz oscillator and the recorder on the PLL."></svg></div>
+        <div class="readout" id="readoutM"></div>
+      </div>
+      <div class="card"><h3><span>Firings</span><span id="rateM"></span></h3>
+        <svg class="trace" id="traceM" style="height:96px" viewBox="0 0 720 96" preserveAspectRatio="none" role="img" aria-label="Firings over the window by region, with core retirements and the 12 MHz oscillator edges marked"></svg>
+        <div class="legend" style="color:var(--ink-2)"><span><i style="background:var(--accent-6)"></i>core and bridge firings</span><span><i style="background:var(--warm)"></i>clocked islands</span><span><i style="background:var(--ink)"></i>retirement</span><span><i style="background:var(--warm);height:3px"></i>12 MHz edge</span></div>
+      </div>
+    </div>
+  </div>
+  <figure class="sec">
+    <h3 class="fh">On the board: 1 µs of the pipeline</h3>
+    <div class="card"><div class="scrollx"><svg id="waveM" viewBox="0 0 900 250" role="img" aria-label="Recorded on the MAX1000 board: fetch, decode, execute, memory and writeback handshakes toggling during add instructions."></svg></div></div>
+    <p class="origin">On-chip recorder capture, 6.25 ns samples</p>
+    <p class="cap" id="wavecap"></p>
+  </figure>
+  <div class="grid2 sec">
+    <figure class="scrollx">
+      <h3 class="fh">Global networks: where the clocks go</h3>
+      <table id="globM"><thead><tr><th>Network</th><th>Driven by</th><th class="n">Loads</th><th>Reaches</th></tr></thead><tbody></tbody></table>
+      <p class="origin">Quartus fit report and post-fit netlist</p>
+    </figure>
+    <figure>
+      <h3 class="fh">Board session</h3>
+      <pre class="log" id="termM" style="height:330px;overflow:auto" aria-live="off"></pre>
+      <p class="origin">Recorded log, replayed at its timestamps</p>
+      <p class="cap" id="termcapM"></p>
+    </figure>
+  </div>
+</section>
+
+<section class="part" id="arria">
+  <div class="part-head"><h2>Arria 10: the QDI core</h2><p>Two wires per bit. Each step ends when its data is complete. <b>No clock, no flip-flops.</b></p></div>
+  <div class="stage">
+    <div class="diecol"><div class="gpanel">
+      <div class="die" id="dieA">
+        <div class="inner">
+          <img src="assets/chipplanner_die.png" alt="Quartus Chip Planner view of the whole Arria 10 die with the fitted design; the used logic forms a region in the middle of the device." width="975" height="1610">
+          <canvas width="975" height="1610" aria-label="LUT firings at their placed locations"></canvas>
+        </div>
+      </div>
+      <div class="dietools">
+        <div class="pick" role="group" aria-label="Layer" id="layersA"><button type="button" data-l="fire" aria-pressed="true">Firing</button><button type="button" data-l="blocks" aria-pressed="false">Blocks</button><button type="button" data-l="regs" aria-pressed="false">Registers</button></div>
+        <span><button type="button" class="gbtn" id="zoomA" aria-pressed="false">Zoom</button> <button type="button" class="gbtn" id="rawA" aria-pressed="false">Chip Planner only</button></span>
+      </div>
+      <div class="legend" id="legendA"></div>
+      <p class="dienote" id="noteA"></p>
+    </div>
+    <p class="origin">Quartus Chip Planner screenshot · unit-delay simulation of the fitted netlist at its placed cells</p>
+    </div>
+
+    <div class="right">
+      <div class="controls">
+        <div class="pick" id="progs" role="group" aria-label="Program"></div>
+        <button type="button" class="gbtn" id="play" style="background:var(--ink);color:var(--paper);border:0">Pause</button>
+        <span class="ctl"><label for="speed">Speed</label><input id="speed" type="range" min="10" max="300" step="10" value="60"></span>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time in the window">
+        <span class="clock" id="clock">t = 0</span>
+      </div>
+      <div class="split">
+        <div class="card"><h3><span>Instructions</span><span id="insnote"></span></h3><ol class="ins" id="ins"></ol></div>
+        <div class="card ring"><h3><span>Sequencer</span><span id="phtime"></span></h3><svg id="ring" viewBox="-34 6 318 238" role="img" aria-label="The sequencer's ten phases in a ring; the lit phase is the current one, each arrow names the completion signal it waits for."></svg></div>
+      </div>
+      <div class="card blk"><h3><span>The processor</span><span>lit = its gates firing now</span></h3>
+        <div class="scrollx"><svg id="blk" viewBox="0 0 760 372" role="img" aria-label="Block diagram of the processor. State cells on the left; the evaluate phase fetches, decodes, reads registers, computes and captures a retirement record; the write phase sets the state from the record; the offer phase sends the record out on one of four channels. Blocks brighten with their gates' firings in the simulation."></svg></div>
+        <div class="readout" id="readout"></div>
+      </div>
+      <div class="card"><h3><span>Firings per gate delay</span><span id="rate"></span></h3><svg class="trace" id="trace" viewBox="0 0 720 70" preserveAspectRatio="none" role="img" aria-label="Gate firings per unit of time over the window, dashed lines at instruction starts"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="noclock">
+  <div class="part-head"><h2>No clock, no flip-flops</h2><p>Quartus's own reports on the bitstream that ran.</p></div>
+  <div class="tiles">
+    <div><b>0</b><span>registers in the core</span><small>106,205 LUTs, nothing else</small></div>
+    <div><b>0 / 144</b><span>PLLs</span><small>no pins, no RAM blocks</small></div>
+    <div><b>1</b><span>clock</span><small>JTAG only, outside the core</small></div>
+    <div><b>1</b><span>global net</span><small>a reset, outside the core</small></div>
+  </div>
+  <div class="grid2">
+    <figure style="grid-column:1/-1">
+      <div class="scrollx"><div class="shot"><img src="assets/q_entity.png" alt="Quartus Resource Utilization by Entity: the cpu row has 106205 combinational ALUTs and 0 dedicated logic registers." width="2195" height="905" loading="lazy"></div></div>
+      <p class="origin">Quartus report · Resource Utilization by Entity</p>
+      <p class="cap"><b>|cpu|</b>: 106,205 LUTs, <b>0 registers</b>.</p>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/q_flow.png" alt="Quartus Flow Summary: 2090 registers in the whole design, 0 of 144 PLLs, 0 pins, 0 RAM and DSP blocks." width="1500" height="825" loading="lazy"></div>
+      <p class="origin">Quartus report · Flow Summary</p>
+      <p class="cap">0 of 144 PLLs. Names blanked.</p>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/q_clocks.png" alt="Quartus Timing Analyzer Clocks: one clock, the JTAG clock altera_reserved_tck." width="1720" height="1175" loading="lazy"></div>
+      <p class="origin">Quartus report · Timing Analyzer › Clocks</p>
+      <p class="cap">One clock: JTAG.</p>
+    </figure>
+    <figure>
+      <div class="shot"><img src="assets/cp_lab.png" alt="Chip Planner, one logic block of the processor: LUTs in use, every register box empty." width="1058" height="1320" loading="lazy"></div>
+      <p class="origin">Quartus Chip Planner · one logic block of the core</p>
+      <p class="cap">LUTs in use (blue). Register boxes empty (white).</p>
+    </figure>
+    <figure>
+      <h3 class="fh">What clocks the 2,090 registers</h3>
+      <div class="bars" id="ffbars"></div>
+      <div style="height:30px"></div>
+      <h3 class="fh">What enters the core</h3>
+      <div class="bars" id="inbars"></div>
+      <p class="origin">Census of every cell in the post-fit netlist</p>
+      <p class="cap">No register in the core. Its inputs are levels from the host.</p>
+    </figure>
+    <figure style="grid-column:1/-1">
+      <div class="scrollx"><div class="shot" style="min-width:900px"><img src="assets/q_global.png" alt="Quartus Global and Other Fast Signals: one global signal, a JTAG source bit, fan-out 1680." width="2192" height="180" loading="lazy"></div></div>
+      <p class="origin">Quartus report · Global &amp; Other Fast Signals</p>
+      <p class="cap">One global net: a reset for the counters outside the core.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="part" id="proofs">
+  <div class="part-head"><h2>Proved</h2><p>For <b>every</b> state of the core, on the fitted netlist.</p></div>
+  <ol class="stmts">
+    <li><span class="st">PROVEN</span><h3>Every transition acknowledged</h3><p>Evaluate phase, rise and fall.</p>
+      <dl class="nums"><div><dt>gates</dt><dd>41,624</dd></div><div><dt>rises</dt><dd>41,622</dd></div><div><dt>falls</dt><dd>41,622</dd></div><div><dt>unacknowledged</dt><dd class="z">0</dd></div></dl></li>
+    <li><span class="st">PROVEN</span><h3>Every write acknowledged</h3><p>pc, registers and memory.</p>
+      <dl class="nums"><div><dt>gates</dt><dd>55,921</dd></div><div><dt>rises</dt><dd>51,310</dd></div><div><dt>falls</dt><dd>51,310</dd></div><div><dt>unacknowledged</dt><dd class="z">0</dd></div></dl></li>
+    <li><span class="st">PROVEN</span><h3>Always completes, reads safe</h3><p>Every phase completes; every state read is gated and covered.</p>
+      <dl class="nums"><div><dt>state reads</dt><dd>18,372</dd></div><div><dt>ungated</dt><dd class="z">0</dd></div></dl></li>
+    <li id="ldstmt"><span class="st">PROVEN</span><h3>Loader port acknowledged</h3><p>Every address and data word.</p>
+      <dl class="nums"><div><dt>rises</dt><dd>49,171</dd></div><div><dt>falls</dt><dd id="ldfall">49,171</dd></div><div><dt>unacknowledged</dt><dd class="z">0</dd></div></dl></li>
+    <li><span class="st">PROVEN</span><h3>Equals the RISC&#8209;V ISA</h3><p>One step equals an independent RV32E model: record, next pc, registers, memory.</p>
+      <dl class="nums" id="isanums"></dl></li>
+    <li><span class="st">PROVEN</span><h3>Sequencer and cells hazard-free</h3><p>Every state, every firing order.</p>
+      <dl class="nums"><div><dt>models</dt><dd>10</dd></div><div><dt>counterexamples</dt><dd class="z">0</dd></div></dl></li>
+    <li><span class="st">PASS</span><h3>Fitted = proved</h3><p>Post-fit LUTs equal the generated ones.</p>
+      <dl class="nums"><div><dt>identical</dt><dd>106,208</dd></div><div><dt>changed</dt><dd class="z">0</dd></div></dl></li>
+  </ol>
+  <p class="punch">Together: correct for <b>any gate and wire delay</b>.</p>
+  <details class="logs"><summary>Proof log lines</summary><pre class="log" id="prooflog" aria-label="Proof log excerpts"></pre></details>
+</section>
+
+<section class="part" id="board">
+  <div class="part-head"><h2>Running on the board</h2><p>8 programs, one bitstream. <b>Every checksum matches</b> the reference model.</p></div>
+  <div class="grid2">
+    <figure id="vidfig">
+      <div class="gpanel vid"><video id="vid" controls muted playsinline preload="metadata" aria-label="Board session terminal recording"></video>
+        <div class="vbar"><span>BOARD SESSION</span><span id="vidr"></span></div></div>
+      <p class="origin">Screen recording of the board session</p>
+    </figure>
+    <figure>
+      <h3 class="fh">The reference</h3>
+      <p class="lede2">An ISA model runs the same image. Board and model fold every record the same way:</p>
+      <pre class="log">f[k mod 4] ← rotl1(f) ⊕ pc ⊕ instruction ⊕ value
+checksum  = f[0] ⊕ f[1] ⊕ f[2] ⊕ f[3]</pre>
+      <p class="cap">One wrong record changes the checksum.</p>
+    </figure>
+  </div>
+  <figure class="sec scrollx">
+    <h3 class="fh">Every window <span class="sumok" id="sumok"></span></h3>
+    <table id="boardtab"><thead><tr><th>Program</th><th>Window</th><th class="n">Seconds</th><th class="n">Retired</th><th class="n">ns / instr.</th><th>Board</th><th>Reference</th><th></th></tr></thead><tbody></tbody></table>
+    <p class="origin" id="boardorigin">Board session log, 2026-12-19</p>
+  </figure>
+  <figure class="sec scrollx">
+    <h3 class="fh">Reference records <span class="pick" id="refpick" role="group" aria-label="Program"></span></h3>
+    <table id="reftab" class="tight"><thead><tr><th class="n">k</th><th class="n">ch</th><th>pc</th><th>instruction</th><th></th><th class="n">value</th><th>fold</th><th>checksum</th></tr></thead><tbody></tbody></table>
+    <p class="origin">ISA model output for the image on the board</p>
+  </figure>
+  <div class="grid2 sec">
+    <figure>
+      <h3 class="fh">MIPS, Arria 10</h3>
+      <div class="bars" id="mipsbars"></div>
+      <p class="origin">Board session log</p>
+    </figure>
+    <figure id="cmpfig">
+      <h3 class="fh">Same programs on the MAX1000</h3>
+      <div id="cmpprog"></div>
+      <p class="origin" id="cmporigin"></p>
+    </figure>
+  </div>
+</section>
+
+<section class="part" id="rv64">
+  <div class="part-head"><h2>Next: RV64 QDI micronet</h2><p>64-bit, out of order. Units talk over a clockless on-chip network. <b>In progress.</b></p></div>
+  <div class="grid2">
+    <figure>
+      <div class="card blk"><div class="scrollx"><svg id="mesh" viewBox="0 0 520 470" role="img" aria-label="Four by four mesh of network nodes, one RV64 unit per node, linked to their neighbours."></svg></div></div>
+      <p class="origin">From the RV64 network package in the repository</p>
+    </figure>
+    <figure>
+      <table class="tight specs"><tbody>
+        <tr><td>ISA</td><td>RV64GCV, Sv39, enough for Linux</td></tr>
+        <tr><td>Core</td><td>4-wide decode, 64-entry reorder buffer</td></tr>
+        <tr><td>Units</td><td>2 ALUs, branch, mul/div, FP, 2 load-store, 4 vector lanes</td></tr>
+        <tr><td>Network</td><td>4 × 4 mesh, 7 traffic planes, credit links, ≤ 6 hops</td></tr>
+        <tr><td>Control</td><td>4-phase handshakes, no matched delays</td></tr>
+        <tr><td>Clocks</td><td>none in the core; I/O island behind one bridge</td></tr>
+        <tr><td>Target</td><td>AMD VC707</td></tr>
+        <tr><td>Status</td><td><span class="okp warmp">in progress</span></td></tr>
+      </tbody></table>
+      <p class="origin">Design targets from the architecture document</p>
+    </figure>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>Sources: Quartus reports and netlists, simulations of the fitted netlists, proof logs, board recordings.</span>
+  <span><b>Draft</b> · peer review and step-by-step rigor analysis pending.</span>
+</div></footer>
+<div id="tip" hidden></div>
+</body>
+</html>
